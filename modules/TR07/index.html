@@ -1383,6 +1383,7 @@
       if (t.includes("geste") || t.includes("manipul")) return drawSafeHandling(g, seed);
       if (t.includes("connexion") || t.includes("wi-fi") || t.includes("réseau")) return drawConnections(g, seed);
       if (t.includes("interface") || t.includes("fenêtre") || t.includes("bureau")) return drawInterface(g, seed);
+      if (t.includes("mot de passe") || t.includes("protéger ses comptes")) return drawPassword(g, seed);
       if (t.includes("compte") || t.includes("mise à jour")) return drawAccounts(g, seed);
       if (t.includes("dossier") || t.includes("classer") || t.includes("nommer")) return drawFolderStructure(g, seed);
       if (t.includes("copier") || t.includes("sauvegarde") || t.includes("déplacer")) return drawFileOperations(g, seed);
@@ -1393,7 +1394,6 @@
       if (t.includes("source") || t.includes("information") || t.includes("douteuse")) return drawSourceCheck(g, seed);
       if (t.includes("courriel") || t.includes("email")) return drawEmail(g, seed);
       if (t.includes("collabor") || t.includes("partag")) return drawCollaboration(g, seed);
-      if (t.includes("mot de passe") || t.includes("protéger ses comptes")) return drawPassword(g, seed);
       if (t.includes("phishing") || t.includes("message suspect")) return drawPhishing(g, seed);
       heading(g, title, "Observe la situation et relie-la à une action concrète.");
       drawDeskScene(g, seed);
