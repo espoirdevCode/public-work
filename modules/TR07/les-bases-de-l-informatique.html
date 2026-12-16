@@ -585,6 +585,279 @@
         </div>
       </article>
 
+      <article class="panel lesson" id="lesson-4" data-title="Organiser les fichiers et les dossiers">
+        <header class="lesson-header">
+          <span class="lesson-number">04</span>
+          <div>
+            <h2>Organiser les fichiers et les dossiers</h2>
+            <p class="lesson-subtitle">Créer une structure claire, retrouver un document et éviter les pertes.</p>
+          </div>
+        </header>
+        <h3>Situation de départ</h3>
+        <p>Tu as reçu ton CV, une attestation, des photos et plusieurs documents de formation. Tout est enregistré dans le même emplacement avec des noms comme « document1 », « nouveau » ou « final-final ». Le problème n'est pas le nombre de fichiers : c'est l'absence de méthode pour les retrouver.</p>
+
+        <h3>1. Comprendre fichier, dossier et emplacement</h3>
+        <p>Un <strong>fichier</strong> contient une information enregistrée : texte, image, vidéo, audio, programme ou autre donnée. Un <strong>dossier</strong> regroupe des fichiers et éventuellement d'autres dossiers. Un <strong>emplacement</strong> indique où se trouve un élément dans l'espace de stockage.</p>
+        <p>Un chemin d'accès décrit la suite des dossiers à parcourir pour retrouver un fichier. Par exemple, dans un environnement Windows : <code>Documents\ORIENT\Candidatures\CV.pdf</code>. Sur un système Unix ou Android, le séparateur et la présentation peuvent être différents, mais l'idée reste la même.</p>
+
+        <figure class="diagram">
+          <svg viewBox="0 0 720 300" role="img" aria-labelledby="files-title files-desc">
+            <title id="files-title">Exemple d'organisation hiérarchique des dossiers</title>
+            <desc id="files-desc">Le dossier Documents contient ORIENT, qui contient Candidatures et Formation, avec des fichiers distincts.</desc>
+            <g font-family="system-ui" font-size="14">
+              <rect x="245" y="12" width="230" height="42" rx="9" fill="#203746" stroke="#65c7f2" stroke-width="2"/>
+              <text x="360" y="38" text-anchor="middle" fill="#f2f6f9">Documents</text>
+              <path d="M360 54 V78 M360 78 H190 V100 M360 78 H530 V100" stroke="#a9bac7" stroke-width="2" fill="none"/>
+              <rect x="90" y="100" width="200" height="42" rx="9" fill="#1c3029" stroke="#76d7a3" stroke-width="2"/>
+              <text x="190" y="126" text-anchor="middle" fill="#f2f6f9">ORIENT</text>
+              <rect x="430" y="100" width="200" height="42" rx="9" fill="#302c1d" stroke="#f3d477" stroke-width="2"/>
+              <text x="530" y="126" text-anchor="middle" fill="#f2f6f9">Personnel</text>
+              <path d="M190 142 V168 M190 168 H100 V190 M190 168 H280 V190" stroke="#a9bac7" stroke-width="2" fill="none"/>
+              <rect x="15" y="190" width="170" height="42" rx="9" fill="#203746" stroke="#65c7f2" stroke-width="2"/>
+              <text x="100" y="216" text-anchor="middle" fill="#f2f6f9">Candidatures</text>
+              <rect x="195" y="190" width="170" height="42" rx="9" fill="#203746" stroke="#65c7f2" stroke-width="2"/>
+              <text x="280" y="216" text-anchor="middle" fill="#f2f6f9">Formation</text>
+              <path d="M100 232 V254 M280 232 V254" stroke="#a9bac7" stroke-width="2"/>
+              <text x="100" y="276" text-anchor="middle" fill="#76d7a3">CV.pdf</text>
+              <text x="280" y="276" text-anchor="middle" fill="#76d7a3">Attestation.pdf</text>
+              <text x="530" y="216" text-anchor="middle" fill="#f2f6f9">Photos, reçus…</text>
+            </g>
+          </svg>
+          <figcaption>Une arborescence simple évite de mélanger les documents personnels, les candidatures et les supports de formation.</figcaption>
+        </figure>
+
+        <h3>2. Nommer ses fichiers de façon utile</h3>
+        <p>Un bon nom répond rapidement à trois questions : de quoi s'agit-il, à qui ou à quel projet cela se rapporte-t-il, et quelle version ou quelle date est concernée ? Évite les noms vagues et les suites de caractères difficiles à comprendre.</p>
+        <div class="grid-2">
+          <div class="mini-card"><h4>Nom difficile à retrouver</h4><p><code>document_final2_vrai.pdf</code></p><p class="muted">Le sujet et la date ne sont pas clairs.</p></div>
+          <div class="mini-card"><h4>Nom explicite</h4><p><code>CV_Chadrack_Massamba_2026-12.pdf</code></p><p class="muted">Le contenu, le propriétaire et la date sont identifiables.</p></div>
+        </div>
+        <p>Utilise une convention stable : date au format année-mois-jour, mots séparés par des tirets ou des soulignements, et numéro de version si plusieurs versions doivent être conservées. Évite les caractères interdits par certains systèmes et les noms excessivement longs.</p>
+
+        <h3>3. Les actions courantes sur un fichier</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Action</th><th>Effet</th><th>À vérifier</th></tr></thead>
+            <tbody>
+              <tr><td>Créer</td><td>Ajouter un nouveau fichier ou dossier.</td><td>Choisir le bon emplacement dès le départ.</td></tr>
+              <tr><td>Renommer</td><td>Modifier le nom sans changer normalement le contenu.</td><td>Ne pas supprimer accidentellement l'extension.</td></tr>
+              <tr><td>Copier</td><td>Créer une deuxième occurrence du fichier.</td><td>Les deux copies peuvent ensuite diverger.</td></tr>
+              <tr><td>Déplacer</td><td>Changer l'emplacement du fichier.</td><td>Mettre à jour les liens ou raccourcis qui pointaient vers l'ancien emplacement.</td></tr>
+              <tr><td>Supprimer</td><td>Retirer le fichier de son emplacement.</td><td>Vérifier le contenu avant de vider la corbeille.</td></tr>
+              <tr><td>Restaurer</td><td>Récupérer un élément encore présent dans la corbeille ou une sauvegarde.</td><td>La récupération n'est pas toujours possible après suppression définitive.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>4. Copier n'est pas sauvegarder</h3>
+        <p>Une copie dans le même appareil protège peu contre une panne, un vol ou une perte de l'appareil. Une sauvegarde utile est une copie supplémentaire, conservée sur un support ou un emplacement distinct, et que l'on peut réellement restaurer. Une synchronisation cloud n'est pas toujours une sauvegarde : une suppression peut parfois se répercuter sur tous les appareils synchronisés.</p>
+        <p>Pour les documents importants, adopte une règle simple : garde une copie de travail, une copie de sauvegarde distincte et vérifie de temps en temps que tu peux ouvrir la copie. Les supports externes doivent être déconnectés après la sauvegarde si tu n'en as pas besoin.</p>
+
+        <div class="activity">
+          <h3>Atelier pratique — créer ton espace de travail</h3>
+          <ol class="steps">
+            <li>Crée un dossier nommé <code>ORIENT_Travail</code> dans un emplacement que tu retrouveras.</li>
+            <li>À l'intérieur, crée les dossiers <code>01_Candidatures</code>, <code>02_Formations</code> et <code>03_Projets</code>.</li>
+            <li>Dans <code>01_Candidatures</code>, crée un document de test nommé <code>CV_Test_2026-12.pdf</code> ou un fichier texte portant ce nom si tu ne disposes pas d'un éditeur PDF.</li>
+            <li>Copie ce fichier dans un dossier de sauvegarde distinct, puis vérifie que les deux copies existent.</li>
+            <li>Renomme une copie et explique la différence entre copier et déplacer.</li>
+          </ol>
+          <details><summary>Corrigé et preuve attendue</summary><div class="detail-body">
+            <p>La structure doit être compréhensible sans explication orale. Le fichier de test doit être dans le dossier prévu et une deuxième copie doit exister ailleurs. La preuve de maîtrise est une capture d'écran qui ne révèle aucune donnée personnelle, ou une démonstration à l'évaluateur.</p>
+          </div></details>
+        </div>
+
+        <div class="question">
+          <fieldset>
+            <legend>Tu veux protéger un CV contre la perte de ton téléphone. Quelle solution est la plus utile ?</legend>
+            <label class="choice"><input type="radio" name="q4" value="a"> Le renommer « CV important ».</label>
+            <label class="choice"><input type="radio" name="q4" value="b"> En faire une copie sur un support ou un espace distinct et vérifier qu'elle s'ouvre.</label>
+            <label class="choice"><input type="radio" name="q4" value="c"> Le déplacer dans un autre dossier du même téléphone.</label>
+          </fieldset>
+          <button class="button" type="button" data-check="q4" data-answer="b" data-good="Exact. Une copie distincte, vérifiée et restaurable protège mieux contre la perte de l'appareil." data-bad="Un changement de nom ou de dossier ne protège pas contre la perte de l'appareil. Il faut une copie distincte.">Vérifier</button>
+          <p class="feedback" aria-live="polite"></p>
+        </div>
+        <div class="lesson-footer">
+          <span class="muted">À retenir : une bonne organisation facilite la recherche et une sauvegarde protège contre la perte.</span>
+          <button class="button primary mark-complete" type="button">Marquer comme maîtrisée</button>
+        </div>
+      </article>
+
+      <article class="panel lesson" id="lesson-5" data-title="Comprendre les logiciels et les formats">
+        <header class="lesson-header">
+          <span class="lesson-number">05</span>
+          <div>
+            <h2>Comprendre les logiciels et les formats</h2>
+            <p class="lesson-subtitle">Choisir une application, reconnaître un format et installer sans prendre de risque inutile.</p>
+          </div>
+        </header>
+        <h3>Situation de départ</h3>
+        <p>Une personne t'envoie un fichier qui se termine par <code>.pdf</code>, une autre t'envoie une archive <code>.zip</code>, et tu dois installer une application pour ouvrir un document. Tu dois comprendre ce qu'est un logiciel, à quoi sert une extension et pourquoi la provenance d'un programme compte.</p>
+
+        <h3>1. Les grandes catégories de logiciels</h3>
+        <ul class="key-points">
+          <li><strong>Système :</strong> système d'exploitation et composants logiciels nécessaires au fonctionnement de l'appareil.</li>
+          <li><strong>Application :</strong> programme utilisé pour une tâche, par exemple naviguer sur Internet ou lire un PDF.</li>
+          <li><strong>Utilitaire :</strong> outil de maintenance ou de gestion, comme un gestionnaire d'archives ou un outil de sauvegarde.</li>
+          <li><strong>Pilote (driver) :</strong> logiciel qui permet au système de communiquer avec un matériel précis.</li>
+        </ul>
+        <p>Une application peut être installée sur l'appareil ou fonctionner dans un navigateur. Une application Web nécessite généralement une connexion pour accéder à ses services, même si certaines fonctions peuvent être disponibles hors ligne.</p>
+
+        <h3>2. Reconnaître les formats de fichiers</h3>
+        <p>L'extension est la partie du nom située après le dernier point. Elle donne une indication sur le format, mais elle ne garantit pas que le contenu est sûr ni que le fichier est authentique. Un fichier malveillant peut porter une extension trompeuse ou exploiter une application vulnérable.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Extension courante</th><th>Type de contenu</th><th>Usage typique</th></tr></thead>
+            <tbody>
+              <tr><td><code>.pdf</code></td><td>Document à mise en page fixe</td><td>Lire ou partager un document final.</td></tr>
+              <tr><td><code>.docx</code></td><td>Document de traitement de texte</td><td>Modifier un texte dans une application compatible.</td></tr>
+              <tr><td><code>.xlsx</code></td><td>Classeur</td><td>Organiser des données et effectuer des calculs.</td></tr>
+              <tr><td><code>.pptx</code></td><td>Présentation</td><td>Préparer des diapositives.</td></tr>
+              <tr><td><code>.jpg</code> / <code>.png</code></td><td>Image</td><td>Photo, illustration ou capture d'écran.</td></tr>
+              <tr><td><code>.mp3</code> / <code>.wav</code></td><td>Audio</td><td>Musique, enregistrement ou voix.</td></tr>
+              <tr><td><code>.mp4</code></td><td>Vidéo</td><td>Lecture ou partage d'une séquence vidéo.</td></tr>
+              <tr><td><code>.zip</code></td><td>Archive compressée</td><td>Regrouper plusieurs fichiers dans un seul paquet.</td></tr>
+              <tr><td><code>.exe</code> / <code>.apk</code></td><td>Programme ou paquet d'application</td><td>Installation ou exécution selon la plateforme ; prudence renforcée.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout warning">
+          <strong>Une extension n'est pas une preuve de sécurité</strong>
+          Ne lance pas un programme reçu par message uniquement parce que son nom semble normal. Vérifie l'expéditeur, la source officielle, le besoin réel et les autorisations demandées.
+        </div>
+
+        <h3>3. Installer une application avec méthode</h3>
+        <ol class="steps">
+          <li>Définis le besoin : quelle tâche l'application doit-elle accomplir ?</li>
+          <li>Vérifie la compatibilité avec ton appareil et la version de ton système.</li>
+          <li>Privilégie la boutique officielle de la plateforme ou le site officiel de l'éditeur.</li>
+          <li>Vérifie le nom de l'éditeur, les avis pertinents, les permissions et les conditions d'utilisation.</li>
+          <li>Lis les permissions : une application de lampe torche n'a normalement pas besoin d'accéder à tes contacts.</li>
+          <li>Installe uniquement si la source et les permissions sont cohérentes avec le besoin.</li>
+          <li>Après installation, vérifie le fonctionnement et maintiens l'application à jour.</li>
+        </ol>
+        <p>Sur un appareil professionnel ou partagé, respecte la politique de l'organisation. Ne contourne pas les restrictions en installant un programme non autorisé.</p>
+
+        <h3>4. Logiciel gratuit, libre et payant : ne pas confondre</h3>
+        <p><strong>Gratuit</strong> décrit un prix d'accès nul ou une offre sans paiement direct. <strong>Libre</strong> décrit des libertés définies par une licence, notamment l'accès au code source, l'étude, la modification ou la redistribution selon les conditions de cette licence. Un logiciel peut être libre et vendu, ou gratuit sans être libre.</p>
+        <p>Une licence précise les usages autorisés, les restrictions et les obligations. Pour un usage professionnel, vérifie les conditions, en particulier lorsque tu redistribues un logiciel, utilises des images ou intègres un composant à un produit.</p>
+
+        <h3>5. Compatibilité et mises à jour</h3>
+        <p>Deux applications ne lisent pas forcément tous les mêmes formats. Si un fichier ne s'ouvre pas, vérifie d'abord l'extension, l'application utilisée et la version du logiciel. Ne télécharge pas le premier « convertisseur gratuit » proposé par une publicité. Les conversions peuvent modifier la mise en page, les polices ou certaines données.</p>
+
+        <div class="activity">
+          <h3>Atelier pratique — choisir un logiciel de lecture PDF</h3>
+          <ol class="steps">
+            <li>Identifie le système de ton appareil.</li>
+            <li>Recherche une application de lecture PDF depuis la boutique officielle ou le site de l'éditeur.</li>
+            <li>Compare son éditeur, sa compatibilité, les permissions et les fonctions nécessaires.</li>
+            <li>Si l'application est déjà installée, ouvre un document de test sans donnée confidentielle.</li>
+            <li>Vérifie que tu peux lire le document et retrouver l'application utilisée.</li>
+          </ol>
+          <details><summary>Ce qui constitue une bonne décision</summary><div class="detail-body">
+            <p>Tu n'as pas besoin de choisir l'application la plus populaire ou la plus riche. Choisis une solution fiable, compatible, obtenue auprès d'une source légitime et qui demande seulement les autorisations nécessaires.</p>
+          </div></details>
+        </div>
+
+        <div class="question">
+          <fieldset>
+            <legend>Tu reçois par messagerie un fichier <code>facture.apk</code> d'un inconnu. Que fais-tu ?</legend>
+            <label class="choice"><input type="radio" name="q5" value="a"> Je l'installe pour voir son contenu.</label>
+            <label class="choice"><input type="radio" name="q5" value="b"> Je vérifie la provenance par un canal indépendant et je ne l'installe pas si elle n'est pas fiable.</label>
+            <label class="choice"><input type="radio" name="q5" value="c"> Je le renomme en <code>facture.pdf</code>.</label>
+          </fieldset>
+          <button class="button" type="button" data-check="q5" data-answer="b" data-good="Exact. Une extension de programme et une provenance inconnue imposent de ne pas installer le fichier." data-bad="Renommer un fichier ne le transforme pas en document sûr. N'installe pas un programme dont la source n'est pas fiable.">Vérifier</button>
+          <p class="feedback" aria-live="polite"></p>
+        </div>
+        <div class="lesson-footer">
+          <span class="muted">À retenir : un logiciel doit répondre à un besoin, être compatible et provenir d'une source fiable.</span>
+          <button class="button primary mark-complete" type="button">Marquer comme maîtrisée</button>
+        </div>
+      </article>
+
+      <article class="panel lesson" id="lesson-6" data-title="Comprendre Internet et le Web">
+        <header class="lesson-header">
+          <span class="lesson-number">06</span>
+          <div>
+            <h2>Comprendre Internet et le Web</h2>
+            <p class="lesson-subtitle">Distinguer réseau, Internet, navigateur, site Web et adresse.</p>
+          </div>
+        </header>
+        <h3>Situation de départ</h3>
+        <p>Tu dis « Internet ne marche pas », mais tu peux parfois ouvrir une application de messagerie sans parvenir à consulter un site. Pour diagnostiquer le problème, il faut distinguer la connexion réseau, l'accès à Internet et le service que tu essaies d'utiliser.</p>
+
+        <h3>1. Qu'est-ce qu'un réseau informatique ?</h3>
+        <p>Un réseau relie des appareils afin qu'ils puissent échanger des données. Il peut être local, par exemple les appareils connectés au même routeur dans un bureau, ou étendu entre plusieurs lieux. Les appareils communiquent grâce à des règles communes appelées protocoles.</p>
+        <p>Le routeur oriente les données entre différents réseaux. Le modem ou l'équipement d'accès permet de relier le réseau local à l'infrastructure du fournisseur. Selon la technologie, ces fonctions peuvent être réunies dans un seul appareil.</p>
+
+        <h3>2. Internet n'est pas le Web</h3>
+        <div class="grid-2">
+          <div class="mini-card"><h4>Internet</h4><p>Réseau mondial de réseaux interconnectés qui transporte des données grâce à des protocoles communs.</p></div>
+          <div class="mini-card"><h4>Web (WWW)</h4><p>Service qui permet de consulter des ressources reliées entre elles, généralement à l'aide d'un navigateur et de protocoles Web.</p></div>
+          <div class="mini-card"><h4>Navigateur</h4><p>Application qui affiche les pages et permet de consulter des sites : Chrome, Firefox, Safari, Edge, etc.</p></div>
+          <div class="mini-card"><h4>Moteur de recherche</h4><p>Service qui indexe des contenus et aide à trouver des pages : ce n'est ni Internet ni le navigateur.</p></div>
+        </div>
+
+        <h3>3. Comprendre une adresse Web</h3>
+        <p>Une adresse Web (URL) indique où se trouve une ressource et comment y accéder. Dans <code>https://www.exemple.cg/formation/catalogue</code>, on distingue le protocole, le nom de domaine et le chemin de la ressource.</p>
+        <div class="callout">
+          <strong>Les trois éléments à examiner</strong>
+          <ul class="key-points">
+            <li><strong>Protocole :</strong> <code>https</code> indique une connexion chiffrée entre le navigateur et le site.</li>
+            <li><strong>Domaine :</strong> <code>www.exemple.cg</code> identifie le nom du site demandé.</li>
+            <li><strong>Chemin :</strong> <code>/formation/catalogue</code> désigne une ressource ou une page sur ce site.</li>
+          </ul>
+        </div>
+        <p>HTTPS protège la confidentialité et l'intégrité de la connexion entre le navigateur et le site, mais ne prouve pas que le site est honnête. Un site frauduleux peut lui aussi utiliser HTTPS. Vérifie le nom de domaine et le contexte avant de saisir des informations.</p>
+
+        <h3>4. Wi-Fi, données mobiles et consommation</h3>
+        <p>Le Wi-Fi relie ton appareil à un réseau local sans fil. Il ne signifie pas automatiquement que l'accès à Internet est disponible : le routeur peut fonctionner alors que la connexion du fournisseur est interrompue. Les données mobiles utilisent le réseau de l'opérateur et consomment généralement le volume prévu par ton forfait.</p>
+        <p>Pour économiser les données, télécharge les documents volumineux lorsque tu disposes d'une connexion adaptée, désactive la lecture automatique des vidéos si elle n'est pas utile et vérifie les paramètres de synchronisation. Attention : une application peut consommer des données en arrière-plan.</p>
+
+        <h3>5. Comprendre le téléchargement et l'envoi</h3>
+        <p><strong>Télécharger</strong> signifie recevoir une copie d'une ressource depuis un service distant vers ton appareil. <strong>Téléverser</strong> ou envoyer signifie transmettre un fichier de ton appareil vers un service distant. Dans les deux cas, vérifie l'emplacement du fichier, le destinataire et la confidentialité des données.</p>
+        <p>Un lien de partage peut donner accès à un document sans que le destinataire télécharge immédiatement une copie. Vérifie les droits d'accès : privé, personnes invitées, ou toute personne disposant du lien. Le réglage le plus ouvert n'est pas toujours le plus pratique ni le plus sûr.</p>
+
+        <h3>6. Diagnostiquer un accès Internet</h3>
+        <ol class="steps">
+          <li>Vérifie que l'appareil est connecté au bon réseau.</li>
+          <li>Teste un deuxième site ou service fiable.</li>
+          <li>Vérifie si d'autres appareils du même réseau ont le même problème.</li>
+          <li>Si un seul site échoue, le problème peut venir du site, du navigateur ou de son adresse.</li>
+          <li>Si tous les appareils échouent, vérifie le routeur et l'état du service auprès du fournisseur.</li>
+          <li>Ne communique jamais ton mot de passe Wi-Fi ou les identifiants de ton routeur à un inconnu qui prétend vouloir « réparer » la connexion.</li>
+        </ol>
+
+        <div class="activity">
+          <h3>Atelier pratique — lire une adresse et tester une connexion</h3>
+          <ol class="steps">
+            <li>Ouvre un navigateur et consulte un site institutionnel dont tu connais l'adresse.</li>
+            <li>Repère le protocole, le domaine et le chemin dans la barre d'adresse.</li>
+            <li>Ouvre un deuxième site et compare les domaines.</li>
+            <li>Déconnecte puis reconnecte le Wi-Fi si tu as l'autorisation, et vérifie l'accès.</li>
+            <li>Repère où le navigateur enregistre les fichiers téléchargés, sans télécharger de contenu douteux.</li>
+          </ol>
+          <details><summary>Réponse attendue</summary><div class="detail-body">
+            <p>Tu dois pouvoir expliquer la différence entre Internet et le Web, identifier le navigateur et le domaine, puis dire si le problème semble concerner un appareil, un réseau ou un site particulier.</p>
+          </div></details>
+        </div>
+
+        <div class="question">
+          <fieldset>
+            <legend>Un site affiche HTTPS dans la barre d'adresse. Qu'est-ce que cela prouve ?</legend>
+            <label class="choice"><input type="radio" name="q6" value="a"> Que le site est forcément officiel et digne de confiance.</label>
+            <label class="choice"><input type="radio" name="q6" value="b"> Que la connexion entre le navigateur et le site est chiffrée, sans garantir l'honnêteté du site.</label>
+            <label class="choice"><input type="radio" name="q6" value="c"> Que le site ne collecte aucune donnée.</label>
+          </fieldset>
+          <button class="button" type="button" data-check="q6" data-answer="b" data-good="Exact. HTTPS sécurise le transport, pas la réputation ni l'intention du site." data-bad="HTTPS n'est pas un label de confiance. Il protège la connexion, mais un site frauduleux peut aussi l'utiliser.">Vérifier</button>
+          <p class="feedback" aria-live="polite"></p>
+        </div>
+        <div class="lesson-footer">
+          <span class="muted">À retenir : Internet est l'infrastructure ; le Web est un service qui l'utilise.</span>
+          <button class="button primary mark-complete" type="button">Marquer comme maîtrisée</button>
+        </div>
+      </article>
+
       <!-- MODULE_CONTENT_END -->
       <section class="panel" id="module-status">
         <h2>Progression du module</h2>
