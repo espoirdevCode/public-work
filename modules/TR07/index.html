@@ -254,6 +254,13 @@
       transform-origin: 3px 21px;
     }
 
+    .voice-status {
+      min-height: 1.35em;
+      margin: 7px 2px 0;
+      color: var(--chalk-dim);
+      font-size: 0.82rem;
+    }
+
     /* Contrôles sobres sous la scène */
     .controls-bar {
       display: flex;
@@ -386,6 +393,7 @@
           <button type="button" id="btn-cc" class="ctrl-btn" aria-pressed="true">Sous-titres</button>
           <button type="button" id="btn-speed" class="ctrl-btn">Vitesse 1×</button>
         </div>
+        <p id="voice-status" class="voice-status" role="status" aria-live="polite">La voix off est prête.</p>
       </main>
 
       <!-- Unique sidebar : Sommaire des étapes -->
@@ -491,56 +499,58 @@
       }
     }
 
+    function setVoiceStatus(message) {
+      const status = document.getElementById("voice-status");
+      if (status) status.textContent = message;
+    }
+
     function narrate(text, runId) {
       stopSpeech();
       const sp = state.speeds[state.speedIdx];
 
-      if (state.muted || !state.speechOK) {
-        return new Promise(resolve => {
-          const totalMs = Math.max(3600, (text.length * 42) / sp);
-          let elapsed = 0;
-          const timer = setInterval(() => {
-            if (runId !== state.runId) {
-              clearInterval(timer);
-              resolve();
-              return;
-            }
-            if (!state.isPlaying && !state.waitingUser) return;
-            elapsed += 50;
-            if (elapsed >= totalMs) {
-              clearInterval(timer);
-              resolve();
-            }
-          }, 50);
-        });
+      if (state.muted) {
+        setVoiceStatus("Voix off désactivée.");
+        return Promise.resolve();
+      }
+      if (!state.speechOK || typeof SpeechSynthesisUtterance === "undefined") {
+        setVoiceStatus("La synthèse vocale n’est pas disponible dans ce navigateur.");
+        return Promise.resolve();
       }
 
       return new Promise(resolve => {
-        try {
-          const utt = new SpeechSynthesisUtterance(text);
-          utt.lang = "fr-FR";
-          if (!state.frVoice) state.frVoice = pickFrenchVoice();
-          if (state.frVoice) utt.voice = state.frVoice;
-          utt.rate = sp === 1.5 ? 1.3 : sp === 1.25 ? 1.15 : 1.02;
-          utt.pitch = 1.03;
+        let finished = false;
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = "fr-FR";
+        state.frVoice = state.frVoice || pickFrenchVoice();
+        if (state.frVoice) utterance.voice = state.frVoice;
+        utterance.rate = sp === 1.5 ? 1.22 : sp === 1.25 ? 1.1 : 1;
+        utterance.pitch = 1.02;
+        utterance.volume = 1;
 
-          let doneFlag = false;
-          const finish = () => {
-            if (doneFlag) return;
-            doneFlag = true;
-            if (state.voiceTimer) {
-              clearTimeout(state.voiceTimer);
-              state.voiceTimer = null;
-            }
-            resolve();
-          };
-
-          utt.onend = finish;
-          utt.onerror = finish;
-          state.voiceTimer = setTimeout(finish, Math.max(7000, (text.length * 90) / sp));
-          window.speechSynthesis.speak(utt);
-        } catch (err) {
+        const finish = message => {
+          if (finished) return;
+          finished = true;
+          if (runId === state.runId && message) setVoiceStatus(message);
           resolve();
+        };
+
+        utterance.onstart = () => {
+          if (runId === state.runId) {
+            const voiceName = utterance.voice && utterance.voice.name;
+            setVoiceStatus(voiceName ? `Voix off en cours · ${voiceName}` : "Voix off en cours · Français");
+          }
+        };
+        utterance.onend = () => finish("Narration terminée.");
+        utterance.onerror = event => {
+          const reason = event && event.error ? event.error : "indisponible";
+          finish(`La voix off a rencontré un problème (${reason}). Vérifie le son et les voix françaises de ton navigateur.`);
+        };
+
+        try {
+          window.speechSynthesis.resume();
+          window.speechSynthesis.speak(utterance);
+        } catch (error) {
+          finish("Impossible de démarrer la voix off. Vérifie les paramètres audio du navigateur.");
         }
       });
     }
@@ -1997,75 +2007,86 @@
 
     function animateBoard(group, runId) {
       return new Promise(resolve => {
-        const paths = Array.from(group.querySelectorAll("path"));
+        const paths = Array.from(group.querySelectorAll("path")).map((node, index) => {
+          let length = 0;
+          try { length = node.getTotalLength(); } catch (error) {}
+          node.style.strokeDasharray = length || "none";
+          node.style.strokeDashoffset = length;
+          return { node, length, index };
+        }).filter(item => item.length > 0);
         const texts = Array.from(group.querySelectorAll("text"));
-
-        paths.forEach(p => {
-          try {
-            const len = p.getTotalLength();
-            p.style.strokeDasharray = len;
-            p.style.strokeDashoffset = len;
-          } catch (e) {}
-        });
-        texts.forEach(t => (t.style.opacity = "0"));
-
-        const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        if (reduceMotion || typeof gsap === "undefined") {
-          paths.forEach(p => { p.style.strokeDasharray = "none"; p.style.strokeDashoffset = "0"; });
-          texts.forEach(t => { t.style.opacity = "1"; });
-          chalkStylus.style.opacity = "0";
-          resolve();
-          return;
-        }
-        const speed = state.speeds[state.speedIdx];
-        const tl = gsap.timeline();
-
-        paths.forEach((p, i) => {
-          let len = 0;
-          try { len = p.getTotalLength(); } catch (e) { len = 0; }
-          if (len > 0) {
-            const dur = Math.min(0.38, Math.max(0.08, (len / 560) / speed));
-            tl.to(p, {
-              strokeDashoffset: 0,
-              duration: dur,
-              ease: "power2.out",
-              onUpdate: () => {
-                if (runId !== state.runId) return;
-                try {
-                  const cur = parseFloat(p.style.strokeDashoffset);
-                  const pt = p.getPointAtLength(Math.max(0, Math.min(len, len - cur)));
-                  placeStylus(p, pt.x, pt.y);
-                } catch (e) {}
-              }
-            }, i * 0.065);
-          }
+        texts.forEach(node => {
+          node.style.opacity = "0";
+          node.style.transition = "none";
         });
 
-        texts.forEach((t, i) => {
-          const at = Math.min(tl.duration() * 0.72, 0.2 + i * 0.075);
-          tl.to(t, { opacity: 1, duration: 0.24 / speed, ease: "power1.out" }, at);
-        });
+        const reducedMotion = window.matchMedia &&
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const stagger = reducedMotion ? 0.006 : 0.018;
+        const pathDuration = item => reducedMotion
+          ? 0.14
+          : Math.min(0.34, Math.max(0.09, (item.length / 650) / state.speeds[state.speedIdx]));
+        const pathStart = item => Math.min(4.2, item.index * stagger);
+        const lastPathEnd = paths.reduce((end, item) =>
+          Math.max(end, pathStart(item) + pathDuration(item)), 0);
+        const textStart = Math.max(0.12, lastPathEnd * 0.58);
+        const textDuration = reducedMotion ? 0.12 : 0.24 / state.speeds[state.speedIdx];
+        let elapsed = 0;
+        let previousTime = 0;
+        let activePath = null;
 
-        const watcher = setInterval(() => {
+        const frame = now => {
           if (runId !== state.runId) {
-            clearInterval(watcher);
-            tl.kill();
+            chalkStylus.style.opacity = "0";
             resolve();
             return;
           }
-          tl.timeScale(state.speeds[state.speedIdx]);
-          if (state.isPlaying || state.waitingUser) {
-            if (tl.paused()) tl.play();
-          } else {
-            if (!tl.paused()) tl.pause();
+          if (previousTime && (state.isPlaying || state.waitingUser)) {
+            elapsed += Math.min(64, now - previousTime) / 1000 * state.speeds[state.speedIdx];
           }
-        }, 50);
+          previousTime = now;
 
-        tl.eventCallback("onComplete", () => {
-          clearInterval(watcher);
-          chalkStylus.style.opacity = "0";
+          let latest = null;
+          for (const item of paths) {
+            const progress = Math.max(0, Math.min(1,
+              (elapsed - pathStart(item)) / pathDuration(item)));
+            item.node.style.strokeDashoffset = String(item.length * (1 - progress));
+            if (progress > 0 && progress < 1) latest = { item, progress };
+          }
+
+          if (latest && latest.item !== activePath) {
+            activePath = latest.item;
+            try {
+              const point = activePath.node.getPointAtLength(activePath.length * latest.progress);
+              placeStylus(activePath.node, point.x, point.y);
+            } catch (error) {}
+          }
+
+          texts.forEach((node, index) => {
+            const start = textStart + index * 0.035;
+            const progress = Math.max(0, Math.min(1, (elapsed - start) / textDuration));
+            node.style.opacity = String(progress);
+          });
+
+          const endTime = Math.max(lastPathEnd, textStart + texts.length * 0.035 + textDuration);
+          if (elapsed >= endTime) {
+            paths.forEach(({ node }) => {
+              node.style.strokeDasharray = "none";
+              node.style.strokeDashoffset = "0";
+            });
+            texts.forEach(node => { node.style.opacity = "1"; });
+            chalkStylus.style.opacity = "0";
+            resolve();
+            return;
+          }
+          requestAnimationFrame(frame);
+        };
+
+        if (!paths.length && !texts.length) {
           resolve();
-        });
+          return;
+        }
+        requestAnimationFrame(frame);
       });
     }
 
@@ -2163,6 +2184,8 @@
       state.isPlaying = true;
       document.getElementById("launch-gate").style.display = "none";
       document.getElementById("btn-audio").setAttribute("aria-pressed", String(!state.muted));
+      setVoiceStatus(state.muted ? "Voix off désactivée." : "Préparation de la voix off…");
+      if (state.speechOK) window.speechSynthesis.resume();
       playScene(0);
     }
 
