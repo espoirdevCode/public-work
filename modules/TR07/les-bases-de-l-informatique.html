@@ -1,0 +1,702 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101820">
+  <title>TR07 — Les bases de l'informatique | ORIENT</title>
+  <meta name="description" content="Cours interactif pour comprendre les appareils numériques, les systèmes, les fichiers, les logiciels, Internet et les bases de la sécurité numérique.">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #101820;
+      --surface: #17232e;
+      --surface-2: #1e2d39;
+      --surface-3: #263847;
+      --text: #f2f6f9;
+      --muted: #a9bac7;
+      --line: #344957;
+      --blue: #65c7f2;
+      --green: #76d7a3;
+      --yellow: #f3d477;
+      --red: #ff9292;
+      --radius: 16px;
+      --content: 920px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    a { color: var(--blue); }
+    a:focus-visible, button:focus-visible, summary:focus-visible {
+      outline: 3px solid var(--yellow);
+      outline-offset: 3px;
+    }
+    .shell { width: min(100% - 32px, 1240px); margin-inline: auto; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid var(--line);
+      background: rgb(16 24 32 / 94%);
+      backdrop-filter: blur(12px);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 64px;
+    }
+    .brand { font-weight: 750; letter-spacing: .02em; }
+    .brand small { display: block; color: var(--muted); font-size: .72rem; font-weight: 500; }
+    .top-actions { display: flex; align-items: center; gap: 8px; }
+    .button {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 14px;
+      color: var(--text);
+      background: var(--surface-2);
+    }
+    .button:hover { border-color: var(--blue); }
+    .button.primary { color: #07131b; background: var(--blue); border-color: var(--blue); font-weight: 700; }
+    .progress-wrap { height: 4px; background: var(--surface-3); }
+    .progress-bar { width: 0; height: 100%; background: var(--green); transition: width .25s ease; }
+    .hero { padding: 44px 0 30px; }
+    .eyebrow { color: var(--blue); font-size: .78rem; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+    h1, h2, h3, h4 { line-height: 1.2; }
+    h1 { max-width: 850px; margin: 10px 0 14px; font-size: clamp(2rem, 5vw, 3.8rem); letter-spacing: -.04em; }
+    h2 { margin: 0 0 16px; font-size: clamp(1.55rem, 3vw, 2.25rem); }
+    h3 { margin: 26px 0 10px; font-size: 1.25rem; }
+    h4 { margin: 18px 0 8px; font-size: 1.02rem; }
+    p { margin: 0 0 14px; }
+    .lead { max-width: 760px; color: #d5e0e8; font-size: 1.12rem; }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+    .meta-chip { padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: .82rem; }
+    .layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 28px; align-items: start; padding-bottom: 70px; }
+    .sidebar {
+      position: sticky;
+      top: 88px;
+      max-height: calc(100vh - 110px);
+      overflow: auto;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+    .sidebar h2 { margin: 0 0 12px; font-size: .95rem; }
+    .lesson-nav { display: grid; gap: 5px; }
+    .lesson-nav a {
+      display: flex;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: .88rem;
+    }
+    .lesson-nav a:hover, .lesson-nav a[aria-current="step"] { color: var(--text); background: var(--surface-3); }
+    .lesson-nav .num { color: var(--blue); font-variant-numeric: tabular-nums; }
+    main { min-width: 0; }
+    .panel {
+      margin-bottom: 18px;
+      padding: clamp(18px, 3vw, 28px);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+    .lesson { scroll-margin-top: 92px; }
+    .lesson-header { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 20px; }
+    .lesson-number {
+      display: grid;
+      flex: 0 0 44px;
+      width: 44px;
+      height: 44px;
+      place-items: center;
+      border-radius: 13px;
+      color: #07131b;
+      background: var(--blue);
+      font-weight: 800;
+    }
+    .lesson-header h2 { margin: 0 0 6px; }
+    .lesson-subtitle { margin: 0; color: var(--muted); }
+    .outcomes, .key-points, .steps, .check-list { padding-left: 22px; }
+    .outcomes li, .key-points li, .steps li, .check-list li { margin: 7px 0; }
+    .callout {
+      margin: 18px 0;
+      padding: 15px 17px;
+      border-left: 4px solid var(--blue);
+      border-radius: 0 12px 12px 0;
+      background: #1a303e;
+    }
+    .callout.warning { border-color: var(--yellow); background: #302c1d; }
+    .callout.success { border-color: var(--green); background: #1c3029; }
+    .callout strong { display: block; margin-bottom: 4px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 16px 0; }
+    .mini-card { padding: 15px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); }
+    .mini-card h4 { margin-top: 0; }
+    .mini-card p:last-child { margin-bottom: 0; }
+    .diagram {
+      margin: 18px 0;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #111d26;
+      overflow-x: auto;
+    }
+    .diagram svg { display: block; width: 100%; min-width: 420px; height: auto; }
+    .diagram figcaption { margin-top: 8px; color: var(--muted); font-size: .84rem; }
+    .table-wrap { overflow-x: auto; margin: 16px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+    th, td { padding: 10px 12px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { background: var(--surface-3); }
+    .activity {
+      margin: 20px 0;
+      padding: 18px;
+      border: 1px solid #456173;
+      border-radius: 14px;
+      background: #172a37;
+    }
+    .activity h3 { margin-top: 0; color: var(--blue); }
+    details { margin: 12px 0; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); }
+    summary { padding: 11px 14px; cursor: pointer; font-weight: 650; }
+    details .detail-body { padding: 0 14px 13px; color: #d4e0e8; }
+    .question { margin: 16px 0; padding: 14px; border: 1px solid var(--line); border-radius: 12px; }
+    .question legend { padding: 0 6px; font-weight: 700; }
+    .choice { display: flex; gap: 10px; align-items: flex-start; margin: 8px 0; color: #dce6ed; }
+    .choice input { margin-top: 6px; accent-color: var(--green); }
+    .feedback { min-height: 24px; margin-top: 10px; font-weight: 650; }
+    .feedback.good { color: var(--green); }
+    .feedback.bad { color: var(--red); }
+    .lesson-footer { display: flex; justify-content: space-between; gap: 12px; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line); }
+    .muted { color: var(--muted); }
+    .source-list li { margin: 9px 0; overflow-wrap: anywhere; }
+    footer { padding: 26px 0 50px; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+    @media (max-width: 820px) {
+      .layout { grid-template-columns: 1fr; gap: 14px; }
+      .sidebar { position: static; max-height: none; }
+      .lesson-nav { display: flex; overflow-x: auto; padding-bottom: 4px; }
+      .lesson-nav a { flex: 0 0 auto; }
+    }
+    @media (max-width: 560px) {
+      .shell { width: min(100% - 22px, 1240px); }
+      .topbar-inner { min-height: 58px; }
+      .top-actions .button:not(.primary) { display: none; }
+      .hero { padding-top: 30px; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .panel { padding: 17px; }
+      .lesson-footer { flex-direction: column; }
+      .lesson-footer .button { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <div class="brand">ORIENT <small>TR07 · SOCLE TRANSVERSAL</small></div>
+      <div class="top-actions">
+        <button class="button" id="read-current" type="button">Écouter cette leçon</button>
+        <button class="button" id="stop-reading" type="button">Arrêter la voix</button>
+        <button class="button primary" id="resume-course" type="button">Reprendre</button>
+      </div>
+    </div>
+    <div class="progress-wrap" aria-label="Progression du cours"><div class="progress-bar" id="progress-bar"></div></div>
+  </header>
+
+  <section class="hero shell">
+    <div class="eyebrow">Module transversal · Tous les parcours</div>
+    <h1>Les bases de l'informatique</h1>
+    <p class="lead">Comprendre les appareils numériques, savoir les utiliser avec méthode, retrouver ses informations, accéder à Internet et protéger ses données. Le but n'est pas de devenir technicien informatique : c'est de devenir autonome dans les situations numériques courantes de la vie et du travail.</p>
+    <div class="meta-row">
+      <span class="meta-chip">Code : TR07</span>
+      <span class="meta-chip">Niveau : débutant</span>
+      <span class="meta-chip">9 leçons</span>
+      <span class="meta-chip">Prérequis : aucun</span>
+      <span class="meta-chip">Approche : pratique guidée</span>
+    </div>
+  </section>
+
+  <div class="shell layout">
+    <aside class="sidebar" aria-label="Sommaire du module">
+      <h2>Dans ce module</h2>
+      <nav class="lesson-nav" id="lesson-nav">
+        <a href="#lesson-1"><span class="num">01</span> Comprendre un appareil</a>
+        <a href="#lesson-2"><span class="num">02</span> Manipuler et connecter</a>
+        <a href="#lesson-3"><span class="num">03</span> Système d'exploitation</a>
+        <a href="#lesson-4"><span class="num">04</span> Fichiers et dossiers</a>
+        <a href="#lesson-5"><span class="num">05</span> Logiciels et formats</a>
+        <a href="#lesson-6"><span class="num">06</span> Internet et Web</a>
+        <a href="#lesson-7"><span class="num">07</span> Rechercher l'information</a>
+        <a href="#lesson-8"><span class="num">08</span> Communiquer en ligne</a>
+        <a href="#lesson-9"><span class="num">09</span> Sécurité numérique</a>
+        <a href="#final-assessment"><span class="num">10</span> Évaluation finale</a>
+      </nav>
+      <p class="muted" style="font-size:.78rem;margin:14px 0 0">La progression est enregistrée sur cet appareil lorsque le navigateur autorise le stockage local.</p>
+    </aside>
+
+    <main id="course-content">
+      <section class="panel" id="module-guide">
+        <h2>Avant de commencer</h2>
+        <p>Tu peux suivre ce cours sur un ordinateur, une tablette ou un smartphone. Certaines manipulations sont plus faciles sur ordinateur ; si tu n'en as pas, réalise les variantes proposées sur téléphone ou observe les étapes avec un autre apprenant.</p>
+        <div class="grid-2">
+          <div class="mini-card">
+            <h4>Ce que tu sauras faire</h4>
+            <ul class="outcomes">
+              <li>Identifier les composants essentiels d'un appareil.</li>
+              <li>Utiliser un système et gérer tes fichiers.</li>
+              <li>Installer et utiliser un logiciel avec prudence.</li>
+              <li>Comprendre une connexion Internet et un site Web.</li>
+              <li>Rechercher, communiquer et protéger tes données.</li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <h4>Comment apprendre</h4>
+            <ul class="outcomes">
+              <li>Lis une notion, puis explique-la avec tes mots.</li>
+              <li>Observe la démonstration et reproduis-la.</li>
+              <li>Fais l'activité avant d'ouvrir le corrigé.</li>
+              <li>Recommence jusqu'à pouvoir agir sans aide.</li>
+              <li>Garde les preuves de tes réalisations.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="callout">
+          <strong>Une règle importante</strong>
+          Un cours numérique ne remplace pas la manipulation. Si tu lis comment créer un dossier sans en créer un toi-même, tu connais la procédure, mais tu n'as pas encore démontré la compétence.
+        </div>
+      </section>
+
+      <article class="panel lesson" id="lesson-1" data-title="Comprendre un appareil numérique">
+        <header class="lesson-header">
+          <span class="lesson-number">01</span>
+          <div>
+            <h2>Comprendre un appareil numérique</h2>
+            <p class="lesson-subtitle">Distinguer matériel, logiciel, données et périphériques.</p>
+          </div>
+        </header>
+        <h3>Situation de départ</h3>
+        <p>Tu dois préparer un CV, envoyer un document à un recruteur et conserver une copie de ton travail. Tu utilises un ordinateur ou un téléphone, mais sais-tu ce qui se passe entre le moment où tu appuies sur une touche et celui où le document apparaît à l'écran ? Comprendre les grandes parties d'un appareil aide à mieux l'utiliser et à expliquer un problème.</p>
+
+        <h3>1. Qu'est-ce qu'un ordinateur ?</h3>
+        <p>Un ordinateur est un appareil électronique qui reçoit des données, les traite selon des instructions, peut les conserver et produit un résultat. Un ordinateur n'est pas forcément un ordinateur de bureau : un portable, une tablette et un smartphone réalisent aussi des traitements informatiques.</p>
+        <figure class="diagram">
+          <svg viewBox="0 0 760 210" role="img" aria-labelledby="flow-title flow-desc">
+            <title id="flow-title">Cycle de traitement de l'information</title>
+            <desc id="flow-desc">Des données entrent, sont traitées par l'appareil, peuvent être stockées, puis un résultat est présenté.</desc>
+            <defs><marker id="arrow-a" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="none" stroke="#65c7f2" stroke-width="1.5"/></marker></defs>
+            <g font-family="system-ui" text-anchor="middle">
+              <rect x="8" y="55" width="160" height="92" rx="13" fill="#203746" stroke="#65c7f2" stroke-width="2"/>
+              <text x="88" y="91" fill="#65c7f2" font-size="17" font-weight="700">ENTRÉE</text>
+              <text x="88" y="117" fill="#f2f6f9" font-size="14">Clavier, caméra,</text><text x="88" y="136" fill="#f2f6f9" font-size="14">micro, capteur</text>
+              <path d="M170 101 H207" stroke="#65c7f2" stroke-width="2" marker-end="url(#arrow-a)"/>
+              <rect x="214" y="55" width="160" height="92" rx="13" fill="#203746" stroke="#76d7a3" stroke-width="2"/>
+              <text x="294" y="91" fill="#76d7a3" font-size="17" font-weight="700">TRAITEMENT</text>
+              <text x="294" y="117" fill="#f2f6f9" font-size="14">Processeur +</text><text x="294" y="136" fill="#f2f6f9" font-size="14">instructions</text>
+              <path d="M376 101 H413" stroke="#65c7f2" stroke-width="2" marker-end="url(#arrow-a)"/>
+              <rect x="420" y="55" width="160" height="92" rx="13" fill="#203746" stroke="#f3d477" stroke-width="2"/>
+              <text x="500" y="91" fill="#f3d477" font-size="17" font-weight="700">STOCKAGE</text>
+              <text x="500" y="117" fill="#f2f6f9" font-size="14">Mémoire interne,</text><text x="500" y="136" fill="#f2f6f9" font-size="14">disque, carte</text>
+              <path d="M582 101 H619" stroke="#65c7f2" stroke-width="2" marker-end="url(#arrow-a)"/>
+              <rect x="626" y="55" width="126" height="92" rx="13" fill="#203746" stroke="#ff9292" stroke-width="2"/>
+              <text x="689" y="91" fill="#ff9292" font-size="17" font-weight="700">SORTIE</text>
+              <text x="689" y="117" fill="#f2f6f9" font-size="14">Écran, son,</text><text x="689" y="136" fill="#f2f6f9" font-size="14">impression</text>
+            </g>
+          </svg>
+          <figcaption>Le modèle entrée → traitement → stockage → sortie est une représentation simplifiée. Les opérations réelles peuvent se dérouler en parallèle.</figcaption>
+        </figure>
+
+        <h3>2. Le matériel : les éléments que l'on peut toucher</h3>
+        <p>Le matériel (hardware) regroupe les composants physiques. Les éléments visibles ne sont qu'une partie de l'appareil : plusieurs composants importants se trouvent à l'intérieur.</p>
+        <div class="grid-2">
+          <div class="mini-card">
+            <h4>Processeur (CPU)</h4>
+            <p>Il exécute les instructions et réalise une grande partie des calculs. Il ne stocke pas durablement tes documents.</p>
+          </div>
+          <div class="mini-card">
+            <h4>Mémoire vive (RAM)</h4>
+            <p>Elle garde temporairement les données et programmes en cours d'utilisation. Son contenu disparaît généralement lorsque l'appareil est éteint.</p>
+          </div>
+          <div class="mini-card">
+            <h4>Stockage (SSD, disque, mémoire flash)</h4>
+            <p>Il conserve les fichiers et les applications même après l'arrêt de l'appareil, jusqu'à leur suppression ou une panne.</p>
+          </div>
+          <div class="mini-card">
+            <h4>Carte mère et alimentation</h4>
+            <p>La carte mère relie les composants. La batterie ou le bloc d'alimentation fournit l'énergie nécessaire.</p>
+          </div>
+        </div>
+        <div class="callout warning">
+          <strong>Ne confonds pas RAM et stockage</strong>
+          La RAM ressemble à une table de travail : elle sert à ce qui est ouvert maintenant. Le stockage ressemble à une armoire : il conserve les documents pour plus tard. Ajouter du stockage ne remplace pas automatiquement une mémoire vive insuffisante.
+        </div>
+
+        <h3>3. Les périphériques : communiquer avec l'appareil</h3>
+        <p>Un périphérique permet d'envoyer des informations à l'appareil ou de recevoir un résultat. Certains périphériques font les deux.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Catégorie</th><th>Exemples</th><th>Rôle</th></tr></thead>
+            <tbody>
+              <tr><td>Entrée</td><td>Clavier, souris, microphone, scanner, caméra</td><td>Envoyer une commande ou une donnée à l'appareil.</td></tr>
+              <tr><td>Sortie</td><td>Écran, haut-parleurs, imprimante, vidéoprojecteur</td><td>Présenter le résultat du traitement.</td></tr>
+              <tr><td>Entrée et sortie</td><td>Écran tactile, casque avec microphone, clé USB (lecture et écriture)</td><td>Échanger des informations dans les deux sens.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>4. Le logiciel : les instructions qui font fonctionner l'appareil</h3>
+        <p>Un logiciel (software) est un ensemble de programmes et de données qui indique à l'appareil comment réaliser des tâches. Le système d'exploitation coordonne le matériel et permet de lancer les applications. Une application répond à un besoin précis : écrire, communiquer, consulter une carte ou gérer des photos.</p>
+        <p>Exemple : le clavier est du matériel ; le système qui interprète les touches est un logiciel ; le texte saisi est une donnée ; l'écran est un périphérique de sortie.</p>
+
+        <h3>5. Les données : ce que l'appareil manipule</h3>
+        <p>Une donnée peut être un texte, un nombre, une photo, un son, une vidéo, une position géographique ou une information saisie dans un formulaire. Une donnée devient utile lorsqu'elle est organisée et interprétée dans un contexte.</p>
+
+        <div class="activity">
+          <h3>Atelier pratique — cartographier ton appareil</h3>
+          <ol class="steps">
+            <li>Choisis un appareil que tu utilises réellement : smartphone, tablette ou ordinateur.</li>
+            <li>Note sa marque et son modèle si tu les connais. Ne publie pas son numéro de série ni ses identifiants.</li>
+            <li>Repère au moins trois éléments matériels, deux périphériques et trois logiciels ou applications.</li>
+            <li>Pour une action simple (prendre une photo, écrire un message), décris les données d'entrée, le traitement et le résultat.</li>
+          </ol>
+          <details><summary>Voir un exemple de réponse</summary><div class="detail-body">
+            <p><strong>Action :</strong> prendre une photo avec un smartphone.</p>
+            <p><strong>Entrée :</strong> lumière captée par l'objectif et commande de déclenchement.</p>
+            <p><strong>Traitement :</strong> le processeur et le logiciel photo transforment les informations du capteur en fichier image.</p>
+            <p><strong>Stockage :</strong> la photo est enregistrée dans la mémoire de l'appareil ou sur un espace configuré.</p>
+            <p><strong>Sortie :</strong> l'image s'affiche à l'écran et peut être partagée si l'utilisateur le décide.</p>
+          </div></details>
+        </div>
+
+        <div class="question">
+          <fieldset>
+            <legend>Vérifie ta compréhension : quelle affirmation est correcte ?</legend>
+            <label class="choice"><input type="radio" name="q1" value="a"> La RAM conserve toujours les documents après l'arrêt.</label>
+            <label class="choice"><input type="radio" name="q1" value="b"> Le processeur exécute des instructions ; le stockage conserve les fichiers.</label>
+            <label class="choice"><input type="radio" name="q1" value="c"> Un écran est toujours un périphérique d'entrée uniquement.</label>
+          </fieldset>
+          <button class="button" type="button" data-check="q1" data-answer="b" data-good="Exact. Tu distingues bien traitement et conservation." data-bad="Pas tout à fait. Revois la différence entre processeur, RAM et stockage.">Vérifier</button>
+          <p class="feedback" aria-live="polite"></p>
+        </div>
+        <div class="lesson-footer">
+          <span class="muted">À retenir : matériel, logiciel, données et périphériques ont des rôles différents.</span>
+          <button class="button primary mark-complete" type="button">Marquer comme maîtrisée</button>
+        </div>
+      </article>
+
+      <article class="panel lesson" id="lesson-2" data-title="Manipuler et connecter un appareil">
+        <header class="lesson-header">
+          <span class="lesson-number">02</span>
+          <div>
+            <h2>Manipuler et connecter un appareil</h2>
+            <p class="lesson-subtitle">Démarrer, arrêter, recharger et relier les équipements correctement.</p>
+          </div>
+        </header>
+        <h3>Situation de départ</h3>
+        <p>Tu dois participer à une réunion en ligne depuis un téléphone ou un ordinateur. La batterie est presque vide, le son sort du mauvais appareil et la connexion ne fonctionne pas. Avant de chercher une solution compliquée, il faut savoir identifier les commandes et les connexions de base.</p>
+
+        <h3>1. Démarrer, verrouiller, mettre en veille et arrêter</h3>
+        <p>Ces actions ne sont pas interchangeables :</p>
+        <ul class="key-points">
+          <li><strong>Démarrer :</strong> charger le système et rendre l'appareil disponible.</li>
+          <li><strong>Verrouiller :</strong> protéger l'accès à la session sans fermer nécessairement les applications.</li>
+          <li><strong>Mettre en veille :</strong> réduire la consommation tout en permettant une reprise rapide.</li>
+          <li><strong>Redémarrer :</strong> arrêter puis relancer le système ; cela peut résoudre certains dysfonctionnements temporaires.</li>
+          <li><strong>Éteindre :</strong> fermer la session et arrêter le système selon la procédure prévue.</li>
+        </ul>
+        <div class="callout">
+          <strong>Le bon réflexe</strong>
+          Enregistre ton travail avant de redémarrer ou d'éteindre. Si une application ne répond plus, attends quelques instants, observe le message affiché et évite de couper brutalement l'alimentation tant que ce n'est pas nécessaire.
+        </div>
+
+        <h3>2. Reconnaître les connecteurs et les connexions</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Connexion</th><th>À quoi elle sert</th><th>Précaution</th></tr></thead>
+            <tbody>
+              <tr><td>USB-A / USB-C</td><td>Transférer des données, connecter des accessoires et parfois recharger.</td><td>Un connecteur identique ne garantit pas les mêmes capacités de vitesse ou de puissance.</td></tr>
+              <tr><td>HDMI</td><td>Transmettre l'image et souvent le son vers un écran ou vidéoprojecteur.</td><td>Sélectionner la bonne source sur l'écran externe.</td></tr>
+              <tr><td>Prise audio</td><td>Brancher un casque ou un microphone compatible.</td><td>Vérifier le périphérique sélectionné dans les paramètres de son.</td></tr>
+              <tr><td>Wi-Fi</td><td>Relier l'appareil à un réseau sans fil.</td><td>Vérifier le nom du réseau et ne pas se connecter à un réseau inconnu par simple curiosité.</td></tr>
+              <tr><td>Bluetooth</td><td>Relier des accessoires proches : casque, clavier, enceinte.</td><td>Associer uniquement l'appareil attendu et désactiver la connexion lorsqu'elle n'est pas utile.</td></tr>
+              <tr><td>Données mobiles</td><td>Accéder au réseau via la carte SIM et le forfait de l'opérateur.</td><td>Surveiller la consommation et les coûts du forfait.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>3. Utiliser l'énergie sans abîmer le matériel</h3>
+        <p>Utilise un chargeur compatible avec l'appareil et un câble en bon état. Évite les câbles dénudés, les prises endommagées, l'humidité et les branchements forcés. Ne couvre pas les ouvertures de ventilation d'un ordinateur. Si l'appareil chauffe anormalement, gonfle, dégage une odeur ou présente une batterie déformée, cesse de l'utiliser et demande l'avis d'un technicien qualifié.</p>
+        <p>Dans un environnement où l'alimentation électrique peut être interrompue, prends l'habitude d'enregistrer régulièrement ton travail. Une batterie de secours ou un onduleur peut aider selon le type d'appareil et le besoin, mais ne remplace pas une sauvegarde.</p>
+
+        <h3>4. Diagnostiquer une connexion simple</h3>
+        <ol class="steps">
+          <li>Vérifie que le Wi-Fi ou les données mobiles sont activés.</li>
+          <li>Vérifie le mode avion : s'il est activé, certaines connexions radio sont coupées.</li>
+          <li>Sur Wi-Fi, confirme le nom du réseau et sa disponibilité ; ressaisis le mot de passe si nécessaire.</li>
+          <li>Teste avec une autre application ou un autre site pour savoir si le problème est général.</li>
+          <li>Si tu utilises un routeur, observe ses voyants sans modifier au hasard sa configuration.</li>
+          <li>Redémarre proprement l'appareil ou le routeur uniquement si les vérifications précédentes n'ont pas suffi.</li>
+        </ol>
+        <div class="callout warning">
+          <strong>Attention aux réseaux publics</strong>
+          Un réseau Wi-Fi ouvert n'est pas automatiquement fiable. Évite d'y réaliser des opérations sensibles si tu ne peux pas vérifier sa légitimité. Le cadenas du navigateur et HTTPS protègent une partie de l'échange, mais ne prouvent pas que le site est honnête.
+        </div>
+
+        <div class="activity">
+          <h3>Atelier pratique — préparer une réunion en ligne</h3>
+          <ol class="steps">
+            <li>Charge ton appareil et vérifie son niveau de batterie.</li>
+            <li>Connecte un casque ou sélectionne les haut-parleurs et le microphone attendus.</li>
+            <li>Connecte-toi à un réseau que tu connais et vérifie l'accès à Internet.</li>
+            <li>Ouvre une application de réunion ou son écran de test, sans rejoindre une réunion privée sans autorisation.</li>
+            <li>Vérifie le son entrant et sortant, puis déconnecte le casque si nécessaire.</li>
+          </ol>
+          <details><summary>Critères de réussite</summary><div class="detail-body">
+            <ul class="check-list">
+              <li>L'appareil est suffisamment chargé pour la tâche.</li>
+              <li>Le réseau utilisé est identifié.</li>
+              <li>Le microphone et la sortie audio sont correctement sélectionnés.</li>
+              <li>Tu sais revenir aux paramètres pour corriger un mauvais choix.</li>
+              <li>Tu sais arrêter proprement l'appareil et ses accessoires.</li>
+            </ul>
+          </div></details>
+        </div>
+
+        <div class="question">
+          <fieldset>
+            <legend>Ton ordinateur est connecté au Wi-Fi mais aucun site ne s'ouvre. Quel est le meilleur premier réflexe ?</legend>
+            <label class="choice"><input type="radio" name="q2" value="a"> Réinitialiser immédiatement le routeur aux paramètres d'usine.</label>
+            <label class="choice"><input type="radio" name="q2" value="b"> Vérifier le mode avion, le réseau et tester une autre application ou un autre site.</label>
+            <label class="choice"><input type="radio" name="q2" value="c"> Supprimer tous les fichiers temporaires.</label>
+          </fieldset>
+          <button class="button" type="button" data-check="q2" data-answer="b" data-good="Exact. On vérifie d'abord les causes simples avant de modifier la configuration." data-bad="Non. Une réinitialisation est disproportionnée et peut effacer une configuration utile.">Vérifier</button>
+          <p class="feedback" aria-live="polite"></p>
+        </div>
+        <div class="lesson-footer">
+          <span class="muted">À retenir : vérifier avant de modifier ; enregistrer avant d'arrêter.</span>
+          <button class="button primary mark-complete" type="button">Marquer comme maîtrisée</button>
+        </div>
+      </article>
+
+      <article class="panel lesson" id="lesson-3" data-title="Comprendre le système d'exploitation">
+        <header class="lesson-header">
+          <span class="lesson-number">03</span>
+          <div>
+            <h2>Comprendre le système d'exploitation</h2>
+            <p class="lesson-subtitle">Naviguer dans l'interface, gérer une session et régler les paramètres essentiels.</p>
+          </div>
+        </header>
+        <h3>Situation de départ</h3>
+        <p>Tu allumes un appareil et tu vois un écran d'accueil, des icônes, des menus et des notifications. Ce n'est pas le matériel qui présente directement tous ces éléments : c'est le système d'exploitation qui organise l'utilisation de l'appareil.</p>
+
+        <h3>1. Le rôle du système d'exploitation</h3>
+        <p>Un système d'exploitation (Operating System ou OS) est le logiciel de base qui gère les ressources de l'appareil et fournit un environnement aux applications. Il coordonne notamment le processeur, la mémoire, le stockage, les périphériques, les comptes utilisateurs et les autorisations.</p>
+        <p>Exemples : Windows, macOS et GNU/Linux sur ordinateur ; Android et iOS sur smartphone et tablette. Les interfaces varient, mais les principes restent proches : ouvrir une application, changer de réglage, gérer un compte, connecter un périphérique et fermer une session.</p>
+
+        <figure class="diagram">
+          <svg viewBox="0 0 720 300" role="img" aria-labelledby="os-title os-desc">
+            <title id="os-title">Le système d'exploitation fait le lien entre les applications et le matériel</title>
+            <desc id="os-desc">Les applications utilisent les services du système d'exploitation, qui coordonne les ressources matérielles.</desc>
+            <g font-family="system-ui" text-anchor="middle">
+              <rect x="180" y="12" width="360" height="64" rx="12" fill="#203746" stroke="#65c7f2" stroke-width="2"/>
+              <text x="360" y="39" fill="#65c7f2" font-size="18" font-weight="700">APPLICATIONS</text>
+              <text x="360" y="60" fill="#f2f6f9" font-size="13">Navigateur · messagerie · lecteur vidéo</text>
+              <path d="M360 78 V112" stroke="#a9bac7" stroke-width="2"/>
+              <path d="M352 104 L360 114 L368 104" fill="none" stroke="#a9bac7" stroke-width="2"/>
+              <rect x="130" y="120" width="460" height="72" rx="12" fill="#1c3029" stroke="#76d7a3" stroke-width="2"/>
+              <text x="360" y="151" fill="#76d7a3" font-size="19" font-weight="700">SYSTÈME D'EXPLOITATION</text>
+              <text x="360" y="175" fill="#f2f6f9" font-size="13">Comptes · fichiers · mémoire · périphériques · sécurité</text>
+              <path d="M360 194 V224" stroke="#a9bac7" stroke-width="2"/>
+              <path d="M352 216 L360 226 L368 216" fill="none" stroke="#a9bac7" stroke-width="2"/>
+              <rect x="40" y="234" width="640" height="54" rx="12" fill="#302c1d" stroke="#f3d477" stroke-width="2"/>
+              <text x="360" y="267" fill="#f3d477" font-size="18" font-weight="700">MATÉRIEL : CPU · RAM · STOCKAGE · ÉCRAN · CLAVIER · RÉSEAU</text>
+            </g>
+          </svg>
+          <figcaption>Schéma conceptuel : les applications ne contrôlent généralement pas directement chaque composant matériel.</figcaption>
+        </figure>
+
+        <h3>2. Reconnaître les éléments de l'interface</h3>
+        <div class="grid-2">
+          <div class="mini-card"><h4>Bureau ou écran d'accueil</h4><p>Point de départ pour accéder aux applications, aux fichiers et aux raccourcis.</p></div>
+          <div class="mini-card"><h4>Fenêtre ou application</h4><p>Espace dans lequel un programme s'exécute. Plusieurs fenêtres peuvent être ouvertes en même temps.</p></div>
+          <div class="mini-card"><h4>Barre des tâches ou dock</h4><p>Zone d'accès rapide aux applications ouvertes ou épinglées, selon le système.</p></div>
+          <div class="mini-card"><h4>Paramètres</h4><p>Réglages du réseau, de l'écran, du son, de la langue, de la confidentialité et des comptes.</p></div>
+          <div class="mini-card"><h4>Notifications</h4><p>Messages émis par le système ou les applications. Certaines sont utiles, d'autres peuvent être trompeuses.</p></div>
+          <div class="mini-card"><h4>Menu et recherche</h4><p>Moyens de retrouver une application, un réglage ou un fichier sans parcourir tous les dossiers.</p></div>
+        </div>
+
+        <h3>3. Comprendre les comptes et les sessions</h3>
+        <p>Un compte utilisateur permet au système d'associer des paramètres, des fichiers et des autorisations à une personne ou à un rôle. Une session est la période pendant laquelle ce compte est ouvert. Sur un appareil partagé, utilise si possible ton propre compte et verrouille l'écran lorsque tu t'éloignes.</p>
+        <p>Un compte administrateur peut modifier des réglages importants et installer des logiciels. Un compte standard limite certaines actions afin de réduire les erreurs et les risques. Ne demande pas des droits administrateur pour une tâche qui n'en a pas besoin.</p>
+
+        <h3>4. Modifier les paramètres avec méthode</h3>
+        <ol class="steps">
+          <li>Décris le résultat recherché : augmenter le volume, changer la langue ou connecter un réseau.</li>
+          <li>Ouvre les paramètres du système, pas un site trouvé au hasard.</li>
+          <li>Repère la catégorie concernée (son, réseau, affichage, compte, confidentialité).</li>
+          <li>Modifie un réglage à la fois.</li>
+          <li>Vérifie le résultat et reviens en arrière si le changement crée un problème.</li>
+        </ol>
+        <div class="callout warning">
+          <strong>Ne clique pas sur toutes les notifications</strong>
+          Une notification qui affirme que ton appareil est infecté et te pousse à appeler un numéro ou à installer un programme peut être une publicité trompeuse ou une tentative d'escroquerie. Ferme-la et vérifie la situation depuis les paramètres ou l'outil de sécurité officiel.
+        </div>
+
+        <h3>5. Mises à jour et compatibilité</h3>
+        <p>Une mise à jour peut corriger des erreurs, améliorer la stabilité ou fermer une faille de sécurité. Vérifie que l'appareil dispose d'assez de batterie, d'espace et d'une connexion adaptée avant une mise à jour importante. Pour les appareils professionnels, respecte les consignes de l'organisation : certaines mises à jour doivent être testées ou planifiées.</p>
+
+        <div class="activity">
+          <h3>Atelier pratique — faire le tour des paramètres</h3>
+          <ol class="steps">
+            <li>Ouvre les paramètres de ton appareil.</li>
+            <li>Retrouve les sections réseau, affichage, son, langue, stockage et confidentialité.</li>
+            <li>Repère le nom de la version du système sans partager de numéro de série ou d'identifiant sensible.</li>
+            <li>Vérifie si une mise à jour est proposée, sans l'installer si tu n'as pas l'autorisation ou si les conditions ne sont pas réunies.</li>
+            <li>Verrouille l'écran puis déverrouille-le avec la méthode configurée.</li>
+          </ol>
+          <details><summary>Corrigé attendu</summary><div class="detail-body">
+            <p>Tu as réussi si tu peux retrouver les réglages demandés sans changer des options au hasard, identifier le système utilisé et expliquer la différence entre un compte utilisateur et une session ouverte.</p>
+          </div></details>
+        </div>
+
+        <div class="question">
+          <fieldset>
+            <legend>Quel est le rôle principal du système d'exploitation ?</legend>
+            <label class="choice"><input type="radio" name="q3" value="a"> Remplacer tous les logiciels et toutes les applications.</label>
+            <label class="choice"><input type="radio" name="q3" value="b"> Gérer les ressources de l'appareil et fournir un environnement aux applications.</label>
+            <label class="choice"><input type="radio" name="q3" value="c"> Garantir que tous les fichiers sont automatiquement sauvegardés sur Internet.</label>
+          </fieldset>
+          <button class="button" type="button" data-check="q3" data-answer="b" data-good="Exact. Le système coordonne les ressources et permet aux applications de fonctionner." data-bad="Revois la section sur le rôle du système : il coordonne l'appareil, mais ne garantit pas la sauvegarde de tous les fichiers.">Vérifier</button>
+          <p class="feedback" aria-live="polite"></p>
+        </div>
+        <div class="lesson-footer">
+          <span class="muted">À retenir : le système organise les ressources et l'accès aux applications.</span>
+          <button class="button primary mark-complete" type="button">Marquer comme maîtrisée</button>
+        </div>
+      </article>
+
+      <!-- MODULE_CONTENT_END -->
+      <section class="panel" id="module-status">
+        <h2>Progression du module</h2>
+        <p>Les leçons suivantes seront accessibles dans cette version du cours au fur et à mesure de leur ajout.</p>
+        <p class="muted" id="status-message" aria-live="polite">3 premières leçons disponibles dans cette version de travail.</p>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <div class="shell">
+      <p><strong>ORIENT · TR07</strong> — Les bases de l'informatique.</p>
+      <p>Support pédagogique de travail. Les interfaces et menus peuvent varier selon la marque, le modèle, la version du système et les réglages de l'appareil.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+      const lessons = Array.from(document.querySelectorAll(".lesson"));
+      const progressBar = document.getElementById("progress-bar");
+      const nav = document.getElementById("lesson-nav");
+      const statusMessage = document.getElementById("status-message");
+      const storageKey = "orient-tr07-progress-v1";
+      let completed = new Set();
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey) || "[]");
+        if (Array.isArray(saved)) completed = new Set(saved.filter(Number.isInteger));
+      } catch (_) {
+        completed = new Set();
+      }
+
+      function saveProgress() {
+        try { localStorage.setItem(storageKey, JSON.stringify(Array.from(completed))); }
+        catch (_) { statusMessage.textContent = "La progression ne peut pas être enregistrée sur cet appareil."; }
+        const percent = lessons.length ? Math.round(completed.size / lessons.length * 100) : 0;
+        progressBar.style.width = percent + "%";
+        statusMessage.textContent = completed.size + " leçon(s) maîtrisée(s) sur " + lessons.length + " (" + percent + "%).";
+        lessons.forEach((lesson, index) => {
+          const link = nav.querySelector('a[href="#' + lesson.id + '"]');
+          if (link) link.dataset.completed = completed.has(index + 1) ? "true" : "false";
+        });
+      }
+
+      lessons.forEach((lesson, index) => {
+        const button = lesson.querySelector(".mark-complete");
+        if (button) {
+          button.textContent = completed.has(index + 1) ? "Leçon maîtrisée ✓" : "Marquer comme maîtrisée";
+          button.addEventListener("click", () => {
+            if (completed.has(index + 1)) completed.delete(index + 1);
+            else completed.add(index + 1);
+            button.textContent = completed.has(index + 1) ? "Leçon maîtrisée ✓" : "Marquer comme maîtrisée";
+            saveProgress();
+          });
+        }
+      });
+
+      document.querySelectorAll("[data-check]").forEach(button => {
+        button.addEventListener("click", () => {
+          const name = button.dataset.check;
+          const selected = document.querySelector('input[name="' + name + '"]:checked');
+          const feedback = button.parentElement.querySelector(".feedback");
+          if (!selected) {
+            feedback.textContent = "Choisis une réponse avant de vérifier.";
+            feedback.className = "feedback bad";
+            return;
+          }
+          const correct = selected.value === button.dataset.answer;
+          feedback.textContent = correct ? button.dataset.good : button.dataset.bad;
+          feedback.className = "feedback " + (correct ? "good" : "bad");
+        });
+      });
+
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          nav.querySelectorAll("a").forEach(link => link.removeAttribute("aria-current"));
+          const active = nav.querySelector('a[href="#' + entry.target.id + '"]');
+          if (active) active.setAttribute("aria-current", "step");
+        });
+      }, { rootMargin: "-20% 0px -65% 0px" });
+      lessons.forEach(lesson => observer.observe(lesson));
+
+      document.getElementById("resume-course").addEventListener("click", () => {
+        const next = lessons.find((lesson, index) => !completed.has(index + 1)) || lessons[0];
+        next.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      document.getElementById("read-current").addEventListener("click", () => {
+        if (!("speechSynthesis" in window)) {
+          statusMessage.textContent = "La lecture vocale n'est pas disponible dans ce navigateur.";
+          return;
+        }
+        const current = lessons.find(lesson => {
+          const rect = lesson.getBoundingClientRect();
+          return rect.top < window.innerHeight * 0.65 && rect.bottom > 120;
+        }) || lessons[0];
+        const text = current.innerText.replace(/\s+/g, " ").slice(0, 12000);
+        speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = "fr-FR";
+        utterance.rate = 0.95;
+        speechSynthesis.speak(utterance);
+      });
+
+      document.getElementById("stop-reading").addEventListener("click", () => {
+        if ("speechSynthesis" in window) speechSynthesis.cancel();
+      });
+
+      saveProgress();
+    }());
+  </script>
+</body>
+</html>
