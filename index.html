@@ -1,0 +1,2366 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>ORIENT · Les bases de l'informatique</title>
+  <meta name="description" content="Cours ORIENT interactif sur les bases de l’informatique : appareils, systèmes, fichiers, logiciels, Internet, information, collaboration et sécurité numérique." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Inter:wght@400;500;600&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js" onerror="this.onerror=null;this.src='https://unpkg.com/roughjs@4.6.6/bundled/rough.js'"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <style>
+    :root {
+      --bg-slate: #0c0f12;
+      --bg-card: #12171d;
+      --bg-elevated: #182029;
+      --wood: #5e3f26;
+      --wood-dark: #382313;
+      --border-soft: #263241;
+      --chalk-white: #f8fafc;
+      --chalk-dim: #94a3b8;
+      --chalk-yellow: #fde047;
+      --chalk-cyan: #38bdf8;
+      --chalk-green: #4ade80;
+      --chalk-coral: #fb7185;
+      --chalk-violet: #c084fc;
+      color-scheme: dark;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: inherit;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      background-color: var(--bg-slate);
+      color: var(--chalk-white);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-image: radial-gradient(rgba(248, 250, 252, 0.03) 1px, transparent 0);
+      background-size: 28px 28px;
+      overflow-x: hidden;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    button:focus-visible {
+      outline: 2px solid var(--chalk-yellow);
+      outline-offset: 2px;
+    }
+
+    .app-shell {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 14px 16px 28px;
+    }
+
+    /* En-tête minimaliste : titre + barre de progression discrète */
+    .topbar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .topbar h1 {
+      margin: 0;
+      font-family: 'Architects Daughter', cursive;
+      font-weight: 400;
+      font-size: clamp(1.3rem, 2.3vw, 1.8rem);
+      color: var(--chalk-white);
+    }
+
+    .top-progress {
+      height: 5px;
+      width: 100%;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.16);
+      overflow: hidden;
+    }
+
+    .top-progress > i {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: var(--chalk-yellow);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* Grille : Sommaire en haut sur mobile, unique sidebar à droite sur PC */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .toc-sidebar {
+      order: -1;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 12px 14px;
+    }
+
+    @media (min-width: 980px) {
+      .main-grid {
+        grid-template-columns: 1fr 270px;
+      }
+      .toc-sidebar {
+        order: 2;
+        position: sticky;
+        top: 14px;
+      }
+    }
+
+    .toc-title {
+      margin: 0 0 8px;
+      font-family: 'Patrick Hand', cursive;
+      font-size: 1.25rem;
+      color: var(--chalk-yellow);
+      font-weight: 400;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-direction: row;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    @media (min-width: 980px) {
+      .toc-list {
+        flex-direction: column;
+        overflow-x: visible;
+        padding-bottom: 0;
+      }
+    }
+
+    .toc-item {
+      flex: 0 0 auto;
+      text-align: left;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: transparent;
+      border: 1px solid transparent;
+      font-size: 0.85rem;
+      color: var(--chalk-dim);
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    @media (min-width: 980px) {
+      .toc-item {
+        white-space: normal;
+        width: 100%;
+      }
+    }
+
+    .toc-item:hover {
+      background: var(--bg-elevated);
+      color: var(--chalk-white);
+    }
+
+    .toc-item[aria-current="true"] {
+      background: rgba(253, 224, 71, 0.12);
+      border-color: rgba(253, 224, 71, 0.45);
+      color: var(--chalk-white);
+      font-weight: 500;
+    }
+
+    /* Tableau noir ardoise encadré de bois */
+    .board-frame {
+      border: 9px solid var(--wood);
+      border-radius: 14px;
+      box-shadow: 0 0 0 2px var(--wood-dark), inset 0 0 36px rgba(0, 0, 0, 0.55);
+      background: #0c0f12;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stage-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      min-height: 440px;
+      background: #0c0f12;
+      overflow: hidden;
+    }
+
+    svg#scene-svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    svg#scene-svg .interactive-node {
+      cursor: pointer;
+    }
+
+    svg#scene-svg .interactive-node:hover {
+      filter: brightness(1.12);
+    }
+
+    /* Sous-titres fixés en bas de la scène : fond noir opaque + texte blanc */
+    .scene-subtitles {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 5;
+      background: #000000;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 10px 18px;
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .scene-subtitles.hidden-cc {
+      display: none;
+    }
+
+    .scene-subtitles p {
+      margin: 0;
+      font-family: 'Patrick Hand', cursive;
+      font-size: clamp(1rem, 1.8vw, 1.24rem);
+      color: #ffffff;
+      line-height: 1.32;
+    }
+
+    /* Bâton de craie animé */
+    #chalk-stylus {
+      position: fixed;
+      width: 24px;
+      height: 24px;
+      pointer-events: none;
+      z-index: 30;
+      opacity: 0;
+      transform-origin: 3px 21px;
+    }
+
+    /* Contrôles sobres sous la scène */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .ctrl-btn {
+      padding: 8px 15px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-soft);
+      font-size: 0.88rem;
+      transition: border-color 0.15s ease;
+    }
+
+    .ctrl-btn:hover {
+      border-color: var(--chalk-cyan);
+    }
+
+    .ctrl-btn.primary {
+      background: var(--chalk-yellow);
+      color: #161306;
+      border-color: var(--chalk-yellow);
+      font-weight: 600;
+    }
+
+    .ctrl-btn[aria-pressed="false"] {
+      opacity: 0.52;
+    }
+
+    /* Écran de lancement épuré */
+    #launch-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(12, 15, 18, 0.95);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .launch-card {
+      max-width: 480px;
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 28px 24px;
+      text-align: center;
+    }
+
+    .launch-card h2 {
+      margin: 0 0 10px;
+      font-family: 'Architects Daughter', cursive;
+      font-weight: 400;
+      font-size: 1.75rem;
+      color: var(--chalk-yellow);
+    }
+
+    .launch-card p {
+      margin: 0 0 22px;
+      font-size: 0.94rem;
+      color: var(--chalk-dim);
+      line-height: 1.55;
+    }
+
+    .launch-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Écran d'accueil pour activer l'audio -->
+  <div id="launch-gate">
+    <div class="launch-card">
+      <h2>Les bases de l’informatique</h2>
+      <p>
+        Un cours guidé et illustré pour comprendre les appareils numériques, utiliser les outils du quotidien, rechercher l’information et protéger ses données.
+      </p>
+      <div class="launch-actions">
+        <button type="button" id="btn-start-audio" class="ctrl-btn primary">Démarrer avec la voix off</button>
+        <button type="button" id="btn-start-silent" class="ctrl-btn">Sans le son</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bâton de craie animé -->
+  <div id="chalk-stylus" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="24" height="24">
+      <path d="M2.5 21.5 L6.8 20 L19.8 7 C20.8 6 20.8 4.3 19.8 3.3 C18.8 2.3 17.1 2.3 16.1 3.3 L3.1 16.3 L2.5 21.5 Z" fill="#f8fafc" stroke="#38bdf8" stroke-width="1.4" stroke-linejoin="round" />
+      <path d="M3.1 16.3 L6.8 20 L2.5 21.5 Z" fill="#fde047" />
+    </svg>
+  </div>
+
+  <div class="app-shell">
+    <!-- En-tête minimaliste -->
+    <header class="topbar">
+      <h1>ORIENT · Les bases de l’informatique</h1>
+      <div class="top-progress" aria-hidden="true">
+        <i id="progress-indicator"></i>
+      </div>
+    </header>
+
+    <div class="main-grid">
+      <!-- Scène centrale tableau noir encadré de bois -->
+      <main>
+        <div class="board-frame">
+          <div class="stage-wrap" id="stage-wrap">
+            <svg id="scene-svg" viewBox="0 0 960 540" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Tableau noir interactif"></svg>
+            <div class="scene-subtitles" id="scene-subtitles">
+              <p id="subtitle-line"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contrôles sobres sous la scène -->
+        <div class="controls-bar">
+          <button type="button" id="btn-prev" class="ctrl-btn">Précédent</button>
+          <button type="button" id="btn-pp" class="ctrl-btn primary">Pause</button>
+          <button type="button" id="btn-next" class="ctrl-btn">Suivant</button>
+          <button type="button" id="btn-audio" class="ctrl-btn" aria-pressed="true">Voix off</button>
+          <button type="button" id="btn-cc" class="ctrl-btn" aria-pressed="true">Sous-titres</button>
+          <button type="button" id="btn-speed" class="ctrl-btn">Vitesse 1×</button>
+        </div>
+      </main>
+
+      <!-- Unique sidebar : Sommaire des étapes -->
+      <aside class="toc-sidebar" aria-label="Sommaire">
+        <h2 class="toc-title">Sommaire</h2>
+        <div class="toc-list" id="toc-list"></div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. PARAMÈTRES DE TRACÉ À MAIN LEVÉE (SEED FIXE, ZÉRO DÉBORDEMENT)
+    // =========================================================================
+    const SKETCH = {
+      roughness: 1.0,
+      bowing: 0.8,
+      strokeWidth: 2,
+      seed: 4242,
+      fillStyle: "hachure",
+      hachureAngle: -36,
+      hachureGap: 7,
+      fillWeight: 0.85
+    };
+
+    const INK = {
+      white: "#f8fafc",
+      dim: "#94a3b8",
+      yellow: "#fde047",
+      cyan: "#38bdf8",
+      green: "#4ade80",
+      coral: "#fb7185",
+      violet: "#c084fc"
+    };
+
+    // =========================================================================
+    // 2. DÉFINITION DES 9 SCÈNES (VOIX OFF FLUIDE SANS NUMÉRO DE SCÈNE)
+    // =========================================================================
+    const SCENES = [
+      { title: "Comprendre un appareil numérique", narration: "Un appareil numérique reçoit des informations, les traite, les conserve et restitue un résultat. Un téléphone, un ordinateur ou une tablette suivent ce même principe. Dans ce cours, tu vas apprendre à reconnaître leurs composants, à les utiliser correctement et à adopter des habitudes fiables pour étudier, communiquer et travailler.", draw: drawScene1 },
+      { title: "Manipuler et connecter un appareil", narration: "Utiliser un appareil ne consiste pas seulement à appuyer sur son écran. Il faut savoir le démarrer, le verrouiller, utiliser les périphériques, gérer l’énergie et choisir une connexion adaptée. Tu vas aussi apprendre les gestes qui évitent les pertes de données et les manipulations risquées.", draw: drawScene2 },
+      { title: "Comprendre le système d’exploitation", narration: "Le système d’exploitation est le logiciel principal qui fait fonctionner l’appareil. Il organise les applications, les fichiers, les comptes, les périphériques et les réglages. Comprendre son rôle permet de mieux se repérer, de résoudre des problèmes simples et de garder un appareil à jour.", draw: drawScene3 },
+      { title: "Organiser les fichiers et les dossiers", narration: "Un fichier est une information enregistrée ; un dossier sert à classer plusieurs fichiers. Une organisation claire permet de retrouver rapidement un devoir, un CV ou un document professionnel. Tu vas apprendre à nommer, déplacer, copier, rechercher et sauvegarder tes fichiers.", draw: drawScene4 },
+      { title: "Comprendre les logiciels et les formats", narration: "Un logiciel permet d’effectuer une tâche : rédiger, calculer, présenter, communiquer ou créer. Les formats indiquent comment les informations sont enregistrées. Savoir choisir un logiciel et un format évite les problèmes de compatibilité et facilite le partage de documents.", draw: drawScene5 },
+      { title: "Comprendre Internet et le Web", narration: "Internet est un réseau mondial qui relie des appareils. Le Web est un service qui fonctionne grâce à ce réseau et que l’on consulte avec un navigateur. Distinguer Wi-Fi, Internet, navigateur, moteur de recherche et site Web aide à mieux comprendre les connexions et leurs limites.", draw: drawScene6 },
+      { title: "Rechercher et évaluer l’information", narration: "Trouver une information ne suffit pas : il faut vérifier si elle est fiable, récente et adaptée à la question. Une recherche efficace utilise des mots-clés précis, compare plusieurs sources et examine l’auteur, la date et les preuves. Tu vas apprendre à ne pas confondre visibilité et crédibilité.", draw: drawScene7 },
+      { title: "Communiquer et collaborer en ligne", narration: "Les outils numériques permettent d’échanger des messages, d’envoyer des documents et de travailler à plusieurs. Mais une communication professionnelle demande de la clarté, du respect et de la prudence. Tu vas apprendre à choisir le bon canal, partager un fichier correctement et protéger les informations des autres.", draw: drawScene8 },
+      { title: "Protéger ses appareils et ses données", narration: "La sécurité numérique repose sur des habitudes simples et régulières : mises à jour, mots de passe uniques, authentification renforcée, sauvegardes et vigilance face aux messages suspects. Tu vas apprendre à reconnaître les risques courants et à réagir sans paniquer lorsqu’un problème survient.", draw: drawScene9 }
+    ];
+
+    // =========================================================================
+    // 3. ÉTAT DE L'APPLICATION
+    // =========================================================================
+    const svgEl = document.getElementById("scene-svg");
+    const rc = rough.svg(svgEl);
+    const chalkStylus = document.getElementById("chalk-stylus");
+
+    const state = {
+      idx: 0,
+      runId: 0,
+      isPlaying: false,
+      waitingUser: false,
+      muted: false,
+      ccOn: true,
+      speeds: [1, 1.25, 1.5],
+      speedIdx: 0,
+      started: false,
+      ended: false,
+      speechOK: typeof window !== "undefined" && "speechSynthesis" in window,
+      frVoice: null,
+      voiceTimer: null
+    };
+
+    // =========================================================================
+    // 4. VOIX OFF FRANÇAISE NATURELLE
+    // =========================================================================
+    function pickFrenchVoice() {
+      if (!state.speechOK) return null;
+      const list = window.speechSynthesis.getVoices();
+      if (!list || !list.length) return null;
+      return (
+        list.find(v => v.lang && v.lang.toLowerCase() === "fr-fr" && /natural|google|thomas|amelie|denise|henri|audrey/i.test(v.name)) ||
+        list.find(v => v.lang && v.lang.toLowerCase() === "fr-fr") ||
+        list.find(v => v.lang && v.lang.toLowerCase().startsWith("fr")) ||
+        null
+      );
+    }
+
+    if (state.speechOK) {
+      state.frVoice = pickFrenchVoice();
+      window.speechSynthesis.onvoiceschanged = () => {
+        state.frVoice = pickFrenchVoice();
+      };
+    }
+
+    function stopSpeech() {
+      if (state.voiceTimer) {
+        clearTimeout(state.voiceTimer);
+        state.voiceTimer = null;
+      }
+      if (state.speechOK) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+    }
+
+    function narrate(text, runId) {
+      stopSpeech();
+      const sp = state.speeds[state.speedIdx];
+
+      if (state.muted || !state.speechOK) {
+        return new Promise(resolve => {
+          const totalMs = Math.max(3600, (text.length * 42) / sp);
+          let elapsed = 0;
+          const timer = setInterval(() => {
+            if (runId !== state.runId) {
+              clearInterval(timer);
+              resolve();
+              return;
+            }
+            if (!state.isPlaying && !state.waitingUser) return;
+            elapsed += 50;
+            if (elapsed >= totalMs) {
+              clearInterval(timer);
+              resolve();
+            }
+          }, 50);
+        });
+      }
+
+      return new Promise(resolve => {
+        try {
+          const utt = new SpeechSynthesisUtterance(text);
+          utt.lang = "fr-FR";
+          if (!state.frVoice) state.frVoice = pickFrenchVoice();
+          if (state.frVoice) utt.voice = state.frVoice;
+          utt.rate = sp === 1.5 ? 1.3 : sp === 1.25 ? 1.15 : 1.02;
+          utt.pitch = 1.03;
+
+          let doneFlag = false;
+          const finish = () => {
+            if (doneFlag) return;
+            doneFlag = true;
+            if (state.voiceTimer) {
+              clearTimeout(state.voiceTimer);
+              state.voiceTimer = null;
+            }
+            resolve();
+          };
+
+          utt.onend = finish;
+          utt.onerror = finish;
+          state.voiceTimer = setTimeout(finish, Math.max(7000, (text.length * 90) / sp));
+          window.speechSynthesis.speak(utt);
+        } catch (err) {
+          resolve();
+        }
+      });
+    }
+
+    // =========================================================================
+    // 5. PRIMITIVES GRAPHIQUES ORIGINALES EN ROUGH.JS
+    // =========================================================================
+    function createGroup(parent, id = "") {
+      const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+      if (id) g.setAttribute("id", id);
+      parent.appendChild(g);
+      return g;
+    }
+
+    function addText(parent, x, y, str, opts = {}) {
+      const t = document.createElementNS("http://www.w3.org/2000/svg", "text");
+      t.setAttribute("x", x);
+      t.setAttribute("y", y);
+      t.setAttribute("text-anchor", opts.anchor || "middle");
+      t.setAttribute("dominant-baseline", opts.baseline || "middle");
+      t.setAttribute("font-family", opts.font || "'Patrick Hand', cursive");
+      t.setAttribute("font-size", opts.size || 19);
+      t.setAttribute("fill", opts.fill || INK.white);
+      if (opts.weight) t.setAttribute("font-weight", opts.weight);
+      t.textContent = str;
+      parent.appendChild(t);
+      return t;
+    }
+
+    function drawArrow(parent, x1, y1, x2, y2, color = INK.yellow, seed = 600) {
+      const g = createGroup(parent);
+      g.appendChild(rc.line(x1, y1, x2, y2, { ...SKETCH, seed, stroke: color, strokeWidth: 2.1 }));
+      const ang = Math.atan2(y2 - y1, x2 - x1);
+      const size = 12;
+      const a1 = ang - Math.PI / 6;
+      const a2 = ang + Math.PI / 6;
+      g.appendChild(rc.line(x2, y2, x2 - size * Math.cos(a1), y2 - size * Math.sin(a1), {
+        ...SKETCH, seed: seed + 1, stroke: color, strokeWidth: 2.1
+      }));
+      g.appendChild(rc.line(x2, y2, x2 - size * Math.cos(a2), y2 - size * Math.sin(a2), {
+        ...SKETCH, seed: seed + 2, stroke: color, strokeWidth: 2.1
+      }));
+      return g;
+    }
+
+    // =========================================================================
+    // 5. PERSONNAGES ET OBJETS — DESSINS PÉDAGOGIQUES SPÉCIFIQUES
+    // Toutes les scènes sont composées sur le tableau 960 × 540.
+    // Chaque objet est dessiné en SVG avec Rough.js, sans image générique.
+    // =========================================================================
+
+    function chalkLine(g, x1, y1, x2, y2, color = INK.white, seed = 10, width = 2) {
+      g.appendChild(rc.line(x1, y1, x2, y2, { ...SKETCH, seed, stroke: color, strokeWidth: width }));
+    }
+
+    function chalkRect(g, x, y, w, h, color = INK.white, seed = 20, fill = "none", width = 2) {
+      g.appendChild(rc.rectangle(x, y, w, h, {
+        ...SKETCH, seed, stroke: color, strokeWidth: width, fill,
+        fillStyle: fill === "none" ? "hachure" : "solid"
+      }));
+    }
+
+    function chalkCircle(g, x, y, d, color = INK.white, seed = 30, fill = "none", width = 2) {
+      g.appendChild(rc.circle(x, y, d, {
+        ...SKETCH, seed, stroke: color, strokeWidth: width, fill,
+        fillStyle: fill === "none" ? "hachure" : "solid"
+      }));
+    }
+
+    function chalkPolygon(g, points, color = INK.white, seed = 40, fill = "none", width = 2) {
+      g.appendChild(rc.polygon(points, {
+        ...SKETCH, seed, stroke: color, strokeWidth: width, fill,
+        fillStyle: fill === "none" ? "hachure" : "solid"
+      }));
+    }
+
+    function heading(g, title, subtitle = "") {
+      addText(g, 480, 30, title, { size: 25, fill: INK.yellow, weight: 600 });
+      if (subtitle) addText(g, 480, 61, subtitle, { size: 16, fill: INK.dim });
+    }
+
+    function caption(g, x, y, title, detail, color = INK.cyan, width = 190) {
+      chalkLine(g, x, y - 18, x, y - 5, color, 100 + Math.round(x + y));
+      addText(g, x, y + 9, title, { size: 18, fill: color });
+      addText(g, x, y + 34, detail, { size: 14, fill: INK.white });
+      return width;
+    }
+
+    function drawGround(parent, seed = 40) {
+      parent.appendChild(rc.line(30, 466, 930, 466, {
+        ...SKETCH, seed, stroke: "rgba(148, 163, 184, 0.35)", strokeWidth: 1.8
+      }));
+    }
+
+    function drawPerson(parent, x, y, cfg = {}) {
+      const g = createGroup(parent);
+      const skin = cfg.skin || "#d99a70";
+      const shirt = cfg.color || INK.cyan;
+      const seed = cfg.seed || 100;
+      const pose = cfg.pose || "standing";
+
+      // Silhouette de la tête et oreilles.
+      g.appendChild(rc.circle(x, y - 115, 66, {
+        ...SKETCH, seed: seed + 1, fill: skin, fillStyle: "solid",
+        stroke: INK.white, strokeWidth: 1.7
+      }));
+      g.appendChild(rc.circle(x - 34, y - 113, 12, {
+        ...SKETCH, seed: seed + 2, fill: skin, fillStyle: "solid", stroke: INK.white
+      }));
+      g.appendChild(rc.circle(x + 34, y - 113, 12, {
+        ...SKETCH, seed: seed + 3, fill: skin, fillStyle: "solid", stroke: INK.white
+      }));
+
+      // Cheveux : masse supérieure et mèches irrégulières.
+      g.appendChild(rc.arc(x, y - 125, 69, 54, Math.PI, Math.PI * 2, false, {
+        ...SKETCH, seed: seed + 4, stroke: "#20242a", strokeWidth: 8
+      }));
+      [-23, -11, 3, 17, 28].forEach((dx, i) => {
+        chalkLine(g, x + dx, y - 145 - (i % 2) * 4, x + dx + 5, y - 132, "#20242a", seed + 5 + i, 3);
+      });
+
+      // Visage : yeux, sourcils, nez et sourire.
+      chalkLine(g, x - 22, y - 124, x - 9, y - 127, "#38251d", seed + 12, 2);
+      chalkLine(g, x + 9, y - 127, x + 22, y - 124, "#38251d", seed + 13, 2);
+      chalkCircle(g, x - 15, y - 112, 5, "#20242a", seed + 14, "#20242a", 1);
+      chalkCircle(g, x + 15, y - 112, 5, "#20242a", seed + 15, "#20242a", 1);
+      chalkLine(g, x, y - 106, x - 3, y - 91, "#754b38", seed + 16, 1.5);
+      g.appendChild(rc.arc(x, y - 91, 25, 13, 0.12, Math.PI - 0.12, false, {
+        ...SKETCH, seed: seed + 17, stroke: "#6b382d", strokeWidth: 2
+      }));
+
+      // Cou et buste.
+      chalkRect(g, x - 11, y - 83, 22, 20, skin, seed + 18, skin, 1);
+      chalkPolygon(g, [
+        [x - 37, y - 67], [x - 17, y - 78], [x + 17, y - 78],
+        [x + 37, y - 67], [x + 51, y + 15], [x - 51, y + 15]
+      ], shirt, seed + 19, shirt + "35", 2.2);
+      chalkLine(g, x - 20, y - 68, x, y - 48, INK.white, seed + 20, 1.4);
+      chalkLine(g, x + 20, y - 68, x, y - 48, INK.white, seed + 21, 1.4);
+
+      // Bras : une pose assise rapproche les avant-bras du clavier.
+      if (pose === "typing" || pose === "sitting") {
+        chalkLine(g, x - 39, y - 53, x - 70, y - 10, skin, seed + 22, 9);
+        chalkLine(g, x + 39, y - 53, x + 70, y - 10, skin, seed + 23, 9);
+        chalkLine(g, x - 70, y - 10, x - 47, y + 1, skin, seed + 24, 7);
+        chalkLine(g, x + 70, y - 10, x + 47, y + 1, skin, seed + 25, 7);
+      } else {
+        chalkLine(g, x - 39, y - 53, x - 63, y - 5, skin, seed + 22, 9);
+        chalkLine(g, x + 39, y - 53, x + 63, y - 5, skin, seed + 23, 9);
+        chalkCircle(g, x - 63, y - 5, 13, skin, seed + 24, skin, 1);
+        chalkCircle(g, x + 63, y - 5, 13, skin, seed + 25, skin, 1);
+      }
+
+      // Pantalon, jambes et chaussures.
+      chalkRect(g, x - 42, y + 13, 84, 47, "#334155", seed + 26, "#334155", 1.8);
+      chalkLine(g, x - 20, y + 56, x - 27, y + 112, "#334155", seed + 27, 13);
+      chalkLine(g, x + 20, y + 56, x + 27, y + 112, "#334155", seed + 28, 13);
+      chalkLine(g, x - 27, y + 112, x - 51, y + 114, INK.white, seed + 29, 8);
+      chalkLine(g, x + 27, y + 112, x + 51, y + 114, INK.white, seed + 30, 8);
+
+      if (cfg.label) addText(g, x, y + 145, cfg.label, { size: 18, fill: shirt });
+      return g;
+    }
+
+    function drawLaptop(parent, x, y, scale = 1, seed = 200, opts = {}) {
+      const g = createGroup(parent);
+      const w = 260 * scale;
+      const h = 164 * scale;
+      const left = x - w / 2;
+      const top = y - h;
+      const screen = opts.screen || "Bonjour !";
+      const screenColor = opts.screenColor || INK.cyan;
+
+      // Coque et écran.
+      chalkRect(g, left, top, w, h, INK.white, seed + 1, "#111820", 2.5);
+      chalkRect(g, left + 12 * scale, top + 12 * scale, w - 24 * scale, h - 27 * scale,
+        screenColor, seed + 2, "#07131c", 1.7);
+      chalkCircle(g, x, top + 6 * scale, 4 * scale, INK.dim, seed + 3, INK.dim, 1);
+
+      // Interface visible sur l'écran.
+      chalkRect(g, left + 24 * scale, top + 25 * scale, w - 48 * scale, 18 * scale,
+        INK.dim, seed + 4, "#1b2935", 1);
+      addText(g, x, top + 35 * scale, "ORIENT", { size: 10 * scale, fill: INK.white });
+      addText(g, x, top + 80 * scale, screen, { size: 18 * scale, fill: screenColor });
+      chalkLine(g, left + 35 * scale, top + 103 * scale, left + 100 * scale, top + 103 * scale,
+        INK.dim, seed + 5, 1.2);
+      chalkLine(g, left + 35 * scale, top + 115 * scale, left + 180 * scale, top + 115 * scale,
+        INK.dim, seed + 6, 1.2);
+
+      // Charnière, base et clavier.
+      chalkPolygon(g, [
+        [left - 15 * scale, y], [left + w + 15 * scale, y],
+        [left + w - 8 * scale, y + 22 * scale], [left + 8 * scale, y + 22 * scale]
+      ], INK.white, seed + 7, "#26313d", 2.2);
+      for (let row = 0; row < 3; row++) {
+        for (let col = 0; col < 12; col++) {
+          chalkRect(g, left + (18 + col * 18) * scale, y + (3 + row * 5) * scale,
+            12 * scale, 3 * scale, INK.dim, seed + 10 + row * 20 + col, "none", 0.7);
+        }
+      }
+      chalkRect(g, x - 28 * scale, y + 18 * scale, 56 * scale, 2 * scale,
+        INK.dim, seed + 80, "none", 0.8);
+      return g;
+    }
+
+    function drawPhone(parent, x, y, scale = 1, seed = 300, label = "Téléphone") {
+      const g = createGroup(parent);
+      const w = 88 * scale, h = 154 * scale;
+      chalkRect(g, x - w / 2, y - h / 2, w, h, INK.white, seed + 1, "#111820", 2.5);
+      chalkRect(g, x - w / 2 + 7 * scale, y - h / 2 + 13 * scale,
+        w - 14 * scale, h - 29 * scale, INK.cyan, seed + 2, "#0b1d2a", 1.5);
+      chalkLine(g, x - 12 * scale, y - h / 2 + 6 * scale, x + 12 * scale,
+        y - h / 2 + 6 * scale, INK.dim, seed + 3, 2);
+      chalkCircle(g, x, y + h / 2 - 9 * scale, 8 * scale, INK.dim, seed + 4, "none", 1.2);
+      addText(g, x, y - 8 * scale, "ORIENT", { size: 10 * scale, fill: INK.white });
+      addText(g, x, y + 11 * scale, "Message", { size: 9 * scale, fill: INK.yellow });
+      if (label) addText(g, x, y + h / 2 + 22 * scale, label, { size: 15, fill: INK.cyan });
+      return g;
+    }
+
+    function drawDesktop(parent, x, y, scale = 1, seed = 400) {
+      const g = createGroup(parent);
+      const w = 230 * scale, h = 145 * scale;
+      chalkRect(g, x - w / 2, y - h, w, h, INK.white, seed + 1, "#101820", 2.3);
+      chalkRect(g, x - w / 2 + 12 * scale, y - h + 12 * scale,
+        w - 24 * scale, h - 24 * scale, INK.cyan, seed + 2, "#07131c", 1.5);
+      chalkRect(g, x - 16 * scale, y, 32 * scale, 35 * scale, INK.white, seed + 3, "#273340", 1.5);
+      chalkLine(g, x - 70 * scale, y + 37 * scale, x + 70 * scale, y + 37 * scale,
+        INK.white, seed + 4, 3);
+      chalkRect(g, x - 130 * scale, y + 47 * scale, 260 * scale, 13 * scale,
+        INK.white, seed + 5, "#26313d", 1.6);
+      addText(g, x, y - 75 * scale, "BUREAU", { size: 17 * scale, fill: INK.yellow });
+      return g;
+    }
+
+    function drawKeyboard(parent, x, y, scale = 1, seed = 500) {
+      const g = createGroup(parent);
+      chalkRect(g, x - 150 * scale, y - 42 * scale, 300 * scale, 84 * scale,
+        INK.white, seed + 1, "#18232d", 2);
+      for (let row = 0; row < 4; row++) {
+        const count = row === 3 ? 8 : 13;
+        const offset = row === 3 ? 18 : 0;
+        for (let col = 0; col < count; col++) {
+          const kw = row === 3 ? 26 : 18;
+          chalkRect(g, x - 137 * scale + offset * scale + col * 21 * scale,
+            y - 31 * scale + row * 18 * scale, kw * scale, 12 * scale,
+            INK.dim, seed + 10 + row * 20 + col, "none", 0.8);
+        }
+      }
+      addText(g, x, y + 66 * scale, "CLAVIER", { size: 16 * scale, fill: INK.cyan });
+      return g;
+    }
+
+    function drawMouse(parent, x, y, scale = 1, seed = 600) {
+      const g = createGroup(parent);
+      g.appendChild(rc.ellipse(x, y, 70 * scale, 102 * scale, {
+        ...SKETCH, seed: seed + 1, stroke: INK.white, strokeWidth: 2.2,
+        fill: "#1b2732", fillStyle: "solid"
+      }));
+      chalkLine(g, x, y - 48 * scale, x, y - 3 * scale, INK.dim, seed + 2, 1.5);
+      chalkLine(g, x - 1, y - 24 * scale, x - 1, y - 5 * scale, INK.yellow, seed + 3, 3);
+      addText(g, x, y + 73 * scale, "Souris", { size: 16, fill: INK.cyan });
+      return g;
+    }
+
+    function drawCpu(parent, x, y, scale = 1, seed = 700) {
+      const g = createGroup(parent);
+      const s = 116 * scale;
+      chalkRect(g, x - s / 2, y - s / 2, s, s, INK.yellow, seed + 1, "#17202b", 2.5);
+      chalkRect(g, x - 31 * scale, y - 31 * scale, 62 * scale, 62 * scale,
+        INK.cyan, seed + 2, "#0d2430", 1.8);
+      addText(g, x, y - 5 * scale, "CPU", { size: 21 * scale, fill: INK.white });
+      for (let i = 0; i < 5; i++) {
+        const p = -42 * scale + i * 21 * scale;
+        chalkLine(g, x - s / 2 - 12 * scale, y + p, x - s / 2, y + p, INK.yellow, seed + 10 + i, 2);
+        chalkLine(g, x + s / 2, y + p, x + s / 2 + 12 * scale, y + p, INK.yellow, seed + 20 + i, 2);
+        chalkLine(g, x + p, y - s / 2 - 12 * scale, x + p, y - s / 2, INK.yellow, seed + 30 + i, 2);
+        chalkLine(g, x + p, y + s / 2, x + p, y + s / 2 + 12 * scale, INK.yellow, seed + 40 + i, 2);
+      }
+      return g;
+    }
+
+    function drawRam(parent, x, y, seed = 800) {
+      const g = createGroup(parent);
+      chalkRect(g, x - 100, y - 20, 200, 40, INK.green, seed + 1, "#142a22", 2);
+      for (let i = 0; i < 8; i++) {
+        chalkRect(g, x - 88 + i * 23, y - 12, 16, 22, INK.green, seed + 2 + i, "#234b38", 1);
+      }
+      addText(g, x, y + 53, "MÉMOIRE VIVE · RAM", { size: 17, fill: INK.green });
+      return g;
+    }
+
+    function drawStorage(parent, x, y, seed = 900) {
+      const g = createGroup(parent);
+      chalkRect(g, x - 70, y - 60, 140, 120, INK.violet, seed + 1, "#201b32", 2.2);
+      chalkCircle(g, x, y, 55, INK.violet, seed + 2, "none", 2);
+      chalkCircle(g, x, y, 9, INK.white, seed + 3, INK.white, 1);
+      chalkLine(g, x, y, x + 35, y - 32, INK.violet, seed + 4, 2);
+      addText(g, x, y + 87, "STOCKAGE", { size: 17, fill: INK.violet });
+      return g;
+    }
+
+    function drawFolder(parent, x, y, color = INK.yellow, seed = 1000, title = "Dossier") {
+      const g = createGroup(parent);
+      chalkPolygon(g, [
+        [x - 68, y - 32], [x - 15, y - 32], [x, y - 18],
+        [x + 68, y - 18], [x + 68, y + 39], [x - 68, y + 39]
+      ], color, seed + 1, color + "24", 2.2);
+      chalkLine(g, x - 58, y - 10, x + 58, y - 10, color, seed + 2, 1.2);
+      addText(g, x, y + 64, title, { size: 17, fill: color });
+      return g;
+    }
+
+    function drawDocument(parent, x, y, color = INK.white, seed = 1100, title = "Document") {
+      const g = createGroup(parent);
+      chalkPolygon(g, [
+        [x - 48, y - 65], [x + 24, y - 65], [x + 48, y - 41],
+        [x + 48, y + 65], [x - 48, y + 65]
+      ], color, seed + 1, "#17212b", 2);
+      chalkLine(g, x + 24, y - 64, x + 24, y - 40, color, seed + 2, 1.5);
+      chalkLine(g, x + 24, y - 40, x + 47, y - 40, color, seed + 3, 1.5);
+      for (let i = 0; i < 4; i++) chalkLine(g, x - 29, y - 10 + i * 17, x + 28, y - 10 + i * 17, INK.dim, seed + 4 + i, 1.4);
+      addText(g, x, y + 91, title, { size: 16, fill: color });
+      return g;
+    }
+
+    function drawWifi(parent, x, y, seed = 1200) {
+      const g = createGroup(parent);
+      [110, 78, 46].forEach((d, i) => {
+        g.appendChild(rc.arc(x, y, d, d, Math.PI * 1.15, Math.PI * 1.85, false, {
+          ...SKETCH, seed: seed + i, stroke: INK.cyan, strokeWidth: 3 - i * 0.3
+        }));
+      });
+      chalkCircle(g, x, y + 5, 12, INK.cyan, seed + 4, INK.cyan, 1);
+      addText(g, x, y + 54, "Wi-Fi", { size: 18, fill: INK.cyan });
+      return g;
+    }
+
+    function drawCloud(parent, x, y, seed = 1300, color = INK.cyan) {
+      const g = createGroup(parent);
+      g.appendChild(rc.arc(x - 28, y + 4, 62, 48, Math.PI, Math.PI * 1.9, false, {
+        ...SKETCH, seed: seed + 1, stroke: color, strokeWidth: 2.5
+      }));
+      g.appendChild(rc.arc(x + 6, y - 8, 72, 66, Math.PI * 1.05, Math.PI * 1.95, false, {
+        ...SKETCH, seed: seed + 2, stroke: color, strokeWidth: 2.5
+      }));
+      g.appendChild(rc.arc(x + 37, y + 5, 58, 46, Math.PI * 1.1, Math.PI * 2, false, {
+        ...SKETCH, seed: seed + 3, stroke: color, strokeWidth: 2.5
+      }));
+      chalkLine(g, x - 56, y + 28, x + 63, y + 28, color, seed + 4, 2.5);
+      return g;
+    }
+
+    function drawBrowserWindow(parent, x, y, seed = 1400) {
+      const g = createGroup(parent);
+      chalkRect(g, x - 140, y - 92, 280, 184, INK.cyan, seed + 1, "#0b1822", 2.2);
+      chalkRect(g, x - 140, y - 92, 280, 30, INK.dim, seed + 2, "#26313d", 1.2);
+      [x - 120, x - 102, x - 84].forEach((cx, i) => chalkCircle(g, cx, y - 77, 7, [INK.coral, INK.yellow, INK.green][i], seed + 3 + i, "none", 1.3));
+      chalkRect(g, x - 58, y - 85, 180, 15, INK.dim, seed + 8, "#101820", 1);
+      chalkRect(g, x - 118, y - 47, 236, 26, INK.cyan, seed + 9, "#102536", 1);
+      addText(g, x, y - 34, "https://exemple.cg", { size: 12, fill: INK.white });
+      chalkRect(g, x - 112, y - 8, 72, 75, INK.violet, seed + 10, "#211d31", 1);
+      chalkLine(g, x - 24, y + 4, x + 106, y + 4, INK.white, seed + 11, 1.3);
+      chalkLine(g, x - 24, y + 22, x + 86, y + 22, INK.dim, seed + 12, 1.3);
+      chalkLine(g, x - 24, y + 40, x + 97, y + 40, INK.dim, seed + 13, 1.3);
+      return g;
+    }
+
+    function drawMagnifier(parent, x, y, seed = 1500) {
+      const g = createGroup(parent);
+      chalkCircle(g, x - 12, y - 10, 88, INK.yellow, seed + 1, "rgba(253,224,71,.06)", 3);
+      chalkLine(g, x + 20, y + 22, x + 72, y + 74, INK.yellow, seed + 2, 9);
+      addText(g, x - 12, y - 8, "?", { size: 42, fill: INK.yellow });
+      return g;
+    }
+
+    function drawEnvelope(parent, x, y, seed = 1600) {
+      const g = createGroup(parent);
+      chalkRect(g, x - 100, y - 58, 200, 116, INK.coral, seed + 1, "#251a20", 2.4);
+      chalkLine(g, x - 97, y - 55, x, y + 16, INK.coral, seed + 2, 2.3);
+      chalkLine(g, x + 97, y - 55, x, y + 16, INK.coral, seed + 3, 2.3);
+      chalkLine(g, x - 98, y + 55, x - 22, y - 3, INK.coral, seed + 4, 1.7);
+      chalkLine(g, x + 98, y + 55, x + 22, y - 3, INK.coral, seed + 5, 1.7);
+      return g;
+    }
+
+    function drawShield(parent, x, y, seed = 1700) {
+      const g = createGroup(parent);
+      chalkPolygon(g, [
+        [x, y - 74], [x + 62, y - 49], [x + 53, y + 24],
+        [x, y + 76], [x - 53, y + 24], [x - 62, y - 49]
+      ], INK.green, seed + 1, "rgba(74,222,128,.12)", 2.6);
+      chalkLine(g, x - 29, y + 2, x - 7, y + 25, INK.green, seed + 2, 5);
+      chalkLine(g, x - 7, y + 25, x + 34, y - 26, INK.green, seed + 3, 5);
+      return g;
+    }
+
+    function drawLock(parent, x, y, seed = 1800) {
+      const g = createGroup(parent);
+      chalkRect(g, x - 47, y - 2, 94, 74, INK.yellow, seed + 1, "#2a2515", 2.4);
+      g.appendChild(rc.arc(x, y - 8, 68, 78, Math.PI, Math.PI * 2, false, {
+        ...SKETCH, seed: seed + 2, stroke: INK.yellow, strokeWidth: 5
+      }));
+      chalkCircle(g, x, y + 27, 12, INK.white, seed + 3, INK.white, 1);
+      chalkLine(g, x, y + 32, x, y + 49, INK.white, seed + 4, 3);
+      return g;
+    }
+
+    function drawPrinter(parent, x, y, seed = 1900) {
+      const g = createGroup(parent);
+      chalkRect(g, x - 75, y - 18, 150, 75, INK.white, seed + 1, "#202a34", 2);
+      chalkRect(g, x - 50, y - 72, 100, 65, INK.dim, seed + 2, "#0d1820", 1.6);
+      chalkRect(g, x - 46, y + 16, 92, 68, INK.white, seed + 3, "#111820", 1.5);
+      chalkLine(g, x - 25, y + 34, x + 25, y + 34, INK.dim, seed + 4, 1.2);
+      chalkLine(g, x - 25, y + 47, x + 25, y + 47, INK.dim, seed + 5, 1.2);
+      return g;
+    }
+
+    function drawDeskScene(parent, seed = 2000) {
+      const g = createGroup(parent);
+      chalkRect(g, 80, 355, 800, 17, "#a8794c", seed + 1, "#49301e", 2);
+      chalkLine(g, 125, 372, 125, 463, "#a8794c", seed + 2, 7);
+      chalkLine(g, 835, 372, 835, 463, "#a8794c", seed + 3, 7);
+      drawLaptop(g, 525, 346, 0.78, seed + 10, { screen: "Mon devoir" });
+      drawPerson(g, 245, 354, { color: INK.cyan, skin: "#9b654a", seed: seed + 100, pose: "typing", label: "Junior" });
+      chalkCircle(g, 740, 333, 20, INK.yellow, seed + 120, "none", 1.5);
+      return g;
+    }
+
+    function drawInputProcessOutput(parent, seed = 2100) {
+      const g = createGroup(parent);
+      const xs = [145, 480, 815];
+      const colors = [INK.cyan, INK.yellow, INK.green];
+      const titles = ["ENTRÉE", "TRAITEMENT", "SORTIE"];
+      const details = ["Clavier · micro", "Processeur · mémoire", "Écran · son · papier"];
+      xs.forEach((x, i) => {
+        chalkRect(g, x - 125, 190, 250, 112, colors[i], seed + i * 10, colors[i] + "16", 2.4);
+        addText(g, x, 224, titles[i], { size: 22, fill: colors[i] });
+        addText(g, x, 263, details[i], { size: 15, fill: INK.white });
+      });
+      drawArrow(g, 275, 245, 345, 245, INK.white, seed + 50);
+      drawArrow(g, 615, 245, 685, 245, INK.white, seed + 60);
+      return g;
+    }
+
+    // =========================================================================
+    // 6. NEUF SCÈNES PRINCIPALES — UNE COMPOSITION VISUELLE DIFFÉRENTE PAR SCÈNE
+    // =========================================================================
+
+    function drawScene1(g) {
+      heading(g, "Qu'est-ce qu'un appareil numérique ?", "Junior découvre une machine qui reçoit et transforme des informations.");
+      drawPerson(g, 175, 350, { color: INK.cyan, skin: "#9b654a", seed: 2101, pose: "standing", label: "Junior" });
+      drawLaptop(g, 565, 335, 1.05, 2110, { screen: "Bonjour !" });
+      drawPhone(g, 805, 250, 0.78, 2120, "Téléphone");
+      drawArrow(g, 315, 260, 385, 260, INK.yellow, 2130);
+      addText(g, 480, 420, "Un appareil numérique manipule des informations.", { size: 21, fill: INK.white });
+      addText(g, 480, 449, "Textes · images · sons · vidéos · nombres", { size: 17, fill: INK.cyan });
+      chalkRect(g, 310, 105, 350, 55, INK.yellow, 2140, "rgba(253,224,71,.08)", 1.8);
+      addText(g, 485, 132, "Recevoir  ·  Traiter  ·  Restituer", { size: 20, fill: INK.yellow });
+    }
+
+    function drawScene2(g) {
+      heading(g, "Les éléments d'un ordinateur", "Observe l'appareil de Junior : chaque partie a une fonction.");
+      drawLaptop(g, 470, 350, 1.25, 2200, { screen: "Mon espace de travail" });
+      caption(g, 150, 145, "Écran", "Affiche les résultats", INK.cyan);
+      drawArrow(g, 245, 180, 340, 210, INK.cyan, 2210);
+      caption(g, 775, 145, "Webcam", "Capture l'image", INK.yellow);
+      drawArrow(g, 710, 180, 575, 190, INK.yellow, 2220);
+      caption(g, 150, 355, "Clavier", "Saisir du texte", INK.green);
+      drawArrow(g, 245, 345, 375, 355, INK.green, 2230);
+      caption(g, 785, 355, "Pavé tactile", "Déplacer le pointeur", INK.violet);
+      drawArrow(g, 700, 345, 580, 360, INK.violet, 2240);
+      addText(g, 480, 470, "Un ordinateur est un ensemble de composants qui coopèrent.", { size: 18, fill: INK.white });
+    }
+
+    function drawScene3(g) {
+      heading(g, "Les périphériques : communiquer avec l'appareil", "Entrer une information, la restituer ou la transporter.");
+      drawDesktop(g, 480, 315, 1.05, 2300);
+      drawKeyboard(g, 300, 390, 0.62, 2310);
+      drawMouse(g, 690, 380, 0.7, 2320);
+      drawPrinter(g, 820, 205, 2330);
+      drawArrow(g, 310, 285, 410, 250, INK.cyan, 2340);
+      drawArrow(g, 560, 260, 650, 320, INK.green, 2350);
+      addText(g, 480, 470, "Clavier et souris : entrée. Écran et imprimante : sortie.", { size: 18, fill: INK.yellow });
+    }
+
+    function drawScene4(g) {
+      heading(g, "Que se passe-t-il à l'intérieur ?", "Le processeur exécute des instructions et les mémoires conservent les données.");
+      drawCpu(g, 480, 230, 1.2, 2400);
+      drawRam(g, 210, 390, 2410);
+      drawStorage(g, 750, 385, 2420);
+      drawArrow(g, 310, 360, 410, 285, INK.green, 2430);
+      drawArrow(g, 555, 285, 680, 350, INK.violet, 2440);
+      addText(g, 480, 90, "Processeur : exécute les instructions", { size: 19, fill: INK.yellow });
+      addText(g, 210, 465, "RAM : temporaire", { size: 15, fill: INK.green });
+      addText(g, 750, 465, "Stockage : durable", { size: 15, fill: INK.violet });
+    }
+
+    function drawScene5(g) {
+      heading(g, "Comment l'ordinateur traite une information ?", "Suivons le mot que Junior tape au clavier.");
+      drawPerson(g, 115, 380, { color: INK.cyan, skin: "#9b654a", seed: 2500, pose: "typing", label: "Junior" });
+      drawKeyboard(g, 300, 380, 0.62, 2510);
+      drawArrow(g, 405, 290, 510, 290, INK.yellow, 2520);
+      drawCpu(g, 575, 285, 0.75, 2530);
+      drawArrow(g, 655, 290, 745, 290, INK.green, 2540);
+      chalkRect(g, 755, 225, 150, 115, INK.green, 2550, "#101d18", 2);
+      addText(g, 830, 265, "Bonjour", { size: 23, fill: INK.green });
+      addText(g, 830, 305, "à l'écran", { size: 15, fill: INK.white });
+      addText(g, 480, 455, "Les instructions du programme guident le traitement.", { size: 18, fill: INK.white });
+    }
+
+    function drawScene6(g) {
+      heading(g, "Le cycle entrée → traitement → sortie", "Le même principe se retrouve dans de nombreuses tâches.");
+      drawInputProcessOutput(g, 2600);
+      drawPerson(g, 145, 385, { color: INK.cyan, skin: "#9b654a", seed: 2610, pose: "standing" });
+      drawLaptop(g, 815, 440, 0.38, 2620, { screen: "Résultat" });
+      addText(g, 480, 370, "Exemple : écrire un message", { size: 20, fill: INK.yellow });
+      addText(g, 480, 410, "1. Le clavier envoie les caractères.", { size: 16, fill: INK.white });
+      addText(g, 480, 435, "2. Le programme les traite.", { size: 16, fill: INK.white });
+      addText(g, 480, 460, "3. L'écran affiche le texte.", { size: 16, fill: INK.white });
+    }
+
+    function drawScene7(g) {
+      heading(g, "Matériel et logiciel : deux notions différentes", "L'un désigne les objets physiques, l'autre les programmes.");
+      drawLaptop(g, 255, 350, 0.82, 2700, { screen: "Document" });
+      drawArrow(g, 420, 270, 525, 270, INK.yellow, 2710);
+      chalkRect(g, 545, 155, 340, 225, INK.violet, 2720, "rgba(192,132,252,.08)", 2);
+      addText(g, 715, 190, "LOGICIELS", { size: 22, fill: INK.violet });
+      ["Système d'exploitation", "Navigateur Web", "Traitement de texte", "Lecteur multimédia"].forEach((t, i) => {
+        chalkRect(g, 575, 215 + i * 37, 280, 29, INK.violet, 2730 + i, "none", 1);
+        addText(g, 715, 230 + i * 37, t, { size: 15, fill: INK.white });
+      });
+      addText(g, 255, 430, "MATÉRIEL", { size: 20, fill: INK.cyan });
+      addText(g, 480, 480, "Le matériel exécute les logiciels ; les logiciels donnent les instructions.", { size: 17, fill: INK.white });
+    }
+
+    function drawScene8(g) {
+      heading(g, "Les appareils numériques dans la vie quotidienne", "Un même principe, des usages très différents.");
+      const items = [
+        { x: 130, title: "Apprendre", desc: "Lire et rédiger", icon: "book", color: INK.cyan },
+        { x: 365, title: "Communiquer", desc: "Échanger à distance", icon: "phone", color: INK.yellow },
+        { x: 600, title: "Créer", desc: "Images et documents", icon: "file", color: INK.violet },
+        { x: 830, title: "Travailler", desc: "Organiser une activité", icon: "chart", color: INK.green }
+      ];
+      items.forEach((it, i) => {
+        chalkCircle(g, it.x, 220, 122, it.color, 2800 + i * 10, "rgba(255,255,255,.025)", 2);
+        if (it.icon === "phone") drawPhone(g, it.x, 220, 0.42, 2810 + i, "");
+        if (it.icon === "file") drawDocument(g, it.x, 220, it.color, 2820 + i, "");
+        if (it.icon === "book") {
+          chalkRect(g, it.x - 36, 185, 32, 70, it.color, 2830 + i, "none", 2);
+          chalkRect(g, it.x + 4, 185, 32, 70, it.color, 2831 + i, "none", 2);
+          chalkLine(g, it.x, 185, it.x, 255, it.color, 2832 + i, 2);
+        }
+        if (it.icon === "chart") {
+          [35, 60, 90].forEach((h, j) => chalkRect(g, it.x - 42 + j * 30, 260 - h, 19, h, it.color, 2840 + i * 3 + j, it.color + "25", 1));
+        }
+        addText(g, it.x, 320, it.title, { size: 19, fill: it.color });
+        addText(g, it.x, 350, it.desc, { size: 14, fill: INK.white });
+      });
+      drawPerson(g, 480, 385, { color: INK.cyan, skin: "#9b654a", seed: 2850, pose: "standing", label: "Junior choisit l'outil adapté" });
+    }
+
+    function drawScene9(g) {
+      heading(g, "Ce que tu dois retenir", "Tu peux maintenant expliquer les bases du fonctionnement d'un appareil.");
+      drawLaptop(g, 480, 315, 0.88, 2900, { screen: "Je comprends !" });
+      const points = [
+        { x: 155, y: 150, t: "Appareil", d: "Reçoit et traite", c: INK.cyan },
+        { x: 805, y: 150, t: "Composants", d: "Matériel et logiciel", c: INK.yellow },
+        { x: 155, y: 410, t: "Traitement", d: "Exécute des instructions", c: INK.green },
+        { x: 805, y: 410, t: "Résultat", d: "Affiche ou restitue", c: INK.violet }
+      ];
+      points.forEach((p, i) => {
+        chalkRect(g, p.x - 100, p.y - 35, 200, 70, p.c, 2910 + i, p.c + "15", 1.8);
+        addText(g, p.x, p.y - 7, p.t, { size: 18, fill: p.c });
+        addText(g, p.x, p.y + 17, p.d, { size: 13, fill: INK.white });
+      });
+      addText(g, 480, 475, "Prochaine étape : apprendre à manipuler et organiser son appareil.", { size: 17, fill: INK.yellow });
+    }
+
+    // =========================================================================
+    // 7. DESSINS SPÉCIFIQUES DES APPROFONDISSEMENTS
+    // Les scènes complémentaires n'utilisent plus une grille de quatre cartes.
+    // =========================================================================
+
+    function drawHardwareSoftware(g, seed) {
+      heading(g, "Deux familles complémentaires", "Le matériel se voit et se touche ; le logiciel porte les instructions.");
+      drawLaptop(g, 250, 350, 0.8, seed + 1, { screen: "Écran" });
+      chalkRect(g, 540, 135, 350, 240, INK.violet, seed + 20, "rgba(192,132,252,.08)", 2);
+      addText(g, 715, 168, "LOGICIELS", { size: 22, fill: INK.violet });
+      const apps = ["Système", "Navigateur", "Traitement de texte", "Tableur"];
+      apps.forEach((a, i) => {
+        chalkRect(g, 575, 195 + i * 40, 280, 30, INK.violet, seed + 30 + i, "none", 1);
+        addText(g, 715, 210 + i * 40, a, { size: 16, fill: INK.white });
+      });
+      drawArrow(g, 405, 265, 520, 265, INK.yellow, seed + 50);
+      addText(g, 250, 430, "MATÉRIEL", { size: 20, fill: INK.cyan });
+    }
+
+    function drawComponents(g, seed) {
+      heading(g, "Trois composants, trois rôles", "Ne confonds pas calcul, mémoire temporaire et conservation.");
+      drawCpu(g, 185, 245, 0.85, seed + 1);
+      drawRam(g, 485, 245, seed + 20);
+      drawStorage(g, 785, 245, seed + 30);
+      addText(g, 185, 365, "Exécute les instructions", { size: 16, fill: INK.white });
+      addText(g, 485, 365, "Garde les données actives", { size: 16, fill: INK.white });
+      addText(g, 785, 365, "Conserve les fichiers", { size: 16, fill: INK.white });
+      drawArrow(g, 285, 245, 365, 245, INK.yellow, seed + 40);
+      drawArrow(g, 585, 245, 665, 245, INK.yellow, seed + 41);
+    }
+
+    function drawSafeHandling(g, seed) {
+      heading(g, "Une routine pour préserver son appareil", "Avant, pendant et après l'utilisation.");
+      drawLaptop(g, 480, 340, 0.95, seed + 1, { screen: "Travail enregistré" });
+      const notes = [
+        [130, 160, "Avant", "Vérifier la batterie", INK.cyan],
+        [820, 160, "Pendant", "Éviter les liquides", INK.yellow],
+        [130, 425, "Après", "Enregistrer et fermer", INK.green],
+        [820, 425, "Appareil partagé", "Verrouiller la session", INK.violet]
+      ];
+      notes.forEach((n, i) => {
+        chalkCircle(g, n[0], n[1], 78, n[4], seed + 20 + i, "none", 2);
+        addText(g, n[0], n[1] - 8, n[2], { size: 16, fill: n[4] });
+        addText(g, n[0], n[1] + 18, n[3], { size: 12, fill: INK.white });
+      });
+    }
+
+    function drawConnections(g, seed) {
+      heading(g, "Choisir la bonne connexion", "Wi-Fi, données mobiles, Bluetooth et USB ne font pas la même chose.");
+      drawPhone(g, 160, 260, 0.85, seed + 1, "Smartphone");
+      drawWifi(g, 430, 245, seed + 10);
+      drawLaptop(g, 760, 315, 0.72, seed + 20, { screen: "Connecté" });
+      drawArrow(g, 235, 245, 340, 245, INK.cyan, seed + 30);
+      drawArrow(g, 520, 245, 650, 245, INK.green, seed + 31);
+      addText(g, 480, 430, "Le Wi-Fi relie à un réseau local ; ce réseau doit encore avoir accès à Internet.", { size: 17, fill: INK.white });
+    }
+
+    function drawOperatingSystem(g, seed) {
+      heading(g, "Le système d'exploitation organise l'appareil", "Il coordonne les applications, les fichiers et les périphériques.");
+      drawLaptop(g, 470, 390, 1.05, seed + 1, { screen: "Bureau" });
+      const labels = [
+        [160, 145, "Fenêtres", INK.cyan],
+        [480, 125, "Applications", INK.yellow],
+        [800, 145, "Paramètres", INK.green]
+      ];
+      labels.forEach((p, i) => {
+        chalkRect(g, p[0] - 90, p[1] - 22, 180, 44, p[3], seed + 20 + i, "none", 1.7);
+        addText(g, p[0], p[1], p[2], { size: 18, fill: p[3] });
+        drawArrow(g, p[0], p[1] + 25, 470, 230, p[3], seed + 30 + i);
+      });
+      addText(g, 480, 485, "Android, Windows, macOS et Linux sont des exemples de systèmes.", { size: 16, fill: INK.white });
+    }
+
+    function drawInterface(g, seed) {
+      heading(g, "Se repérer dans une interface", "Le bureau ou l'écran d'accueil rassemble les accès utiles.");
+      chalkRect(g, 180, 105, 600, 325, INK.cyan, seed + 1, "#101e2b", 2);
+      chalkRect(g, 180, 105, 600, 35, INK.dim, seed + 2, "#26313d", 1);
+      addText(g, 480, 122, "BUREAU", { size: 16, fill: INK.white });
+      const icons = [
+        ["Dossiers", INK.yellow], ["Navigateur", INK.cyan],
+        ["Documents", INK.green], ["Paramètres", INK.violet]
+      ];
+      icons.forEach((it, i) => {
+        const x = 270 + (i % 2) * 230, y = 215 + Math.floor(i / 2) * 115;
+        chalkRect(g, x - 55, y - 32, 110, 64, it[1], seed + 10 + i, "none", 1.6);
+        addText(g, x, y + 2, it[0], { size: 15, fill: it[1] });
+      });
+      addText(g, 480, 465, "Une fenêtre peut être déplacée, réduite, agrandie ou fermée.", { size: 17, fill: INK.yellow });
+    }
+
+    function drawAccounts(g, seed) {
+      heading(g, "Un compte pour chaque utilisateur", "Sur un appareil partagé, protège ta session.");
+      [250, 480, 710].forEach((x, i) => {
+        chalkCircle(g, x, 220, 88, [INK.cyan, INK.yellow, INK.violet][i], seed + i, "none", 2);
+        chalkCircle(g, x, 207, 26, [INK.cyan, INK.yellow, INK.violet][i], seed + 10 + i, "none", 2);
+        g.appendChild(rc.arc(x, 250, 58, 48, Math.PI, Math.PI * 2, false, {
+          ...SKETCH, seed: seed + 20 + i, stroke: [INK.cyan, INK.yellow, INK.violet][i], strokeWidth: 2
+        }));
+        addText(g, x, 300, ["Junior", "Amina", "Invité"][i], { size: 18, fill: [INK.cyan, INK.yellow, INK.violet][i] });
+      });
+      drawLock(g, 480, 400, seed + 30);
+      addText(g, 480, 505, "Déconnecte-toi après usage et ne partage pas ton code.", { size: 17, fill: INK.white });
+    }
+
+    function drawFolderStructure(g, seed) {
+      heading(g, "Un dossier principal, des sous-dossiers", "Un classement simple rend les documents plus faciles à retrouver.");
+      drawFolder(g, 480, 135, INK.yellow, seed + 1, "Mon espace numérique");
+      drawArrow(g, 480, 185, 480, 230, INK.white, seed + 10);
+      const names = [
+        [210, "Études", INK.cyan], [480, "Travail", INK.green], [750, "Administratif", INK.violet]
+      ];
+      names.forEach((n, i) => {
+        drawFolder(g, n[0], 300, n[2], seed + 20 + i, n[1]);
+        drawArrow(g, 480, 230, n[0], 250, n[2], seed + 30 + i);
+      });
+      addText(g, 480, 430, "Classe par activité, année ou projet : choisis une règle et garde-la.", { size: 17, fill: INK.white });
+    }
+
+    function drawFileOperations(g, seed) {
+      heading(g, "Copier, déplacer, supprimer, sauvegarder", "Ces actions ont des conséquences différentes.");
+      drawDocument(g, 180, 235, INK.cyan, seed + 1, "Fichier original");
+      drawArrow(g, 260, 235, 365, 235, INK.yellow, seed + 10);
+      drawDocument(g, 440, 235, INK.green, seed + 20, "Copie");
+      drawArrow(g, 520, 235, 625, 235, INK.violet, seed + 30);
+      drawCloud(g, 760, 220, seed + 40, INK.violet);
+      addText(g, 760, 290, "Sauvegarde séparée", { size: 17, fill: INK.violet });
+      addText(g, 480, 405, "Copier crée un exemplaire ; déplacer change l'emplacement.", { size: 17, fill: INK.white });
+      addText(g, 480, 440, "Une sauvegarde doit rester disponible si l'appareil est perdu.", { size: 17, fill: INK.yellow });
+    }
+
+    function drawSoftwareTypes(g, seed) {
+      heading(g, "Choisir un logiciel selon la tâche", "Un outil adapté facilite le travail.");
+      const tools = [
+        { x: 180, title: "Texte", desc: "Lettre · CV", color: INK.cyan, mark: "A" },
+        { x: 380, title: "Tableur", desc: "Calculs · budget", color: INK.green, mark: "Σ" },
+        { x: 580, title: "Présentation", desc: "Exposé · projet", color: INK.yellow, mark: "▶" },
+        { x: 780, title: "Navigateur", desc: "Pages Web", color: INK.violet, mark: "◎" }
+      ];
+      tools.forEach((t, i) => {
+        chalkRect(g, t.x - 75, 145, 150, 150, t.color, seed + i, "rgba(255,255,255,.025)", 2);
+        addText(g, t.x, 205, t.mark, { size: 42, fill: t.color });
+        addText(g, t.x, 322, t.title, { size: 18, fill: t.color });
+        addText(g, t.x, 350, t.desc, { size: 14, fill: INK.white });
+      });
+      addText(g, 480, 440, "Avant d'installer, vérifie l'éditeur, la source et les autorisations.", { size: 17, fill: INK.yellow });
+    }
+
+    function drawFileFormats(g, seed) {
+      heading(g, "Comprendre les formats de fichiers", "L'extension donne un indice sur le type de document.");
+      const formats = [
+        [220, "PDF", "Lecture et partage", INK.coral],
+        [395, "DOCX", "Texte modifiable", INK.cyan],
+        [570, "XLSX", "Tableau et calcul", INK.green],
+        [745, "PPTX", "Présentation", INK.yellow]
+      ];
+      formats.forEach((f, i) => {
+        drawDocument(g, f[0], 235, f[3], seed + i * 10, "");
+        chalkRect(g, f[0] - 55, 335, 110, 36, f[3], seed + 50 + i, "none", 1.6);
+        addText(g, f[0], 353, f[1], { size: 18, fill: f[3] });
+        addText(g, f[0], 405, f[2], { size: 14, fill: INK.white });
+      });
+      addText(g, 480, 470, "L'extension ne garantit pas qu'un fichier soit sans danger.", { size: 17, fill: INK.yellow });
+    }
+
+    function drawInternetWeb(g, seed) {
+      heading(g, "Internet et Web ne sont pas synonymes", "Internet relie les réseaux ; le Web est un service qui utilise ce réseau.");
+      drawLaptop(g, 180, 350, 0.62, seed + 1, { screen: "Navigateur" });
+      drawCloud(g, 485, 230, seed + 10, INK.cyan);
+      drawBrowserWindow(g, 790, 260, seed + 20);
+      drawArrow(g, 300, 265, 405, 245, INK.yellow, seed + 30);
+      drawArrow(g, 565, 245, 650, 245, INK.green, seed + 31);
+      addText(g, 480, 430, "Le navigateur demande une page à un serveur, puis l'affiche.", { size: 17, fill: INK.white });
+    }
+
+    function drawSearchMethod(g, seed) {
+      heading(g, "Une recherche efficace commence par une bonne question", "Précise les mots-clés, puis vérifie les résultats.");
+      drawMagnifier(g, 190, 235, seed + 1);
+      chalkRect(g, 330, 150, 480, 55, INK.cyan, seed + 10, "none", 1.8);
+      addText(g, 570, 178, "formation développeur Brazzaville", { size: 18, fill: INK.white });
+      drawArrow(g, 570, 215, 570, 255, INK.yellow, seed + 20);
+      const results = ["Source officielle", "Date de publication", "Auteur identifiable"];
+      results.forEach((r, i) => {
+        chalkRect(g, 370, 270 + i * 48, 400, 36, [INK.green, INK.yellow, INK.cyan][i], seed + 30 + i, "none", 1.3);
+        addText(g, 570, 288 + i * 48, r, { size: 16, fill: INK.white });
+      });
+    }
+
+    function drawSourceCheck(g, seed) {
+      heading(g, "Avant de partager, vérifie la source", "Une publication populaire n'est pas automatiquement fiable.");
+      const checks = [
+        ["QUI ?", "Auteur ou organisme", INK.cyan],
+        ["QUAND ?", "Date et actualisation", INK.yellow],
+        ["POURQUOI ?", "Informer ou convaincre ?", INK.violet],
+        ["QUELLES PREUVES ?", "Sources et données", INK.green]
+      ];
+      checks.forEach((c, i) => {
+        const y = 125 + i * 82;
+        chalkCircle(g, 175, y, 48, c[2], seed + i, "none", 2);
+        addText(g, 175, y, "?", { size: 24, fill: c[2] });
+        addText(g, 245, y - 9, c[0], { anchor: "start", size: 18, fill: c[2] });
+        addText(g, 245, y + 18, c[1], { anchor: "start", size: 15, fill: INK.white });
+      });
+      drawShield(g, 765, 275, seed + 20);
+      addText(g, 765, 390, "Comparer plusieurs sources", { size: 17, fill: INK.green });
+    }
+
+    function drawEmail(g, seed) {
+      heading(g, "Un courriel professionnel est structuré", "Objet précis, message clair, pièce jointe vérifiée.");
+      drawEnvelope(g, 205, 245, seed + 1);
+      chalkRect(g, 390, 110, 470, 300, INK.cyan, seed + 10, "#101c27", 2);
+      addText(g, 625, 142, "Nouveau message", { size: 21, fill: INK.cyan });
+      ["À : professeur@exemple.cg", "Objet : Envoi de mon devoir", "Bonjour Madame,",
+        "Veuillez trouver mon devoir", "en pièce jointe. Cordialement."]
+        .forEach((t, i) => addText(g, 420, 185 + i * 39, t, { anchor: "start", size: 15, fill: INK.white }));
+      chalkRect(g, 420, 360, 175, 29, INK.green, seed + 20, "none", 1.3);
+      addText(g, 507, 375, "devoir.pdf", { size: 14, fill: INK.green });
+    }
+
+    function drawCollaboration(g, seed) {
+      heading(g, "Collaborer sans perdre le contrôle d'un document", "Accorde uniquement les droits nécessaires.");
+      const people = [
+        [250, "Lecteur", "Consulter", INK.cyan],
+        [480, "Commentateur", "Proposer", INK.yellow],
+        [710, "Éditeur", "Modifier", INK.green]
+      ];
+      people.forEach((p, i) => {
+        drawPerson(g, p[0], 290, { color: p[3], skin: "#9b654a", seed: seed + i * 20, pose: "standing" });
+        chalkRect(g, p[0] - 85, 405, 170, 40, p[3], seed + 70 + i, "none", 1.5);
+        addText(g, p[0], 425, p[1], { size: 16, fill: p[3] });
+        addText(g, p[0], 465, p[2], { size: 15, fill: INK.white });
+      });
+    }
+
+    function drawPassword(g, seed) {
+      heading(g, "Protéger ses comptes", "Un mot de passe long et unique, complété par une seconde vérification.");
+      drawLock(g, 255, 245, seed + 1);
+      chalkRect(g, 420, 155, 400, 60, INK.green, seed + 10, "none", 1.8);
+      addText(g, 620, 185, "Mot de passe unique", { size: 21, fill: INK.green });
+      chalkRect(g, 420, 250, 400, 60, INK.cyan, seed + 20, "none", 1.8);
+      addText(g, 620, 280, "Authentification multifacteur", { size: 19, fill: INK.cyan });
+      chalkRect(g, 420, 345, 400, 60, INK.coral, seed + 30, "none", 1.8);
+      addText(g, 620, 375, "Ne jamais partager un code", { size: 19, fill: INK.coral });
+    }
+
+    function drawPhishing(g, seed) {
+      heading(g, "Reconnaître un message frauduleux", "L'urgence et les demandes de secrets sont des signaux d'alerte.");
+      drawEnvelope(g, 225, 245, seed + 1);
+      chalkRect(g, 390, 125, 480, 235, INK.coral, seed + 10, "rgba(251,113,133,.07)", 2);
+      addText(g, 630, 160, "ALERTE : votre compte sera bloqué !", { size: 19, fill: INK.coral });
+      addText(g, 630, 210, "Clique ici et saisis ton mot de passe.", { size: 16, fill: INK.white });
+      chalkLine(g, 455, 245, 805, 245, INK.coral, seed + 20, 1.5);
+      addText(g, 630, 280, "Adresse inconnue · urgence artificielle", { size: 15, fill: INK.yellow });
+      drawShield(g, 630, 420, seed + 30);
+      addText(g, 630, 505, "Ne clique pas. Vérifie par le site officiel.", { size: 17, fill: INK.green });
+    }
+
+    function drawDeepDiveScene(g, title, narration, seed) {
+      const t = title.toLowerCase();
+      if (t.includes("matériel") || t.includes("logiciel")) return drawHardwareSoftware(g, seed);
+      if (t.includes("composant") || t.includes("processeur") || t.includes("mémoire")) return drawComponents(g, seed);
+      if (t.includes("geste") || t.includes("manipul")) return drawSafeHandling(g, seed);
+      if (t.includes("connexion") || t.includes("wi-fi") || t.includes("réseau")) return drawConnections(g, seed);
+      if (t.includes("interface") || t.includes("fenêtre") || t.includes("bureau")) return drawInterface(g, seed);
+      if (t.includes("mot de passe") || t.includes("protéger ses comptes")) return drawPassword(g, seed);
+      if (t.includes("compte") || t.includes("mise à jour")) return drawAccounts(g, seed);
+      if (t.includes("dossier") || t.includes("classer") || t.includes("nommer")) return drawFolderStructure(g, seed);
+      if (t.includes("copier") || t.includes("sauvegarde") || t.includes("déplacer")) return drawFileOperations(g, seed);
+      if (t.includes("outil") || t.includes("logiciel")) return drawSoftwareTypes(g, seed);
+      if (t.includes("format")) return drawFileFormats(g, seed);
+      if (t.includes("internet") || t.includes("web") || t.includes("page")) return drawInternetWeb(g, seed);
+      if (t.includes("naviguer") || t.includes("recherche")) return drawSearchMethod(g, seed);
+      if (t.includes("source") || t.includes("information") || t.includes("douteuse")) return drawSourceCheck(g, seed);
+      if (t.includes("courriel") || t.includes("email")) return drawEmail(g, seed);
+      if (t.includes("collabor") || t.includes("partag")) return drawCollaboration(g, seed);
+      if (t.includes("phishing") || t.includes("message suspect")) return drawPhishing(g, seed);
+      heading(g, title, "Observe la situation et relie-la à une action concrète.");
+      drawDeskScene(g, seed);
+      addText(g, 480, 495, narration.slice(0, 105), { size: 15, fill: INK.yellow });
+    }
+
+    // =========================================================================
+    // 8. COMPATIBILITÉ DES FICHES ET SCÈNES COMPLÉMENTAIRES
+    // Les fiches appellent désormais un dessin thématique, jamais une grille répétée.
+    // =========================================================================
+    function drawLessonScene(g, title, cards, seed) {
+      const narration = cards.map(item => item.join(" : ")).join(". ");
+      drawDeepDiveScene(g, title, narration, seed);
+    }
+
+    function fiche(titre, cartes, seed) {
+      return g => drawDeepDiveScene(g, titre, cartes.map(c => c.join(" : ")).join(". "), seed);
+    }
+
+    function ajouter(apres, title, narration, titre, cartes) {
+      const i = SCENES.findIndex(s => s.title === apres) + 1;
+      if (i === 0) throw new Error("Scène de référence introuvable : " + apres);
+      SCENES.splice(i, 0, {
+        title,
+        narration,
+        draw: g => drawDeepDiveScene(g, titre, narration, 2100 + SCENES.length * 13)
+      });
+      return title;
+    }
+
+    // =========================================================================
+    // 9. ACTIVITÉS DE COMPRÉHENSION — RÉPONSE, FEEDBACK ET REPRISE DU COURS
+    // =========================================================================
+    function resumeAfterCorrect(message, seed) {
+      state.waitingUser = true;
+      state.isPlaying = false;
+      const runId = state.runId;
+      Promise.resolve(narrate(message, runId)).then(() => {
+        if (runId !== state.runId || state.idx >= SCENES.length - 1) return;
+        state.waitingUser = false;
+        state.isPlaying = true;
+        syncPlayBtn();
+        playScene(state.idx + 1);
+      });
+    }
+
+    function drawChoiceActivity(g, config) {
+      heading(g, config.title, config.instruction);
+      const feedback = addText(g, 480, 480, "Choisis une réponse sur le tableau.", { size: 17, fill: INK.dim });
+      config.options.forEach((option, i) => {
+        const y = 125 + i * 105;
+        const group = createGroup(g);
+        group.classList.add("interactive-node");
+        const box = rc.rectangle(115, y, 730, 76, {
+          ...SKETCH, seed: config.seed + i * 7,
+          fill: option.correct ? "rgba(74,222,128,.07)" : "rgba(56,189,248,.06)",
+          stroke: option.correct ? INK.green : INK.cyan,
+          strokeWidth: 1.8
+        });
+        group.appendChild(box);
+        addText(group, 150, y + 38, String.fromCharCode(65 + i) + ". " + option.label, {
+          anchor: "start", size: 18, fill: INK.white
+        });
+        group.addEventListener("click", () => {
+          if (state.idx !== SCENES.findIndex(s => s.draw === config.draw)) return;
+          if (option.correct) {
+            box.querySelectorAll("path").forEach(p => p.style.stroke = INK.green);
+            feedback.textContent = option.feedback;
+            feedback.setAttribute("fill", INK.green);
+            resumeAfterCorrect(option.feedback, config.seed);
+          } else {
+            box.querySelectorAll("path").forEach(p => p.style.stroke = INK.coral);
+            feedback.textContent = option.feedback;
+            feedback.setAttribute("fill", INK.coral);
+            narrate(option.feedback, state.runId);
+          }
+        });
+      });
+    }
+
+    function makeActivity(title, narration, instruction, options, seed) {
+      const draw = g => drawChoiceActivity(g, {
+        title, instruction, options, seed, draw
+      });
+      return { title, narration, interactivePause: true, draw };
+    }
+
+    // Les activités sont insérées après les notions correspondantes.
+    function insertActivity(afterTitle, activity) {
+      const index = SCENES.findIndex(scene => scene.title === afterTitle);
+      if (index < 0) throw new Error("Leçon introuvable pour l'activité : " + afterTitle);
+      SCENES.splice(index + 1, 0, activity);
+    }
+
+    // =========================================================================
+    // 10. REPÈRES VISUELS — DESSINS SUPPLÉMENTAIRES POUR LES EXEMPLES
+    // =========================================================================
+    function drawInputDeviceSet(g, seed) {
+      heading(g, "Les outils qui permettent d'envoyer une information", "Chaque périphérique capte un type d'entrée.");
+      drawKeyboard(g, 180, 240, 0.65, seed + 1);
+      drawMouse(g, 430, 225, 0.8, seed + 20);
+      chalkCircle(g, 700, 205, 78, INK.violet, seed + 30, "none", 2);
+      addText(g, 700, 205, "MIC", { size: 19, fill: INK.violet });
+      chalkCircle(g, 820, 205, 78, INK.yellow, seed + 40, "none", 2);
+      addText(g, 820, 205, "CAM", { size: 19, fill: INK.yellow });
+      addText(g, 480, 410, "Clavier · souris · microphone · caméra", { size: 19, fill: INK.white });
+    }
+
+    function drawOutputDeviceSet(g, seed) {
+      heading(g, "Les outils qui restituent un résultat", "Une sortie peut être visuelle, sonore ou imprimée.");
+      drawDesktop(g, 230, 320, 0.72, seed + 1);
+      drawPrinter(g, 500, 280, seed + 20);
+      chalkCircle(g, 770, 230, 86, INK.violet, seed + 30, "none", 2);
+      addText(g, 770, 230, "SON", { size: 18, fill: INK.violet });
+      addText(g, 230, 430, "Écran", { size: 17, fill: INK.cyan });
+      addText(g, 500, 430, "Imprimante", { size: 17, fill: INK.yellow });
+      addText(g, 770, 330, "Haut-parleurs", { size: 17, fill: INK.violet });
+    }
+
+    function drawDataTypes(g, seed) {
+      heading(g, "Un appareil manipule plusieurs types d'informations", "Le même appareil peut traiter du texte, des images, des sons et des nombres.");
+      const types = [
+        ["TEXTE", "Bonjour", INK.cyan],
+        ["IMAGE", "▧", INK.yellow],
+        ["SON", "♫", INK.violet],
+        ["NOMBRES", "123", INK.green]
+      ];
+      types.forEach((t, i) => {
+        const x = 150 + i * 220;
+        chalkRect(g, x - 78, 175, 156, 130, t[2], seed + i, "rgba(255,255,255,.03)", 2);
+        addText(g, x, 220, t[1], { size: 27, fill: t[2] });
+        addText(g, x, 335, t[0], { size: 17, fill: t[2] });
+      });
+    }
+
+    function drawDigitalDevices(g, seed) {
+      heading(g, "Des appareils différents, un principe commun", "Ordinateur, tablette et téléphone traitent des informations.");
+      drawLaptop(g, 230, 340, 0.72, seed + 1, { screen: "Document" });
+      drawPhone(g, 500, 255, 0.92, seed + 20, "Smartphone");
+      chalkRect(g, 680, 175, 180, 155, INK.green, seed + 30, "#0d1b20", 2);
+      chalkRect(g, 695, 190, 150, 120, INK.green, seed + 31, "#071820", 1.5);
+      addText(g, 770, 245, "TABLETTE", { size: 17, fill: INK.green });
+      addText(g, 480, 455, "Ils reçoivent, traitent, stockent et restituent des données.", { size: 17, fill: INK.white });
+    }
+
+    function drawTaskScenario(g, seed) {
+      heading(g, "Junior prépare un devoir", "Une situation concrète mobilise plusieurs éléments.");
+      drawPerson(g, 160, 355, { color: INK.cyan, skin: "#9b654a", seed: seed + 1, pose: "typing", label: "Junior" });
+      drawLaptop(g, 510, 345, 0.9, seed + 20, { screen: "Devoir.docx" });
+      drawDocument(g, 810, 245, INK.yellow, seed + 40, "Devoir");
+      drawArrow(g, 650, 255, 735, 255, INK.green, seed + 50);
+      addText(g, 480, 470, "Il saisit, vérifie, enregistre puis partage son document.", { size: 18, fill: INK.white });
+    }
+
+    function drawDigitalRoutine(g, seed) {
+      heading(g, "Une routine numérique simple", "Préparer · utiliser · ranger · protéger.");
+      const steps = [
+        ["Préparer", "Batterie et espace", INK.cyan],
+        ["Utiliser", "Outil adapté", INK.yellow],
+        ["Enregistrer", "Nom et dossier", INK.green],
+        ["Protéger", "Verrouillage", INK.violet]
+      ];
+      steps.forEach((s, i) => {
+        const x = 135 + i * 230;
+        chalkCircle(g, x, 220, 84, s[2], seed + i, "none", 2);
+        addText(g, x, 220, String(i + 1), { size: 30, fill: s[2] });
+        addText(g, x, 300, s[0], { size: 18, fill: s[2] });
+        addText(g, x, 330, s[1], { size: 14, fill: INK.white });
+        if (i < steps.length - 1) drawArrow(g, x + 50, 220, x + 170, 220, INK.white, seed + 10 + i);
+      });
+    }
+
+    // =========================================================================
+    // 11. DESSINS DE SYNTHÈSE ET OUTILS D'ANIMATION
+    // =========================================================================
+    function drawPersonAtDesk(g, seed) {
+      drawDeskScene(g, seed);
+      addText(g, 480, 100, "Un apprenant apprend en observant et en faisant.", { size: 19, fill: INK.yellow });
+    }
+
+    function drawComputerInside(g, seed) {
+      heading(g, "Une représentation simplifiée de l'intérieur", "Les composants coopèrent : aucun ne suffit seul.");
+      chalkRect(g, 110, 115, 740, 300, INK.dim, seed + 1, "#101820", 2);
+      drawCpu(g, 300, 250, 0.82, seed + 10);
+      drawRam(g, 570, 180, seed + 20);
+      drawStorage(g, 690, 330, seed + 30);
+      drawArrow(g, 385, 250, 500, 200, INK.yellow, seed + 40);
+      drawArrow(g, 610, 230, 660, 270, INK.green, seed + 41);
+      addText(g, 480, 465, "Schéma simplifié : les échanges réels sont plus complexes.", { size: 16, fill: INK.dim });
+    }
+
+    function drawInternetNetwork(g, seed) {
+      heading(g, "Des appareils reliés par des réseaux", "Internet relie des réseaux et des serveurs partout dans le monde.");
+      const nodes = [[160, 180], [340, 330], [620, 160], [810, 330], [480, 420]];
+      nodes.forEach((n, i) => {
+        chalkCircle(g, n[0], n[1], 70, [INK.cyan, INK.yellow, INK.green, INK.violet, INK.coral][i], seed + i, "none", 2);
+        addText(g, n[0], n[1], ["PC", "TEL", "WEB", "PC", "SERVEUR"][i], { size: 14, fill: INK.white });
+      });
+      [[0,1],[1,4],[4,2],[2,3],[1,2],[4,3]].forEach((p, i) => {
+        drawArrow(g, nodes[p[0]][0], nodes[p[0]][1], nodes[p[1]][0], nodes[p[1]][1], INK.dim, seed + 20 + i);
+      });
+    }
+
+    function drawBackupRoutine(g, seed) {
+      heading(g, "Une sauvegarde protège contre la perte", "Garde une copie séparée de tes fichiers importants.");
+      drawLaptop(g, 240, 330, 0.68, seed + 1, { screen: "Mes fichiers" });
+      drawArrow(g, 355, 250, 505, 250, INK.green, seed + 10);
+      drawCloud(g, 650, 240, seed + 20, INK.green);
+      drawArrow(g, 715, 300, 790, 360, INK.green, seed + 30);
+      drawStorage(g, 800, 410, seed + 40);
+      addText(g, 480, 470, "Vérifie régulièrement que la copie peut être restaurée.", { size: 17, fill: INK.yellow });
+    }
+
+    function drawLearningSummary(g, seed) {
+      heading(g, "Les bases de l'informatique", "Six repères à garder en mémoire.");
+      const labels = [
+        ["Appareil", "Données", INK.cyan],
+        ["Matériel", "Composants", INK.yellow],
+        ["Logiciel", "Instructions", INK.violet],
+        ["Entrée", "Information reçue", INK.green],
+        ["Traitement", "Instructions exécutées", INK.coral],
+        ["Sortie", "Résultat", INK.cyan]
+      ];
+      labels.forEach((p, i) => {
+        const x = 180 + (i % 3) * 300;
+        const y = 170 + Math.floor(i / 3) * 165;
+        chalkRect(g, x - 115, y - 40, 230, 82, p[2], seed + i, p[2] + "12", 1.8);
+        addText(g, x, y - 10, p[0], { size: 19, fill: p[2] });
+        addText(g, x, y + 17, p[1], { size: 14, fill: INK.white });
+      });
+    }
+
+    function drawSceneLibrary(g, seed) {
+      heading(g, "Les objets de ton environnement sont des outils numériques", "Apprends à les reconnaître et à choisir le bon usage.");
+      drawPhone(g, 160, 250, 0.75, seed + 1, "Téléphone");
+      drawLaptop(g, 480, 330, 0.72, seed + 20, { screen: "ORIENT" });
+      drawDesktop(g, 800, 300, 0.55, seed + 40);
+      addText(g, 480, 465, "Un appareil n'est utile que si l'on sait quelle tâche lui confier.", { size: 17, fill: INK.yellow });
+    }
+
+    function drawSafetySignals(g, seed) {
+      heading(g, "Trois signaux qui doivent t'alerter", "Un lien inconnu, une urgence artificielle, une demande de secret.");
+      const signals = [
+        ["LIEN", "Adresse inconnue", INK.coral],
+        ["URGENCE", "Agir immédiatement", INK.yellow],
+        ["SECRET", "Donner un code", INK.violet]
+      ];
+      signals.forEach((s, i) => {
+        const x = 220 + i * 260;
+        chalkCircle(g, x, 225, 110, s[2], seed + i, "none", 2.5);
+        addText(g, x, 225, s[0], { size: 20, fill: s[2] });
+        addText(g, x, 315, s[1], { size: 15, fill: INK.white });
+      });
+      drawShield(g, 480, 420, seed + 10);
+    }
+
+    function drawCourseEnd(g, seed) {
+      heading(g, "Tu as les premiers repères pour utiliser un appareil", "La prochaine étape sera de manipuler et connecter ton appareil.");
+      drawPerson(g, 250, 360, { color: INK.green, skin: "#9b654a", seed: seed + 1, pose: "standing", label: "Junior" });
+      drawLaptop(g, 620, 340, 0.9, seed + 20, { screen: "Prêt à apprendre" });
+      drawShield(g, 830, 175, seed + 40);
+      addText(g, 480, 475, "Comprendre → pratiquer → vérifier → progresser", { size: 20, fill: INK.yellow });
+    }
+
+    // =========================================================================
+    // 12. CONTRÔLES D'ACCESSIBILITÉ DES SCÈNES ET AIDES VISUELLES
+    // =========================================================================
+    function addSceneNote(g, text, y = 500, color = INK.dim) {
+      const line = addText(g, 480, y, text, { size: 14, fill: color });
+      line.setAttribute("aria-hidden", "true");
+      return line;
+    }
+
+    function drawStepNumber(g, number, x, y, color = INK.yellow, seed = 4000) {
+      chalkCircle(g, x, y, 28, color, seed, "none", 1.8);
+      addText(g, x, y, String(number), { size: 17, fill: color });
+    }
+
+    function drawPointer(g, x, y, color = INK.yellow, seed = 4100) {
+      chalkLine(g, x, y, x + 18, y + 20, color, seed, 2.2);
+      chalkLine(g, x + 18, y + 20, x + 11, y + 17, color, seed + 1, 2.2);
+      chalkLine(g, x + 18, y + 20, x + 16, y + 12, color, seed + 2, 2.2);
+    }
+
+    function drawCheck(g, x, y, color = INK.green, seed = 4200) {
+      chalkLine(g, x - 15, y, x - 3, y + 13, color, seed, 3);
+      chalkLine(g, x - 3, y + 13, x + 22, y - 17, color, seed + 1, 3);
+    }
+
+    function drawCross(g, x, y, color = INK.coral, seed = 4300) {
+      chalkLine(g, x - 12, y - 12, x + 12, y + 12, color, seed, 3);
+      chalkLine(g, x + 12, y - 12, x - 12, y + 12, color, seed + 1, 3);
+    }
+
+    function drawArrowChain(g, points, color = INK.yellow, seed = 4400) {
+      for (let i = 0; i < points.length - 1; i++) {
+        drawArrow(g, points[i][0], points[i][1], points[i + 1][0], points[i + 1][1], color, seed + i * 3);
+      }
+    }
+
+    function drawLabelLine(g, x1, y1, x2, y2, text, color = INK.cyan, seed = 4500) {
+      chalkLine(g, x1, y1, x2, y2, color, seed, 1.5);
+      addText(g, x2, y2 - 13, text, { size: 15, fill: color });
+    }
+
+    function drawCompare(g, left, right, seed) {
+      chalkRect(g, 80, 130, 365, 275, INK.cyan, seed + 1, "rgba(56,189,248,.05)", 2);
+      chalkRect(g, 515, 130, 365, 275, INK.violet, seed + 2, "rgba(192,132,252,.05)", 2);
+      addText(g, 262, 170, left.title, { size: 23, fill: INK.cyan });
+      addText(g, 697, 170, right.title, { size: 23, fill: INK.violet });
+      left.items.forEach((v, i) => addText(g, 262, 225 + i * 42, v, { size: 17, fill: INK.white }));
+      right.items.forEach((v, i) => addText(g, 697, 225 + i * 42, v, { size: 17, fill: INK.white }));
+    }
+
+    function drawConceptMap(g, seed) {
+      heading(g, "Relier les notions", "Un appareil numérique est un système composé d'éléments complémentaires.");
+      chalkCircle(g, 480, 260, 150, INK.yellow, seed + 1, "rgba(253,224,71,.05)", 2.5);
+      addText(g, 480, 260, "APPAREIL", { size: 21, fill: INK.yellow });
+      const nodes = [
+        [190, 150, "Matériel", INK.cyan],
+        [770, 150, "Logiciel", INK.violet],
+        [190, 380, "Entrée", INK.green],
+        [770, 380, "Sortie", INK.coral]
+      ];
+      nodes.forEach((n, i) => {
+        chalkRect(g, n[0] - 85, n[1] - 30, 170, 60, n[3], seed + 10 + i, "none", 1.8);
+        addText(g, n[0], n[1], n[2], { size: 18, fill: n[3] });
+        drawArrow(g, n[0] < 480 ? n[0] + 88 : n[0] - 88, n[1], n[0] < 480 ? 400 : 560, n[1] < 260 ? 220 : 300, n[3], seed + 20 + i);
+      });
+    }
+
+    function drawObjectDetails(g, seed) {
+      heading(g, "Regarder un objet avec attention", "Identifier les composants aide à comprendre leur fonction.");
+      drawLaptop(g, 480, 365, 1.15, seed + 1, { screen: "Écran actif" });
+      drawLabelLine(g, 475, 160, 475, 110, "Webcam", INK.yellow, seed + 20);
+      drawLabelLine(g, 350, 370, 250, 430, "Clavier", INK.green, seed + 21);
+      drawLabelLine(g, 600, 380, 710, 430, "Pavé tactile", INK.violet, seed + 22);
+      drawLabelLine(g, 355, 220, 220, 165, "Écran", INK.cyan, seed + 23);
+    }
+
+    function drawInputOutputComparison(g, seed) {
+      heading(g, "Entrée ou sortie ?", "Pose-toi une question : l'appareil reçoit-il ou restitue-t-il l'information ?");
+      drawCompare(g,
+        { title: "ENTRÉE", items: ["Clavier : texte", "Microphone : voix", "Caméra : image"] },
+        { title: "SORTIE", items: ["Écran : affichage", "Haut-parleurs : son", "Imprimante : papier"] },
+        seed
+      );
+    }
+
+    function drawStorageComparison(g, seed) {
+      heading(g, "RAM et stockage ne sont pas identiques", "L'une sert pendant le travail ; l'autre conserve les fichiers.");
+      drawRam(g, 250, 220, seed + 1);
+      drawStorage(g, 710, 220, seed + 20);
+      addText(g, 250, 350, "Temporaire", { size: 20, fill: INK.green });
+      addText(g, 250, 385, "Les données actives", { size: 16, fill: INK.white });
+      addText(g, 710, 350, "Durable", { size: 20, fill: INK.violet });
+      addText(g, 710, 385, "Les fichiers conservés", { size: 16, fill: INK.white });
+      drawArrow(g, 365, 220, 580, 220, INK.yellow, seed + 40);
+    }
+
+    function drawSimpleTroubleshooting(g, seed) {
+      heading(g, "Quand l'appareil ralentit, vérifie avant d'agir", "Procède par étapes plutôt que de supprimer des fichiers au hasard.");
+      const steps = [
+        ["1", "Vérifier l'espace disponible", INK.cyan],
+        ["2", "Fermer les applications inutiles", INK.yellow],
+        ["3", "Redémarrer si nécessaire", INK.green],
+        ["4", "Demander de l'aide si le problème persiste", INK.violet]
+      ];
+      steps.forEach((s, i) => {
+        const y = 130 + i * 88;
+        drawStepNumber(g, s[0], 150, y, s[2], seed + i);
+        addText(g, 210, y, s[1], { anchor: "start", size: 18, fill: INK.white });
+      });
+      drawLaptop(g, 760, 385, 0.52, seed + 20, { screen: "Paramètres" });
+    }
+
+    function drawSkillTransfer(g, seed) {
+      heading(g, "Réutiliser ces notions dans la vie réelle", "Tu peux les appliquer au lycée, dans une formation ou au travail.");
+      drawPerson(g, 180, 350, { color: INK.cyan, skin: "#9b654a", seed: seed + 1, pose: "standing", label: "Apprenant" });
+      drawDocument(g, 480, 245, INK.yellow, seed + 20, "Devoir");
+      drawEnvelope(g, 780, 245, seed + 30);
+      drawArrow(g, 270, 250, 390, 250, INK.green, seed + 40);
+      drawArrow(g, 560, 250, 680, 250, INK.green, seed + 41);
+      addText(g, 480, 435, "Créer un document → l'enregistrer → l'envoyer correctement.", { size: 18, fill: INK.white });
+    }
+
+    // =========================================================================
+    // 13. VALIDATION VISUELLE DES PRIMITIVES ET SECOURS
+    // =========================================================================
+    function drawFallbackBoard(g) {
+      heading(g, "Les bases de l'informatique", "Le tableau reste lisible même si une animation est désactivée.");
+      drawLaptop(g, 480, 350, 0.9, 4900, { screen: "Bienvenue" });
+      addText(g, 480, 465, "Comprendre · pratiquer · protéger", { size: 18, fill: INK.yellow });
+    }
+
+    function drawBoardLegend(g, seed) {
+      heading(g, "Lire les couleurs du tableau", "Les couleurs aident à distinguer les fonctions, pas à décorer.");
+      const legend = [
+        [INK.cyan, "Information reçue"],
+        [INK.yellow, "Notion à retenir"],
+        [INK.green, "Action correcte"],
+        [INK.coral, "Risque ou erreur"],
+        [INK.violet, "Outil ou ressource"]
+      ];
+      legend.forEach((it, i) => {
+        const y = 130 + i * 65;
+        chalkCircle(g, 260, y, 25, it[0], seed + i, "none", 2);
+        addText(g, 305, y, it[1], { anchor: "start", size: 18, fill: INK.white });
+      });
+    }
+
+    function drawBoardRecap(g, seed) {
+      heading(g, "Le tableau récapitulatif", "Un appareil numérique est un système, pas une boîte magique.");
+      drawConceptMap(g, seed + 1);
+      addSceneNote(g, "Les exemples du cours sont simplifiés pour faciliter la compréhension.");
+    }
+
+    function drawSceneForTitle(g, title, narration, seed) {
+      const t = title.toLowerCase();
+      if (t.includes("entrée") || t.includes("périphérique d'entrée")) return drawInputDeviceSet(g, seed);
+      if (t.includes("sortie") || t.includes("imprimante")) return drawOutputDeviceSet(g, seed);
+      if (t.includes("type") || t.includes("donnée")) return drawDataTypes(g, seed);
+      if (t.includes("appareil numérique")) return drawDigitalDevices(g, seed);
+      if (t.includes("devoir") || t.includes("junior")) return drawTaskScenario(g, seed);
+      if (t.includes("routine")) return drawDigitalRoutine(g, seed);
+      if (t.includes("intérieur")) return drawComputerInside(g, seed);
+      if (t.includes("réseau")) return drawInternetNetwork(g, seed);
+      if (t.includes("sauvegarde")) return drawBackupRoutine(g, seed);
+      if (t.includes("résumé") || t.includes("retenir")) return drawLearningSummary(g, seed);
+      if (t.includes("sécurité") || t.includes("alerte")) return drawSafetySignals(g, seed);
+      if (t.includes("fin") || t.includes("termin")) return drawCourseEnd(g, seed);
+      if (t.includes("détail")) return drawObjectDetails(g, seed);
+      if (t.includes("ram") || t.includes("stockage")) return drawStorageComparison(g, seed);
+      if (t.includes("ralent")) return drawSimpleTroubleshooting(g, seed);
+      if (t.includes("réutiliser") || t.includes("transférer")) return drawSkillTransfer(g, seed);
+      if (t.includes("couleur")) return drawBoardLegend(g, seed);
+      if (t.includes("récapitulatif")) return drawBoardRecap(g, seed);
+      drawPersonAtDesk(g, seed);
+    }
+
+    // =========================================================================
+    // 14. OUTILS D'INTERACTION POUR LES EXERCICES
+    // =========================================================================
+    function makeHotspot(parent, x, y, w, h, label, color, seed, callback) {
+      const group = createGroup(parent);
+      group.classList.add("interactive-node");
+      group.appendChild(rc.rectangle(x, y, w, h, {
+        ...SKETCH, seed, stroke: color, strokeWidth: 2,
+        fill: color + "10"
+      }));
+      addText(group, x + w / 2, y + h / 2, label, { size: 17, fill: INK.white });
+      group.addEventListener("click", callback);
+      return group;
+    }
+
+    function drawHotspotActivity(g, config) {
+      heading(g, config.title, config.instruction);
+      const feedback = addText(g, 480, 480, "Sélectionne une proposition.", { size: 17, fill: INK.dim });
+      let solved = false;
+      config.choices.forEach((choice, i) => {
+        const x = 95 + (i % 2) * 390;
+        const y = 135 + Math.floor(i / 2) * 125;
+        makeHotspot(g, x, y, 350, 76, choice.label, choice.color || INK.cyan,
+          config.seed + i, () => {
+            if (solved) return;
+            if (choice.correct) {
+              solved = true;
+              feedback.textContent = choice.feedback;
+              feedback.setAttribute("fill", INK.green);
+              resumeAfterCorrect(choice.feedback, config.seed);
+            } else {
+              feedback.textContent = choice.feedback;
+              feedback.setAttribute("fill", INK.coral);
+              narrate(choice.feedback, state.runId);
+            }
+          });
+      });
+    }
+
+    function addInteractiveCheckpoint(afterTitle, title, narration, instruction, choices, seed) {
+      const draw = g => drawHotspotActivity(g, { title, instruction, choices, seed });
+      const activity = { title, narration, interactivePause: true, draw };
+      insertActivity(afterTitle, activity);
+      return activity;
+    }
+
+    // =========================================================================
+    // 15. MICRO-EXERCICES DE LA PREMIÈRE LEÇON
+    // =========================================================================
+    function installLessonActivities() {
+      addInteractiveCheckpoint(
+        "Comprendre un appareil numérique",
+        "Vérifions : quel objet est numérique ?",
+        "Avant de continuer, identifie un appareil numérique parmi les objets proposés.",
+        "Choisis l'objet qui peut traiter des informations.",
+        [
+          { label: "Un cahier", color: INK.coral, correct: false, feedback: "Un cahier conserve des notes sur papier, mais ne traite pas automatiquement des données." },
+          { label: "Un smartphone", color: INK.green, correct: true, feedback: "Exact. Un smartphone reçoit, traite, stocke et restitue des informations." },
+          { label: "Un crayon", color: INK.yellow, correct: false, feedback: "Un crayon est un outil physique, mais ce n'est pas un appareil numérique." },
+          { label: "Une règle", color: INK.violet, correct: false, feedback: "Une règle mesure une longueur ; elle ne traite pas de données numériques." }
+        ], 5100
+      );
+
+      addInteractiveCheckpoint(
+        "Manipuler et connecter un appareil",
+        "À quoi sert le clavier ?",
+        "Choisis la fonction principale du clavier.",
+        "Que permet principalement le clavier ?",
+        [
+          { label: "Afficher une image", correct: false, feedback: "L'écran affiche les images et les textes." },
+          { label: "Saisir des caractères", correct: true, feedback: "Exact. Le clavier permet de saisir des lettres, des chiffres et des commandes." },
+          { label: "Imprimer un document", correct: false, feedback: "C'est le rôle d'une imprimante." },
+          { label: "Alimenter la batterie", correct: false, feedback: "Le chargeur fournit l'énergie à la batterie." }
+        ], 5200
+      );
+
+      addInteractiveCheckpoint(
+        "Comprendre le système d’exploitation",
+        "Remets le fonctionnement dans le bon ordre",
+        "Choisis l'étape qui décrit ce qui arrive après la saisie au clavier.",
+        "Après l'entrée, que fait l'ordinateur ?",
+        [
+          { label: "Il traite l'information", correct: true, feedback: "Oui. Il exécute les instructions nécessaires avant de produire un résultat." },
+          { label: "Il imprime toujours", correct: false, feedback: "L'impression n'est qu'une sortie possible, pas une étape obligatoire." },
+          { label: "Il efface les données", correct: false, feedback: "Effacer n'est pas le fonctionnement normal du cycle." },
+          { label: "Il se déconnecte", correct: false, feedback: "La connexion réseau n'est pas l'étape qui suit nécessairement une saisie." }
+        ], 5300
+      );
+
+      addInteractiveCheckpoint(
+        "Comprendre les logiciels et les formats",
+        "Matériel ou logiciel ?",
+        "Choisis l'élément qui est un logiciel.",
+        "Lequel de ces éléments est un programme ?",
+        [
+          { label: "Le clavier", correct: false, feedback: "Le clavier est un élément matériel." },
+          { label: "La souris", correct: false, feedback: "La souris est un élément matériel." },
+          { label: "Le navigateur Web", correct: true, feedback: "Exact. Le navigateur est un logiciel qui permet de consulter des pages Web." },
+          { label: "L'écran", correct: false, feedback: "L'écran est un élément matériel." }
+        ], 5400
+      );
+    }
+
+    // =========================================================================
+    // 16. CONTRÔLES DE CONTENU ET DE PROGRESSION
+    // =========================================================================
+    function validateSceneDefinitions() {
+      const titles = new Set();
+      SCENES.forEach((scene, index) => {
+        if (!scene.title || !scene.narration || typeof scene.draw !== "function") {
+          throw new Error("Scène incomplète à l'index " + index);
+        }
+        if (titles.has(scene.title)) throw new Error("Titre de scène dupliqué : " + scene.title);
+        titles.add(scene.title);
+      });
+      return SCENES.length;
+    }
+
+    function drawLessonOpening(g) {
+      heading(g, "Bienvenue dans les bases de l'informatique", "Une découverte guidée avec Junior.");
+      drawPerson(g, 190, 360, { color: INK.cyan, skin: "#9b654a", seed: 6100, pose: "standing", label: "Junior" });
+      drawLaptop(g, 575, 340, 0.95, 6110, { screen: "Bienvenue" });
+      drawArrow(g, 320, 245, 415, 245, INK.yellow, 6120);
+      addText(g, 480, 470, "Observe les dessins, écoute les explications et participe aux activités.", { size: 17, fill: INK.white });
+    }
+
+    function drawLessonObjectives(g) {
+      heading(g, "À la fin de cette leçon, tu sauras...", "Des objectifs concrets, que tu pourras vérifier.");
+      const objectives = [
+        "Reconnaître les appareils numériques",
+        "Nommer les principales parties d'un ordinateur",
+        "Expliquer entrée, traitement et sortie",
+        "Distinguer matériel et logiciel"
+      ];
+      objectives.forEach((o, i) => {
+        const y = 135 + i * 78;
+        drawCheck(g, 180, y, INK.green, 6200 + i);
+        addText(g, 225, y, o, { anchor: "start", size: 18, fill: INK.white });
+      });
+    }
+
+    function drawSceneClosing(g) {
+      drawCourseEnd(g, 6300);
+    }
+
+    // Les fonctions de dessin ci-dessus sont intentionnellement autonomes :
+    // elles ne modifient ni le lecteur, ni la navigation, ni le fichier template.
+    // =========================================================================
+    // 7. ANIMATION DES TRACÉS ROUGH.JS + SUIVI DU BÂTON DE CRAIE
+    // =========================================================================
+    function placeStylus(node, x, y) {
+      try {
+        const ctm = node.getScreenCTM();
+        if (!ctm) return;
+        const pt = new DOMPoint(x, y).matrixTransform(ctm);
+        chalkStylus.style.opacity = "0.9";
+        chalkStylus.style.left = `${pt.x - 2}px`;
+        chalkStylus.style.top = `${pt.y - 20}px`;
+      } catch (e) {}
+    }
+
+    function animateBoard(group, runId) {
+      return new Promise(resolve => {
+        const paths = Array.from(group.querySelectorAll("path"));
+        const texts = Array.from(group.querySelectorAll("text"));
+
+        paths.forEach(p => {
+          try {
+            const len = p.getTotalLength();
+            p.style.strokeDasharray = len;
+            p.style.strokeDashoffset = len;
+          } catch (e) {}
+        });
+        texts.forEach(t => (t.style.opacity = "0"));
+
+        const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduceMotion || typeof gsap === "undefined") {
+          paths.forEach(p => { p.style.strokeDasharray = "none"; p.style.strokeDashoffset = "0"; });
+          texts.forEach(t => { t.style.opacity = "1"; });
+          chalkStylus.style.opacity = "0";
+          resolve();
+          return;
+        }
+        const speed = state.speeds[state.speedIdx];
+        const tl = gsap.timeline();
+
+        paths.forEach((p, i) => {
+          let len = 0;
+          try { len = p.getTotalLength(); } catch (e) { len = 0; }
+          if (len > 0) {
+            const dur = Math.min(0.38, Math.max(0.08, (len / 560) / speed));
+            tl.to(p, {
+              strokeDashoffset: 0,
+              duration: dur,
+              ease: "power2.out",
+              onUpdate: () => {
+                if (runId !== state.runId) return;
+                try {
+                  const cur = parseFloat(p.style.strokeDashoffset);
+                  const pt = p.getPointAtLength(Math.max(0, Math.min(len, len - cur)));
+                  placeStylus(p, pt.x, pt.y);
+                } catch (e) {}
+              }
+            }, i * 0.065);
+          }
+        });
+
+        texts.forEach((t, i) => {
+          const at = Math.min(tl.duration() * 0.72, 0.2 + i * 0.075);
+          tl.to(t, { opacity: 1, duration: 0.24 / speed, ease: "power1.out" }, at);
+        });
+
+        const watcher = setInterval(() => {
+          if (runId !== state.runId) {
+            clearInterval(watcher);
+            tl.kill();
+            resolve();
+            return;
+          }
+          tl.timeScale(state.speeds[state.speedIdx]);
+          if (state.isPlaying || state.waitingUser) {
+            if (tl.paused()) tl.play();
+          } else {
+            if (!tl.paused()) tl.pause();
+          }
+        }, 50);
+
+        tl.eventCallback("onComplete", () => {
+          clearInterval(watcher);
+          chalkStylus.style.opacity = "0";
+          resolve();
+        });
+      });
+    }
+
+    // =========================================================================
+    // 8. NAVIGATION & CONTRÔLES LECTEUR
+    // =========================================================================
+    function buildToc() {
+      const toc = document.getElementById("toc-list");
+      toc.innerHTML = SCENES.map((s, i) => `<button type="button" class="toc-item" data-i="${i}">${i + 1}. ${s.title}</button>`).join("");
+      toc.addEventListener("click", e => {
+        const btn = e.target.closest(".toc-item");
+        if (!btn) return;
+        state.isPlaying = true;
+        state.waitingUser = false;
+        syncPlayBtn();
+        playScene(Number(btn.dataset.i));
+      });
+    }
+
+    function refreshProgress() {
+      document.getElementById("progress-indicator").style.width = `${((state.idx + 1) / SCENES.length) * 100}%`;
+      document.querySelectorAll(".toc-item").forEach((el, i) => {
+        el.setAttribute("aria-current", i === state.idx ? "true" : "false");
+      });
+    }
+
+    function syncPlayBtn() {
+      const btn = document.getElementById("btn-pp");
+      if (state.ended) {
+        btn.textContent = "Rejouer";
+      } else if (state.waitingUser) {
+        btn.textContent = "En attente";
+      } else {
+        btn.textContent = state.isPlaying ? "Pause" : "Lecture";
+      }
+    }
+
+    async function playScene(index) {
+      const target = Math.max(0, Math.min(SCENES.length - 1, index));
+      state.idx = target;
+      state.runId += 1;
+      if (typeof panel !== "undefined") panel.hidden = true;
+      const runId = state.runId;
+      state.ended = false;
+      state.waitingUser = false;
+
+      stopSpeech();
+      refreshProgress();
+      syncPlayBtn();
+
+      const scene = SCENES[target];
+      const text = typeof scene.getNarration === "function" ? scene.getNarration() : scene.narration;
+      document.getElementById("subtitle-line").textContent = text;
+
+      svgEl.innerHTML = "";
+      const root = createGroup(svgEl, "stage-root");
+      scene.draw(root);
+
+      if (state.isPlaying) {
+        await Promise.all([
+          animateBoard(root, runId),
+          narrate(text, runId)
+        ]);
+      } else {
+        root.querySelectorAll("text").forEach(t => (t.style.opacity = "1"));
+      }
+
+      if (runId !== state.runId) return;
+
+      if (scene.interactivePause) {
+        state.waitingUser = true;
+        state.isPlaying = false;
+        syncPlayBtn();
+        return;
+      }
+
+      if (!state.isPlaying) return;
+
+      if (target < SCENES.length - 1) {
+        setTimeout(() => {
+          if (runId === state.runId && state.isPlaying && !state.waitingUser) {
+            playScene(target + 1);
+          }
+        }, 550);
+      } else {
+        state.ended = true;
+        state.isPlaying = false;
+        syncPlayBtn();
+      }
+    }
+
+    function startCourse(withAudio) {
+      state.muted = !withAudio || !state.speechOK;
+      state.started = true;
+      state.isPlaying = true;
+      document.getElementById("launch-gate").style.display = "none";
+      document.getElementById("btn-audio").setAttribute("aria-pressed", String(!state.muted));
+      playScene(0);
+    }
+
+    document.getElementById("btn-start-audio").addEventListener("click", () => startCourse(true));
+    document.getElementById("btn-start-silent").addEventListener("click", () => startCourse(false));
+
+    document.getElementById("btn-pp").addEventListener("click", () => {
+      if (state.waitingUser) return;
+      if (state.ended) {
+        state.isPlaying = true;
+        playScene(0);
+        return;
+      }
+      state.isPlaying = !state.isPlaying;
+      if (state.isPlaying) {
+        playScene(state.idx);
+      } else {
+        stopSpeech();
+        chalkStylus.style.opacity = "0";
+      }
+      syncPlayBtn();
+    });
+
+    document.getElementById("btn-prev").addEventListener("click", () => {
+      state.isPlaying = true;
+      playScene(state.idx - 1);
+    });
+
+    document.getElementById("btn-next").addEventListener("click", () => {
+      state.isPlaying = true;
+      playScene(state.idx + 1);
+    });
+
+    document.getElementById("btn-audio").addEventListener("click", e => {
+      if (!state.speechOK) return;
+      state.muted = !state.muted;
+      e.currentTarget.setAttribute("aria-pressed", String(!state.muted));
+      if (state.isPlaying && !state.waitingUser) {
+        playScene(state.idx);
+      } else {
+        stopSpeech();
+      }
+    });
+
+    document.getElementById("btn-cc").addEventListener("click", e => {
+      state.ccOn = !state.ccOn;
+      e.currentTarget.setAttribute("aria-pressed", String(state.ccOn));
+      document.getElementById("scene-subtitles").classList.toggle("hidden-cc", !state.ccOn);
+    });
+
+    document.getElementById("btn-speed").addEventListener("click", e => {
+      state.speedIdx = (state.speedIdx + 1) % state.speeds.length;
+      const val = state.speeds[state.speedIdx];
+      const lbl = val === 1.25 ? "1,25×" : val === 1.5 ? "1,5×" : "1×";
+      e.currentTarget.textContent = `Vitesse ${lbl}`;
+      if (state.isPlaying && !state.waitingUser) {
+        playScene(state.idx);
+      }
+    });
+
+    document.addEventListener("keydown", e => {
+      if (e.code === "Space" && state.started && !e.target.closest("button")) {
+        e.preventDefault();
+        document.getElementById("btn-pp").click();
+      }
+    });
+
+    // ===== CONTENU PÉDAGOGIQUE : approfondissements illustrés =====
+    let a = "Comprendre un appareil numérique";
+    a = ajouter(a, "Distinguer matériel et logiciel", "Le matériel désigne les éléments physiques que l’on peut toucher : écran, clavier, batterie, mémoire ou processeur. Le logiciel désigne les programmes et les instructions qui indiquent à l’appareil quoi faire. Les deux sont complémentaires : sans matériel, un programme ne peut pas s’exécuter ; sans logiciel, l’appareil ne sait pas quelle tâche accomplir.", "Matériel et logiciel", [["Matériel", "Les composants physiques"], ["Logiciel", "Les programmes et instructions"]]);
+    a = ajouter(a, "Comprendre le rôle des composants", "Le processeur exécute les instructions. La mémoire vive, appelée RAM, conserve temporairement les données utilisées pendant le travail. Le stockage conserve les fichiers même après l’arrêt : disque, SSD ou mémoire du téléphone. La quantité de RAM et la capacité de stockage ne désignent donc pas la même chose.", "Processeur, RAM et stockage", [["Processeur", "Exécute les instructions"], ["RAM", "Garde temporairement les données actives"], ["Stockage", "Conserve les fichiers durablement"]]);
+
+    a = "Manipuler et connecter un appareil";
+    a = ajouter(a, "Adopter les bons gestes", "Avant d’éteindre un appareil, enregistre ton travail et ferme les applications. Verrouille l’écran lorsque tu t’éloignes, surtout sur un appareil partagé. Garde les liquides loin du matériel, évite de forcer un connecteur et débranche une clé USB après avoir demandé son éjection lorsque le système le propose.", "Une routine sûre", [["Avant d’arrêter", "Enregistrer et fermer"], ["En cas d’absence", "Verrouiller la session"], ["Clé USB", "Éjecter avant de retirer"]]);
+    a = ajouter(a, "Choisir une connexion adaptée", "Le Wi-Fi relie l’appareil à un réseau local sans câble ; les données mobiles passent par le réseau de l’opérateur. Le Bluetooth sert surtout à connecter des appareils proches comme un casque. Une connexion Wi-Fi ne garantit pas à elle seule l’accès à Internet : le réseau auquel tu es connecté doit lui-même être relié.", "Wi-Fi, données mobiles et Bluetooth", [["Wi-Fi", "Réseau local sans fil"], ["Données mobiles", "Réseau de l'opérateur"], ["Bluetooth", "Connexion de proximité"], ["USB", "Connexion filaire"]]);
+
+    a = "Comprendre le système d’exploitation";
+    a = ajouter(a, "Se repérer dans l’interface", "Le bureau, l’écran d’accueil, les fenêtres, les menus et les paramètres sont des moyens d’interagir avec le système. Une application ouverte peut être réduite sans être fermée. Si l’appareil ralentit, vérifie les applications actives et l’espace disponible avant de supprimer des fichiers au hasard.", "Les zones de l'interface", [["Accueil / bureau", "Accéder aux applications"], ["Fenêtres", "Afficher les tâches ouvertes"], ["Paramètres", "Régler l’appareil"], ["Notifications", "Voir les alertes utiles"]]);
+    a = ajouter(a, "Gérer comptes et mises à jour", "Un compte utilisateur associe des paramètres et des droits à une personne. Sur un appareil partagé, utilise ton propre compte et déconnecte-toi après usage. Les mises à jour corrigent des erreurs et des failles de sécurité ; installe-les depuis les réglages officiels, avec une batterie suffisante et une connexion fiable.", "Garder le système sain", [["Compte personnel", "Ne pas partager sa session"], ["Verrouillage", "Code ou biométrie"], ["Mise à jour", "Installer depuis les réglages"], ["Autorisations", "Accorder seulement le nécessaire"]]);
+
+    a = "Organiser les fichiers et les dossiers";
+    a = ajouter(a, "Nommer et classer ses documents", "Choisis des noms descriptifs, courts et cohérents. Évite les noms comme document-final-final2. Une structure simple peut séparer Études, Travail, Administratif et Images, puis classer par année ou projet. Un nom tel que CV_2026.pdf est plus facile à reconnaître qu’un fichier nommé scan001.", "Un classement lisible", [["Études", "Cours, devoirs, attestations"], ["Travail", "CV, lettres, projets"], ["Administratif", "Pièces et justificatifs"]]);
+    a = ajouter(a, "Copier, déplacer et sauvegarder", "Copier crée une deuxième version ; déplacer change l’emplacement du fichier. Supprimer peut envoyer un élément dans la corbeille, mais une suppression définitive peut être difficile à annuler. Une sauvegarde est une copie séparée : elle doit être assez récente et accessible si l’appareil tombe en panne ou est perdu.", "Quatre opérations différentes", [["Copier", "Créer un autre exemplaire"], ["Déplacer", "Changer de dossier"], ["Supprimer", "Retirer un fichier"], ["Sauvegarder", "Conserver une copie séparée"]]);
+
+    a = "Comprendre les logiciels et les formats";
+    a = ajouter(a, "Choisir un outil selon la tâche", "Un traitement de texte sert à rédiger ; un tableur à calculer et analyser des données ; un logiciel de présentation à structurer un exposé. Un navigateur ouvre les services Web. Avant d’installer une application, vérifie son éditeur, sa réputation, ses permissions et sa source de téléchargement.", "Choisir un outil", [["Texte", "Lettre, rapport, CV"], ["Tableur", "Budget, listes, calculs"], ["Présentation", "Exposé, soutenance"], ["Navigateur", "Sites et services en ligne"]]);
+    a = ajouter(a, "Comprendre les formats", "Le format indique comment un fichier est encodé. DOCX permet souvent de modifier un document avec un logiciel compatible ; PDF préserve généralement mieux sa présentation pour la lecture et l’envoi. XLSX sert aux classeurs. Une extension aide à reconnaître le format, mais ne garantit pas qu’un fichier soit sûr.", "Formats courants", [["PDF", "Lecture et partage"], ["DOCX", "Document modifiable"], ["XLSX", "Classeur et calculs"], ["PPTX", "Présentation"]]);
+
+    a = "Comprendre Internet et le Web";
+    a = ajouter(a, "Comprendre le trajet d’une page Web", "Lorsque tu saisis une adresse, le navigateur cherche le serveur qui héberge la ressource puis demande la page. Le nom de domaine aide à identifier le site. Le navigateur affiche le contenu reçu. Une page peut être indisponible si le serveur, le réseau ou la connexion de l’appareil rencontre un problème.", "Du navigateur au site", [["Adresse", "Le nom ou l’URL demandé"], ["DNS", "Associe un nom à une adresse réseau"], ["Serveur", "Fournit la ressource"], ["Navigateur", "Affiche la page reçue"]]);
+    a = ajouter(a, "Naviguer avec méthode", "Un moteur de recherche n’est pas Internet : il indexe des pages pour aider à les retrouver. Utilise plusieurs mots-clés précis, les guillemets pour une expression exacte et les filtres de date lorsque c’est utile. Vérifie l’adresse du site avant de saisir un mot de passe ou des informations personnelles.", "Une recherche plus efficace", [["Mots-clés", "Décrire précisément le besoin"], ["Guillemets", "Chercher une expression exacte"], ["Filtres", "Limiter par date ou type"], ["URL", "Vérifier le domaine avant d’agir"]]);
+
+    a = "Rechercher et évaluer l’information";
+    a = ajouter(a, "Évaluer une source", "Une source fiable permet d’identifier son auteur ou son organisme, sa date et les éléments qui soutiennent ses affirmations. Pour un sujet important, compare plusieurs sources indépendantes et remonte si possible à l’information d’origine.", "La grille de vérification", [["Qui ?", "Auteur ou organisme identifiable"], ["Quand ?", "Date de publication et mise à jour"], ["Pourquoi ?", "Informer, vendre, convaincre ?"], ["Comment ?", "Sources, données et preuves"]]);
+    a = ajouter(a, "Repérer une information douteuse", "Méfie-toi des titres qui provoquent une émotion forte, des captures d’écran sans lien, des chiffres sans source et des messages qui exigent un partage immédiat. Une photo peut être ancienne ou sortie de son contexte. Avant de transférer une information, cherche sa publication originale et vérifie si des sources reconnues la confirment.", "Avant de partager", [["Titre spectaculaire", "Lire au-delà du titre"], ["Capture isolée", "Retrouver la publication d’origine"], ["Chiffre sans source", "Chercher la méthode et le contexte"], ["Urgence artificielle", "Prendre le temps de vérifier"]]);
+
+    a = "Communiquer et collaborer en ligne";
+    a = ajouter(a, "Rédiger un courriel professionnel", "Un courriel utile comporte un objet précis, une formule d’ouverture, un message organisé et une signature identifiable. Ajoute les pièces jointes annoncées et vérifie leur nom avant l’envoi. Utilise CC pour informer d’autres destinataires et CCI lorsque leurs adresses ne doivent pas être visibles par tous.", "Structure d’un courriel", [["Objet", "Demande de stage — dossier"], ["Contexte", "Qui écrit et pourquoi"], ["Demande", "Une action claire et précise"], ["Pièce jointe", "Nommer et vérifier le fichier"]]);
+    a = ajouter(a, "Partager et collaborer sans risque", "Dans un document partagé, le droit de lecture permet de consulter ; le droit de commentaire permet de proposer ; le droit de modification permet d’éditer. Donne uniquement l’accès nécessaire et évite les liens publics lorsqu’un document contient des informations personnelles.", "Choisir les bons droits", [["Lecteur", "Consulter sans modifier"], ["Commentateur", "Ajouter des remarques"], ["Éditeur", "Modifier le contenu"], ["Lien public", "À éviter pour les données privées"]]);
+
+    a = "Protéger ses appareils et ses données";
+    a = ajouter(a, "Protéger ses comptes", "Utilise un mot de passe long et différent pour chaque service. Un gestionnaire de mots de passe peut aider à les conserver. Active l’authentification multifacteur lorsque le service la propose. Ne communique jamais un code de validation reçu par SMS ou application.", "Les protections essentielles", [["Mot de passe", "Long et unique"], ["Gestionnaire", "Conserver sans réutiliser"], ["Double facteur", "Ajouter une preuve de connexion"], ["Code reçu", "Ne jamais le transmettre"]]);
+    a = ajouter(a, "Reconnaître le phishing et réagir", "Le phishing cherche à te faire cliquer, ouvrir une pièce jointe ou communiquer un secret. Vérifie l’adresse réelle de l’expéditeur, le domaine du lien et le caractère inhabituel de la demande. En cas de doute, ne clique pas : ouvre toi-même le site officiel.", "Face à un message suspect", [["Lien inattendu", "Ne pas cliquer"], ["Demande urgente", "Vérifier par un autre canal"], ["Pièce jointe", "Ne pas ouvrir sans vérifier"], ["Erreur commise", "Changer le mot de passe et signaler"]]);
+
+    SCENES.push({
+      title: "Mini-projet : organiser son espace numérique",
+      narration: "Pour mettre en pratique ce cours, crée un dossier principal nommé Mon espace numérique. À l’intérieur, crée Études, Travail et Administratif. Place une copie de ton CV dans Travail, donne-lui un nom clair, exporte une version PDF et conserve une sauvegarde dans un emplacement séparé. Termine en vérifiant que tu peux retrouver chaque fichier sans aide.",
+      draw: g => drawFolderStructure(g, 2900)
+    });
+
+    installLessonActivities();
+
+    const EXAM = [
+      ["Quel composant exécute les instructions ?", ["La batterie", "Le processeur", "L’écran"], 1],
+      ["À quoi sert principalement la RAM ?", ["À conserver les fichiers après extinction", "À afficher les images", "À garder temporairement les données utilisées"], 2],
+      ["Quelle action est recommandée avant de retirer une clé USB ?", ["L’éjecter depuis le système si l’option existe", "Éteindre l’écran", "Renommer le dossier"], 0],
+      ["Quel est le rôle du système d’exploitation ?", ["Créer automatiquement Internet", "Gérer les ressources et les applications de l’appareil", "Remplacer tous les logiciels"], 1],
+      ["Quel nom de fichier est le plus explicite ?", ["document-final-vraiment-final", "scan001", "CV_Chadrack_2026.pdf"], 2],
+      ["Quel format convient généralement au partage d’un document dont la mise en page doit rester stable ?", ["PDF", "XLSX", "PPTX"], 0],
+      ["Quelle affirmation est correcte ?", ["Le Wi-Fi et Internet sont exactement la même chose", "Le Web et Internet sont synonymes", "Le Web est un service qui fonctionne sur Internet"], 2],
+      ["Que faut-il vérifier pour évaluer une information ?", ["Seulement le nombre de partages", "L’auteur, la date et les preuves", "La couleur du site"], 1],
+      ["Quel objet de courriel est le plus utile ?", ["Bonjour", "Important !!!", "Demande de stage — dossier de candidature"], 2],
+      ["Quel droit donner à une personne qui doit seulement consulter un document ?", ["Lecteur", "Éditeur", "Administrateur"], 0],
+      ["Quelle pratique protège le mieux un compte ?", ["Réutiliser le même mot de passe", "Utiliser un mot de passe unique et activer le double facteur", "Partager son code de validation"], 1],
+      ["Tu reçois un lien urgent qui demande ton mot de passe. Que fais-tu ?", ["Je clique rapidement", "Je réponds avec mon code", "Je n’ouvre pas le lien et vérifie depuis le site officiel"], 2]
+    ];
+    const panel = document.createElement("div");
+    panel.hidden = true;
+    panel.style.cssText = "position:fixed;inset:0;z-index:50;overflow:auto;padding:calc(20px + env(safe-area-inset-top,0px)) 16px 40px;background:#10221d;color:#f8fafc;font-family:'Patrick Hand',cursive;font-size:1.2rem";
+    document.body.appendChild(panel);
+    function bouton(parent, label, fn) {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "ctrl-btn"; b.textContent = label; b.style.margin = "4px"; b.onclick = fn;
+      parent.appendChild(b); return b;
+    }
+    function bloc(parent, html) { const d = document.createElement("div"); d.style.cssText = "max-width:720px;margin:0 auto 16px"; d.innerHTML = html; parent.appendChild(d); return d; }
+    function examen() {
+      panel.innerHTML = ""; panel.hidden = false; panel.scrollTop = 0;
+      bouton(bloc(panel, "<h2>Examen final</h2><p>12 questions. Réussite à partir de 9.</p>"), "Revenir au cours", () => (panel.hidden = true));
+      const rep = [];
+      EXAM.forEach(([q, opts], i) => {
+        const d = bloc(panel, `<p>${i + 1}. ${q}</p>`);
+        opts.forEach((o, k) => { const b = bouton(d, o, () => { rep[i] = k; d.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); }); b.setAttribute("aria-pressed", "false"); });
+      });
+      const fin = bloc(panel, ""), res = bloc(fin, "");
+      bouton(fin, "Corriger mon examen", () => {
+        if (EXAM.some((_, i) => rep[i] === undefined)) { res.textContent = "Réponds d’abord à toutes les questions."; return; }
+        const faux = EXAM.filter((e, i) => rep[i] !== e[2]);
+        const note = EXAM.length - faux.length;
+        res.innerHTML = `<p>Ta note : ${note}/12. ${note >= 9 ? "Bravo, leçon réussie !" : "Revois les points ci-dessous et recommence."}</p>` + faux.map(e => `<p>${e[0]}<br>Bonne réponse : ${e[1][e[2]]}</p>`).join("");
+        if (!fin.querySelector("#vers-ben")) bouton(fin, "Terminer", ben).id = "vers-ben";
+      });
+    }
+    function ben() {
+      stopSpeech(); panel.innerHTML = ""; panel.hidden = false; panel.scrollTop = 0;
+      const head = bloc(panel, "<h2>Questions fréquentes</h2><p>Quelques repères pour continuer à pratiquer.</p>");
+      const rep = bloc(panel, ""); rep.setAttribute("aria-live", "polite");
+      const dire = t => { rep.textContent = "Repère : " + t; state.runId += 1; if (!state.muted) narrate(t, state.runId); };
+      [
+        ["Je n’ai pas d’ordinateur, puis-je apprendre ?", "Oui. Les notions de fichiers, de comptes, de navigation et de sécurité s’appliquent aussi au smartphone. Tu peux commencer avec l’appareil auquel tu as accès."],
+        ["J’ai supprimé un fichier par erreur.", "Vérifie d’abord la corbeille ou les éléments récemment supprimés. Si le fichier était synchronisé, regarde aussi l’historique ou la corbeille du service. Évite d’enregistrer beaucoup de nouvelles données sur le support."],
+        ["Comment reconnaître un faux message ?", "Vérifie l’adresse de l’expéditeur, le domaine du lien et la demande formulée. Une urgence inhabituelle ou une demande de code secret doit te rendre prudent. Accède au service par son adresse officielle."],
+        ["Comment progresser après le cours ?", "Répète le mini-projet, entraîne-toi à classer des fichiers, rédige un courriel professionnel et vérifie chaque information importante avant de la partager."]
+      ].forEach(([q, r]) => bouton(head, q, () => dire(r)));
+      bouton(bloc(panel, ""), "Fermer", () => { stopSpeech(); panel.hidden = true; });
+    }
+    SCENES.push({
+      title: "Examen final", interactivePause: true,
+      narration: "Tu as terminé le cours. Passe maintenant l’examen final : huit questions pour vérifier que tu as bien compris. Clique sur le tableau pour commencer.",
+      draw: g => {
+        fiche("Examen final", [["12 questions","Sur tout le cours"],["Réussite","9 bonnes réponses"],["Correction","Immédiate"],["Ensuite","Tes questions à Ben"]], 3000)(g);
+        g.appendChild(rc.rectangle(330, 390, 300, 60, { ...SKETCH, seed: 3050, stroke: INK.green }));
+        addText(g, 480, 420, "Commencer l’examen", { size: 25, fill: INK.green });
+        const zone = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+        Object.entries({ x: 330, y: 390, width: 300, height: 60, fill: "transparent", style: "cursor:pointer" }).forEach(([k, v]) => zone.setAttribute(k, v));
+        zone.addEventListener("click", () => { stopSpeech(); examen(); });
+        g.appendChild(zone);
+      }
+    });
+
+    // Voix et sous-titres phrase par phrase (évite les coupures sur les textes longs)
+    const lirePhrase = narrate;
+    narrate = async function (text, runId) {
+      for (const p of text.match(/[^.!?]+[.!?]*\s*/g) || [text]) {
+        if (runId !== state.runId) return;
+        document.getElementById("subtitle-line").textContent = p.trim();
+        await lirePhrase(p.trim(), runId);
+        while (runId === state.runId && !state.isPlaying && !state.waitingUser) await new Promise(r => setTimeout(r, 200));
+      }
+    };
+
+    // Initialisation visuelle immédiate
+    buildToc();
+    refreshProgress();
+    const initialGroup = createGroup(svgEl, "stage-root");
+    drawScene1(initialGroup);
+    initialGroup.querySelectorAll("text").forEach(t => (t.style.opacity = "1"));
+    document.getElementById("subtitle-line").textContent = SCENES[0].narration;
+  </script>
+</body>
+</html>
