@@ -1055,7 +1055,7 @@
     function drawScene6(g) {
       heading(g, "Le cycle entrée → traitement → sortie", "Le même principe se retrouve dans de nombreuses tâches.");
       drawInputProcessOutput(g, 2600);
-      drawPerson(g, 145, 445, { color: INK.cyan, skin: "#9b654a", seed: 2610, pose: "standing" });
+      drawPerson(g, 145, 385, { color: INK.cyan, skin: "#9b654a", seed: 2610, pose: "standing" });
       drawLaptop(g, 815, 440, 0.38, 2620, { screen: "Résultat" });
       addText(g, 480, 370, "Exemple : écrire un message", { size: 20, fill: INK.yellow });
       addText(g, 480, 410, "1. Le clavier envoie les caractères.", { size: 16, fill: INK.white });
@@ -1100,7 +1100,7 @@
         addText(g, it.x, 320, it.title, { size: 19, fill: it.color });
         addText(g, it.x, 350, it.desc, { size: 14, fill: INK.white });
       });
-      drawPerson(g, 480, 450, { color: INK.cyan, skin: "#9b654a", seed: 2850, pose: "standing", label: "Junior choisit l'outil adapté" });
+      drawPerson(g, 480, 385, { color: INK.cyan, skin: "#9b654a", seed: 2850, pose: "standing", label: "Junior choisit l'outil adapté" });
     }
 
     function drawScene9(g) {
@@ -1428,16 +1428,16 @@
     // 9. ACTIVITÉS DE COMPRÉHENSION — RÉPONSE, FEEDBACK ET REPRISE DU COURS
     // =========================================================================
     function resumeAfterCorrect(message, seed) {
-      state.waitingUser = false;
+      state.waitingUser = true;
       state.isPlaying = false;
       const runId = state.runId;
-      narrate(message, runId);
-      setTimeout(() => {
+      Promise.resolve(narrate(message, runId)).then(() => {
         if (runId !== state.runId || state.idx >= SCENES.length - 1) return;
+        state.waitingUser = false;
         state.isPlaying = true;
         syncPlayBtn();
         playScene(state.idx + 1);
-      }, 1800);
+      });
     }
 
     function drawChoiceActivity(g, config) {
@@ -1852,12 +1852,15 @@
     function drawHotspotActivity(g, config) {
       heading(g, config.title, config.instruction);
       const feedback = addText(g, 480, 480, "Sélectionne une proposition.", { size: 17, fill: INK.dim });
+      let solved = false;
       config.choices.forEach((choice, i) => {
         const x = 95 + (i % 2) * 390;
         const y = 135 + Math.floor(i / 2) * 125;
         makeHotspot(g, x, y, 350, 76, choice.label, choice.color || INK.cyan,
           config.seed + i, () => {
+            if (solved) return;
             if (choice.correct) {
+              solved = true;
               feedback.textContent = choice.feedback;
               feedback.setAttribute("fill", INK.green);
               resumeAfterCorrect(choice.feedback, config.seed);
@@ -1895,7 +1898,7 @@
       );
 
       addInteractiveCheckpoint(
-        "Les éléments d'un ordinateur",
+        "Manipuler et connecter un appareil",
         "À quoi sert le clavier ?",
         "Choisis la fonction principale du clavier.",
         "Que permet principalement le clavier ?",
@@ -1908,7 +1911,7 @@
       );
 
       addInteractiveCheckpoint(
-        "Le cycle entrée → traitement → sortie",
+        "Comprendre le système d’exploitation",
         "Remets le fonctionnement dans le bon ordre",
         "Choisis l'étape qui décrit ce qui arrive après la saisie au clavier.",
         "Après l'entrée, que fait l'ordinateur ?",
@@ -1921,7 +1924,7 @@
       );
 
       addInteractiveCheckpoint(
-        "Matériel et logiciel : deux notions différentes",
+        "Comprendre les logiciels et les formats",
         "Matériel ou logiciel ?",
         "Choisis l'élément qui est un logiciel.",
         "Lequel de ces éléments est un programme ?",
