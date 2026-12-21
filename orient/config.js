@@ -1,0 +1,1 @@
+const CONFIG={FISH_API_KEY:"",FISH_VOICE_ID:"9ab918eff1784bdd938a92b629b1eaaa",FISH_MODEL:"s2.1-pro-free",PASS:80,W_INT:.4,W_EXAM:.6,LOCK:true};

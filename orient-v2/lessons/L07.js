@@ -1,0 +1,2 @@
+/* À PRODUIRE : leçon 7 · Protéger son ordinateur et ses données (8 scènes) */
+(window.LESSONS=window.LESSONS||[]).push({n:7,t:"Protéger son ordinateur et ses données",k:8,planned:["Choisir un mot de passe solide", "Utiliser un gestionnaire de mots de passe", "Activer la double authentification", "Reconnaître l'hameçonnage", "Virus et logiciels malveillants", "Les dangers du Wi-Fi public", "Sauvegarder ses données", "Protéger sa vie privée"]});

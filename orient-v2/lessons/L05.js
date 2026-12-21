@@ -1,0 +1,2 @@
+/* À PRODUIRE : leçon 5 · Utiliser Internet et rechercher des informations (8 scènes) */
+(window.LESSONS=window.LESSONS||[]).push({n:5,t:"Utiliser Internet et rechercher des informations",k:8,planned:["Navigateur et adresse web", "Comprendre un site web", "Utiliser un moteur de recherche", "Formuler une recherche efficace", "Reconnaître une source fiable", "Repérer une fausse information", "Favoris et historique", "Télécharger en sécurité"]});
