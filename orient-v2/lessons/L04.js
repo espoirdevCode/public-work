@@ -1,2 +1,0 @@
-/* À PRODUIRE : leçon 4 · Comprendre les logiciels et installer des applications (8 scènes) */
-(window.LESSONS=window.LESSONS||[]).push({n:4,t:"Comprendre les logiciels et installer des applications",k:8,planned:["Application ou logiciel", "Où trouver un logiciel fiable", "Installer un logiciel", "Désinstaller un logiciel", "Faire les mises à jour", "Licences et logiciels libres", "Ouvrir et lire un PDF", "Éviter les logiciels douteux"]});

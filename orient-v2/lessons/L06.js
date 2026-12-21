@@ -1,2 +1,0 @@
-/* À PRODUIRE : leçon 6 · Communiquer et travailler avec les outils numériques (8 scènes) */
-(window.LESSONS=window.LESSONS||[]).push({n:6,t:"Communiquer et travailler avec les outils numériques",k:8,planned:["Créer une adresse e-mail", "Écrire et envoyer un message", "Joindre un fichier", "Répondre et transférer", "Les règles de politesse professionnelle", "Participer à une visioconférence", "Partager un document en ligne", "Organiser sa boîte de réception"]});

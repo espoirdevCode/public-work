@@ -1,2 +1,0 @@
-/* À PRODUIRE : leçon 3 · Organiser ses fichiers et ses documents numériques (8 scènes) */
-(window.LESSONS=window.LESSONS||[]).push({n:3,t:"Organiser ses fichiers et ses documents numériques",k:8,planned:["Comprendre ce qu'est un fichier", "Comprendre ce qu'est un dossier", "Identifier les extensions de fichiers", "Créer une arborescence de dossiers", "Copier, déplacer et renommer des fichiers", "Rechercher un document", "Classer des documents professionnels", "Exercice pratique de classement"]});
