@@ -361,6 +361,168 @@
      ]
     },
     {
+     "s": "Pour t'entraîner, choisis une situation réelle de ta vie. Note le problème, puis refais une action simple avec ta leçon. Ce choix te permet de vérifier ta compréhension dans un contexte concret.",
+     "d": [
+      [
+       "x"
+      ],
+      [
+       "dw",
+       "personne",
+       200,
+       200,
+       {
+        "etat": "assise",
+        "c": "v",
+        "cible": "registre"
+       }
+      ],
+      [
+       "dw",
+       "registre-et-cahier",
+       480,
+       200,
+       {
+        "etat": "ouvert",
+        "c": "c",
+        "nom": "registre"
+       }
+      ],
+      [
+       "dw",
+       "cible",
+       760,
+       200,
+       {
+        "etat": "flèche",
+        "c": "y"
+       }
+      ],
+      [
+       "t",
+       200,
+       330,
+       "Situation",
+       "c",
+       18
+      ],
+      [
+       "t",
+       480,
+       330,
+       "Action",
+       "y",
+       18
+      ],
+      [
+       "t",
+       760,
+       330,
+       "Vérifier",
+       "g",
+       18
+      ],
+      [
+       "a",
+       280,
+       200,
+       410,
+       200,
+       "y"
+      ],
+      [
+       "a",
+       550,
+       200,
+       690,
+       200,
+       "y"
+      ]
+     ]
+    },
+    {
+     "s": "Avant de terminer, explique la notion avec tes mots à un ami. S'il ne comprend pas, reviens à l'exemple et refais l'action ensemble. Tu verras ainsi ce qui reste à clarifier.",
+     "d": [
+      [
+       "x"
+      ],
+      [
+       "dw",
+       "personne",
+       200,
+       200,
+       {
+        "etat": "parle",
+        "c": "v",
+        "cible": "bulle"
+       }
+      ],
+      [
+       "dw",
+       "bulle-de-parole",
+       480,
+       200,
+       {
+        "etat": "texte",
+        "texte": "Je refais",
+        "s": 1,
+        "nom": "bulle"
+       }
+      ],
+      [
+       "dw",
+       "groupe-de-personnes",
+       760,
+       200,
+       {
+        "etat": "réunion",
+        "c": "c",
+        "s": 0.8
+       }
+      ],
+      [
+       "t",
+       200,
+       330,
+       "Expliquer",
+       "c",
+       18
+      ],
+      [
+       "t",
+       480,
+       330,
+       "Écouter",
+       "y",
+       18
+      ],
+      [
+       "t",
+       760,
+       330,
+       "Comprendre",
+       "g",
+       18
+      ],
+      [
+       "a",
+       280,
+       200,
+       410,
+       200,
+       "y"
+      ],
+      [
+       "a",
+       550,
+       200,
+       690,
+       200,
+       "y"
+      ]
+     ]
+    },
+    {
      "s": "Retiens donc : apprends en agissant sur des cas proches de ta vie. À la fin, tu sauras choisir ta façon d'apprendre pour chaque notion.",
      "d": [
       [
@@ -819,6 +981,165 @@
      ]
     },
     {
+     "s": "Compare ces trois actions dans un même exercice. Observe le geste, refais-le, puis raconte pourquoi il fonctionne dans ta boutique. Tu verras ainsi quelle modalité t'aide le plus.",
+     "d": [
+      [
+       "x"
+      ],
+      [
+       "dw",
+       "œil",
+       200,
+       200,
+       {
+        "etat": "ouvert",
+        "c": "c"
+       }
+      ],
+      [
+       "dw",
+       "main",
+       480,
+       200,
+       {
+        "etat": "ouverte",
+        "c": "y"
+       }
+      ],
+      [
+       "dw",
+       "bulle-de-parole",
+       760,
+       200,
+       {
+        "etat": "texte",
+        "texte": "Expliquer",
+        "s": 1
+       }
+      ],
+      [
+       "t",
+       200,
+       330,
+       "Voir",
+       "c",
+       18
+      ],
+      [
+       "t",
+       480,
+       330,
+       "Faire",
+       "y",
+       18
+      ],
+      [
+       "t",
+       760,
+       330,
+       "Expliquer",
+       "g",
+       18
+      ],
+      [
+       "a",
+       280,
+       200,
+       410,
+       200,
+       "y"
+      ],
+      [
+       "a",
+       550,
+       200,
+       690,
+       200,
+       "y"
+      ]
+     ]
+    },
+    {
+     "s": "Si une action te bloque, reviens à l'exemple concret. Demande ensuite à un ami de t'expliquer son propre geste pour vérifier ta compréhension. Cette comparaison rend tes modalités plus utiles.",
+     "d": [
+      [
+       "x"
+      ],
+      [
+       "dw",
+       "personne",
+       200,
+       200,
+       {
+        "etat": "pointe",
+        "c": "v",
+        "cible": "loupe"
+       }
+      ],
+      [
+       "dw",
+       "loupe",
+       480,
+       200,
+       {
+        "etat": "sur-un-détail",
+        "c": "y",
+        "nom": "loupe"
+       }
+      ],
+      [
+       "dw",
+       "fiche-de-révision",
+       760,
+       200,
+       {
+        "etat": "remplie",
+        "c": "g"
+       }
+      ],
+      [
+       "t",
+       200,
+       330,
+       "Bloquer",
+       "c",
+       18
+      ],
+      [
+       "t",
+       480,
+       330,
+       "Examiner",
+       "y",
+       18
+      ],
+      [
+       "t",
+       760,
+       330,
+       "Comprendre",
+       "g",
+       18
+      ],
+      [
+       "a",
+       280,
+       200,
+       410,
+       200,
+       "y"
+      ],
+      [
+       "a",
+       550,
+       200,
+       690,
+       200,
+       "y"
+      ]
+     ]
+    },
+    {
      "s": "Retiens : observe, manipule, puis explique. Ces trois modalités se combinent. À toi de choisir celle qui te bloque le moins dans ton apprentissage.",
      "d": [
       [
@@ -1251,6 +1572,164 @@
      ]
     },
     {
+     "s": "Pour vérifier ta mémoire, cache la fiche et refais la recette sans regarder. Ouvre ensuite la fiche pour corriger les étapes oubliées. Cet aller-retour entre action et vérification consolide tes acquis.",
+     "d": [
+      [
+       "x"
+      ],
+      [
+       "dw",
+       "fiche-de-révision",
+       200,
+       200,
+       {
+        "etat": "vide",
+        "c": "c",
+        "nom": "fiche"
+       }
+      ],
+      [
+       "dw",
+       "personne",
+       480,
+       200,
+       {
+        "etat": "porte-un-objet",
+        "c": "v",
+        "cible": "fiche"
+       }
+      ],
+      [
+       "dw",
+       "coche-et-croix",
+       760,
+       200,
+       {
+        "etat": "coche",
+        "c": "g"
+       }
+      ],
+      [
+       "t",
+       200,
+       330,
+       "Sans notes",
+       "c",
+       18
+      ],
+      [
+       "t",
+       480,
+       330,
+       "Vérifier",
+       "y",
+       18
+      ],
+      [
+       "t",
+       760,
+       330,
+       "Corriger",
+       "g",
+       18
+      ],
+      [
+       "a",
+       280,
+       200,
+       410,
+       200,
+       "y"
+      ],
+      [
+       "a",
+       550,
+       200,
+       690,
+       200,
+       "y"
+      ]
+     ]
+    },
+    {
+     "s": "Note ensuite une erreur fréquente et son explication. Relie cette erreur à une action précise pour éviter de la refaire la prochaine fois. Tu transforms ainsi tes difficultés en progrès.",
+     "d": [
+      [
+       "x"
+      ],
+      [
+       "dw",
+       "registre-et-cahier",
+       200,
+       200,
+       {
+        "etat": "ligne-ajoutée",
+        "c": "c"
+       }
+      ],
+      [
+       "dw",
+       "loupe",
+       480,
+       200,
+       {
+        "etat": "sur-un-détail",
+        "c": "y"
+       }
+      ],
+      [
+       "dw",
+       "ampoule-d'idée",
+       760,
+       200,
+       {
+        "etat": "allumée",
+        "c": "g"
+       }
+      ],
+      [
+       "t",
+       200,
+       330,
+       "Erreur",
+       "c",
+       18
+      ],
+      [
+       "t",
+       480,
+       330,
+       "Analyser",
+       "y",
+       18
+      ],
+      [
+       "t",
+       760,
+       330,
+       "Progresser",
+       "g",
+       18
+      ],
+      [
+       "a",
+       280,
+       200,
+       410,
+       200,
+       "y"
+      ],
+      [
+       "a",
+       550,
+       200,
+       690,
+       200,
+       "y"
+      ]
+     ]
+    },
+    {
      "s": "Piège : croire qu'une relecture suffit. Sans rappel actif, la mémoire à long terme se construit moins bien. Refais donc sans regarder.",
      "d": [
       [
@@ -1657,6 +2136,164 @@
        "Espacer",
        "g",
        18
+      ]
+     ]
+    },
+    {
+     "s": "Pour tester cette idée, demande à Grace de refaire la recette sans notes. Compare ensuite son résultat avec les étapes notées dans sa fiche. L'écart montre ce qui reste à réviser.",
+     "d": [
+      [
+       "x"
+      ],
+      [
+       "dw",
+       "personne",
+       200,
+       200,
+       {
+        "etat": "porte-un-objet",
+        "c": "v",
+        "cible": "fiche"
+       }
+      ],
+      [
+       "dw",
+       "fiche-de-révision",
+       480,
+       200,
+       {
+        "etat": "remplie",
+        "c": "c",
+        "nom": "fiche"
+       }
+      ],
+      [
+       "dw",
+       "courbe-de-l'oubli",
+       760,
+       200,
+       {
+        "etat": "rappel-remonte",
+        "c": "g"
+       }
+      ],
+      [
+       "t",
+       200,
+       330,
+       "Tester",
+       "c",
+       18
+      ],
+      [
+       "t",
+       480,
+       330,
+       "Comparer",
+       "y",
+       18
+      ],
+      [
+       "t",
+       760,
+       330,
+       "Ajuster",
+       "g",
+       18
+      ],
+      [
+       "a",
+       280,
+       200,
+       410,
+       200,
+       "y"
+      ],
+      [
+       "a",
+       550,
+       200,
+       690,
+       200,
+       "y"
+      ]
+     ]
+    },
+    {
+     "s": "Ebbinghaus nous rappelle que le temps compte. Planifie plusieurs rappels à des moments différents plutôt que de tout réviser en une seule fois. Cette organisation rend tes révisions plus efficaces.",
+     "d": [
+      [
+       "x"
+      ],
+      [
+       "dw",
+       "calendrier-hebdomadaire",
+       200,
+       200,
+       {
+        "etat": "rempli",
+        "c": "c"
+       }
+      ],
+      [
+       "dw",
+       "horloge",
+       480,
+       200,
+       {
+        "etat": "heure",
+        "c": "y"
+       }
+      ],
+      [
+       "dw",
+       "arbre",
+       760,
+       200,
+       {
+        "etat": "adulte",
+        "c": "g"
+       }
+      ],
+      [
+       "t",
+       200,
+       330,
+       "Planifier",
+       "c",
+       18
+      ],
+      [
+       "t",
+       480,
+       330,
+       "Rappeler",
+       "y",
+       18
+      ],
+      [
+       "t",
+       760,
+       330,
+       "Consolider",
+       "g",
+       18
+      ],
+      [
+       "a",
+       280,
+       200,
+       410,
+       200,
+       "y"
+      ],
+      [
+       "a",
+       550,
+       200,
+       690,
+       200,
+       "y"
       ]
      ]
     },
@@ -2122,6 +2759,164 @@
      ]
     },
     {
+     "s": "Pour analyser ton erreur, écris le résultat attendu à côté du résultat obtenu. Cherche ensuite la première ligne qui ne correspond pas. Cette comparaison évite de corriger au hasard.",
+     "d": [
+      [
+       "x"
+      ],
+      [
+       "dw",
+       "tableau-de-valeurs",
+       200,
+       200,
+       {
+        "etat": "rempli",
+        "c": "c"
+       }
+      ],
+      [
+       "dw",
+       "calculatrice",
+       480,
+       200,
+       {
+        "etat": "calcul",
+        "c": "y"
+       }
+      ],
+      [
+       "dw",
+       "loupe",
+       760,
+       200,
+       {
+        "etat": "sur-un-détail",
+        "c": "g"
+       }
+      ],
+      [
+       "t",
+       200,
+       330,
+       "Attendu",
+       "c",
+       18
+      ],
+      [
+       "t",
+       480,
+       330,
+       "Obtenu",
+       "y",
+       18
+      ],
+      [
+       "t",
+       760,
+       330,
+       "Chercher",
+       "g",
+       18
+      ],
+      [
+       "a",
+       280,
+       200,
+       410,
+       200,
+       "y"
+      ],
+      [
+       "a",
+       550,
+       200,
+       690,
+       200,
+       "y"
+      ]
+     ]
+    },
+    {
+     "s": "Refais maintenant le calcul avec une remise différente. Vérifie le résultat avec la calculatrice et note ce que tu as compris. Tu transforms ainsi l'erreur en une nouvelle réussite.",
+     "d": [
+      [
+       "x"
+      ],
+      [
+       "dw",
+       "personne",
+       200,
+       200,
+       {
+        "etat": "porte-un-objet",
+        "c": "v",
+        "cible": "registre"
+       }
+      ],
+      [
+       "dw",
+       "registre-et-cahier",
+       480,
+       200,
+       {
+        "etat": "ligne-ajoutée",
+        "c": "c",
+        "nom": "registre"
+       }
+      ],
+      [
+       "dw",
+       "coche-et-croix",
+       760,
+       200,
+       {
+        "etat": "coche",
+        "c": "g"
+       }
+      ],
+      [
+       "t",
+       200,
+       330,
+       "Refaire",
+       "c",
+       18
+      ],
+      [
+       "t",
+       480,
+       330,
+       "Vérifier",
+       "y",
+       18
+      ],
+      [
+       "t",
+       760,
+       330,
+       "Comprendre",
+       "g",
+       18
+      ],
+      [
+       "a",
+       280,
+       200,
+       410,
+       200,
+       "y"
+      ],
+      [
+       "a",
+       550,
+       200,
+       690,
+       200,
+       "y"
+      ]
+     ]
+    },
+    {
      "s": "Retiens : une erreur est un indice, pas un verdict. Analyse-la, corrige la cause, puis refais. Elle montre le chemin vers ta progression.",
      "d": [
       [
@@ -2579,6 +3374,165 @@
        220,
        710,
        210,
+       "y"
+      ]
+     ]
+    },
+    {
+     "s": "Choisis une croyance qui te bloque actuellement. Écris-la, puis cherche un exemple concret qui la contredit ou la nuance. Cette preuve t'aide à remplacer une phrase globale par une action.",
+     "d": [
+      [
+       "x"
+      ],
+      [
+       "dw",
+       "personne",
+       200,
+       200,
+       {
+        "etat": "réfléchit",
+        "c": "v",
+        "cible": "fiche"
+       }
+      ],
+      [
+       "dw",
+       "fiche-de-révision",
+       480,
+       200,
+       {
+        "etat": "remplie",
+        "c": "c",
+        "nom": "fiche"
+       }
+      ],
+      [
+       "dw",
+       "loupe",
+       760,
+       200,
+       {
+        "etat": "sur-un-détail",
+        "c": "y"
+       }
+      ],
+      [
+       "t",
+       200,
+       330,
+       "Croyance",
+       "c",
+       18
+      ],
+      [
+       "t",
+       480,
+       330,
+       "Exemple",
+       "y",
+       18
+      ],
+      [
+       "t",
+       760,
+       330,
+       "Nuancer",
+       "g",
+       18
+      ],
+      [
+       "a",
+       280,
+       200,
+       410,
+       200,
+       "y"
+      ],
+      [
+       "a",
+       550,
+       200,
+       690,
+       200,
+       "y"
+      ]
+     ]
+    },
+    {
+     "s": "Formule enfin une action que tu peux réaliser aujourd'hui. Note sa date dans ton calendrier et demande à un ami de t'encourager. Tu transforms ainsi ta pensée en progrès visible.",
+     "d": [
+      [
+       "x"
+      ],
+      [
+       "dw",
+       "calendrier-hebdomadaire",
+       200,
+       200,
+       {
+        "etat": "rempli",
+        "c": "c"
+       }
+      ],
+      [
+       "dw",
+       "groupe-de-personnes",
+       480,
+       200,
+       {
+        "etat": "réunion",
+        "c": "y",
+        "s": 0.8
+       }
+      ],
+      [
+       "dw",
+       "cible",
+       760,
+       200,
+       {
+        "etat": "touché",
+        "c": "g"
+       }
+      ],
+      [
+       "t",
+       200,
+       330,
+       "Agir",
+       "c",
+       18
+      ],
+      [
+       "t",
+       480,
+       330,
+       "Planifier",
+       "y",
+       18
+      ],
+      [
+       "t",
+       760,
+       330,
+       "Réussir",
+       "g",
+       18
+      ],
+      [
+       "a",
+       280,
+       200,
+       410,
+       200,
+       "y"
+      ],
+      [
+       "a",
+       550,
+       200,
+       690,
+       200,
        "y"
       ]
      ]

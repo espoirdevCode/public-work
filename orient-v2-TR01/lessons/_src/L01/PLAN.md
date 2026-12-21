@@ -65,7 +65,7 @@
 
 ## Scène 5 · Le rôle de l'erreur
 - Notion : une erreur bien analysée révèle la cause à corriger.
-- Type : diagnostic et calcul worked example.
+- Type : diagnostic et calcul exemple chiffré.
 - Mot nouveau : Erreur.
 - Analogie : une erreur est comme un témoin sur un chantier ; elle montre où vérifier le travail.
 - Exemple travaillé : Aïcha calcule une remise de dix pour cent sur deux mille francs, trouve vingt francs au lieu de deux cents, puis revérifie.
