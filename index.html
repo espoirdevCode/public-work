@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orienta — Réseau social éducatif</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #F7F5F0;
+      --surface: #FFFFFF;
+      --ink: #1A1A2E;
+      --ink-soft: #4A4A68;
+      --ink-faint: #8A8AA3;
+      --line: #E8E4DC;
+      --accent: #2D5BFF;
+      --accent-soft: #E8EDFF;
+      --warm: #FF6B4A;
+      --warm-soft: #FFEDE8;
+      --green: #1FA97A;
+      --green-soft: #E3F5EE;
+      --radius: 20px;
+      --radius-sm: 12px;
+      --shadow: 0 1px 2px rgba(26,26,46,.04), 0 8px 24px rgba(26,26,46,.06);
+      --shadow-lg: 0 2px 4px rgba(26,26,46,.04), 0 24px 48px rgba(26,26,46,.10);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .display { font-family: 'Sora', sans-serif; letter-spacing: -0.02em; }
+
+    /* ---------- Screens ---------- */
+    .screen {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .45s ease;
+      z-index: 1;
+    }
+    .screen.active { opacity: 1; pointer-events: auto; z-index: 10; }
+
+    /* ---------- Splash ---------- */
+    #splash {
+      background: var(--ink);
+      color: #fff;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+    }
+    .splash-logo {
+      font-family: 'Sora', sans-serif;
+      font-size: 3rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .splash-dot {
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      background: var(--warm);
+      animation: pulse 1.4s ease infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.5); opacity: .6; }
+    }
+    .splash-tag {
+      margin-top: 14px;
+      font-size: .95rem;
+      color: rgba(255,255,255,.5);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    /* ---------- Onboarding ---------- */
+    #onboarding { background: var(--bg); }
+    .ob-slides { flex: 1; position: relative; overflow: hidden; }
+    .ob-slide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 32px;
+      text-align: center;
+      opacity: 0;
+      transform: translateX(40px);
+      transition: all .5s cubic-bezier(.22,1,.36,1);
+      pointer-events: none;
+    }
+    .ob-slide.active { opacity: 1; transform: translateX(0); pointer-events: auto; }
+    .ob-illu {
+      width: 120px; height: 120px;
+      border-radius: 32px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem;
+      margin-bottom: 36px;
+    }
+    .ob-illu.blue { background: var(--accent-soft); }
+    .ob-illu.warm { background: var(--warm-soft); }
+    .ob-illu.green { background: var(--green-soft); }
+    .ob-slide h2 { font-size: 1.9rem; font-weight: 700; margin-bottom: 14px; max-width: 320px; line-height: 1.2; }
+    .ob-slide p { color: var(--ink-soft); font-size: 1rem; line-height: 1.6; max-width: 300px; }
+    .ob-dots { display: flex; gap: 8px; justify-content: center; padding: 20px; }
+    .ob-dot { width: 8px; height: 8px; border-radius: 99px; background: var(--line); transition: all .3s; }
+    .ob-dot.active { width: 28px; background: var(--ink); }
+    .ob-actions { padding: 0 32px 40px; display: flex; flex-direction: column; gap: 12px; }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 16px 28px;
+      border-radius: var(--radius-sm);
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: all .2s;
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--ink); color: #fff; }
+    .btn-primary:hover { background: #000; transform: translateY(-1px); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { background: #1a47e0; transform: translateY(-1px); }
+    .btn-ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
+    .btn-ghost:hover { border-color: var(--ink); }
+    .btn-block { width: 100%; }
+    .btn:disabled { opacity: .4; cursor: not-allowed; transform: none !important; }
+
+    /* ---------- Auth ---------- */
+    #auth { background: var(--bg); overflow-y: auto; }
+    .auth-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 48px 32px;
+      max-width: 440px;
+      margin: 0 auto;
+      width: 100;
+    }
+    .auth-logo {
+      font-family: 'Sora', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .auth-logo .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--warm); }
+    .auth-sub { color: var(--ink-faint); margin-bottom: 36px; font-size: .95rem; }
+    .auth-tabs { display: flex; gap: 4px; background: var(--surface); border-radius: var(--radius-sm); padding: 4px; margin-bottom: 28px; border: 1px solid var(--line); }
+    .auth-tab {
+      flex: 1; padding: 10px; border: none; background: transparent; border-radius: 8px;
+      font-family: 'Inter'; font-size: .9rem; font-weight: 600; color: var(--ink-faint); cursor: pointer; transition: all .2s;
+    }
+    .auth-tab.active { background: var(--ink); color: #fff; }
+    .field { margin-bottom: 18px; }
+    .field label { display: block; font-size: .85rem; font-weight: 600; margin-bottom: 6px; color: var(--ink-soft); }
+    .field input {
+      width: 100%; padding: 14px 16px; border: 1.5px solid var(--line); border-radius: var(--radius-sm);
+      font-family: 'Inter'; font-size: 1rem; background: var(--surface); transition: border-color .2s; color: var(--ink);
+    }
+    .field input:focus { outline: none; border-color: var(--accent); }
+    .field input.error { border-color: var(--warm); }
+    .field .err-msg { font-size: .8rem; color: var(--warm); margin-top: 4px; display: none; }
+    .field .err-msg.show { display: block; }
+    .auth-switch { text-align: center; margin-top: 20px; font-size: .9rem; color: var(--ink-faint); }
+    .auth-switch a { color: var(--accent); font-weight: 600; cursor: pointer; text-decoration: none; }
+
+    /* ---------- App shell ---------- */
+    #app { background: var(--bg); }
+    .app-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 20px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      position: sticky; top: 0; z-index: 50;
+    }
+    .app-logo { font-family: 'Sora'; font-weight: 800; font-size: 1.3rem; display: flex; align-items: center; gap: 6px; }
+    .app-logo .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--warm); }
+    .app-header-actions { display: flex; gap: 8px; }
+    .icon-btn {
+      width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--line);
+      background: var(--surface); display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: all .2s; font-size: 1.1rem;
+    }
+    .icon-btn:hover { background: var(--bg); }
+    .avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--warm));
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-weight: 700; font-size: .9rem; cursor: pointer;
+    }
+
+    .feed { flex: 1; overflow-y: auto; padding: 20px; max-width: 600px; margin: 0 auto; width: 100%; }
+
+    /* ---------- Compose ---------- */
+    .compose {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 16px; margin-bottom: 20px; box-shadow: var(--shadow);
+    }
+    .compose-row { display: flex; gap: 12px; align-items: center; }
+    .compose-input {
+      flex: 1; border: none; background: var(--bg); border-radius: var(--radius-sm);
+      padding: 12px 16px; font-family: 'Inter'; font-size: .95rem; resize: none;
+      min-height: 44px; max-height: 120px; outline: none; color: var(--ink);
+    }
+    .compose-input::placeholder { color: var(--ink-faint); }
+    .compose-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+    .compose-tags { display: flex; gap: 6px; }
+    .tag-chip {
+      padding: 4px 12px; border-radius: 99px; font-size: .8rem; font-weight: 600;
+      background: var(--bg); color: var(--ink-soft); cursor: pointer; border: 1px solid var(--line); transition: all .2s;
+    }
+    .tag-chip:hover, .tag-chip.selected { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+
+    /* ---------- Posts ---------- */
+    .post {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 20px; margin-bottom: 16px; box-shadow: var(--shadow);
+      animation: slideUp .4s ease both;
+    }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+    .post-head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .post-author { font-weight: 600; font-size: .95rem; }
+    .post-meta { font-size: .8rem; color: var(--ink-faint); }
+    .post-badge {
+      font-size: .7rem; font-weight: 700; padding: 2px 8px; border-radius: 99px;
+      background: var(--accent-soft); color: var(--accent); margin-left: 6px;
+    }
+    .post-badge.warm { background: var(--warm-soft); color: var(--warm); }
+    .post-badge.green { background: var(--green-soft); color: var(--green); }
+    .post-body { font-size: .95rem; line-height: 1.65; color: var(--ink); margin-bottom: 14px; }
+    .post-body .mention { color: var(--accent); font-weight: 500; }
+    .post-img {
+      width: 100%; border-radius: var(--radius-sm); margin-bottom: 14px;
+      aspect-ratio: 16/9; object-fit: cover;
+    }
+    .post-actions { display: flex; gap: 4px; padding-top: 12px; border-top: 1px solid var(--line); }
+    .post-action {
+      display: flex; align-items: center; gap: 6px; padding: 8px 14px; border: none; background: transparent;
+      border-radius: 8px; font-family: 'Inter'; font-size: .85rem; font-weight: 500; color: var(--ink-faint);
+      cursor: pointer; transition: all .2s;
+    }
+    .post-action:hover { background: var(--bg); color: var(--ink); }
+    .post-action.liked { color: var(--warm); }
+    .post-action.liked svg { fill: var(--warm); }
+
+    /* ---------- Bottom nav ---------- */
+    .bottom-nav {
+      display: flex; background: var(--surface); border-top: 1px solid var(--line);
+      padding: 8px 16px calc(8px + env(safe-area-inset-bottom));
+    }
+    .nav-item {
+      flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px;
+      padding: 8px; border: none; background: transparent; cursor: pointer;
+      font-family: 'Inter'; font-size: .7rem; font-weight: 600; color: var(--ink-faint); transition: color .2s;
+    }
+    .nav-item.active { color: var(--ink); }
+    .nav-item svg { width: 22px; height: 22px; }
+
+    /* ---------- Profile sheet ---------- */
+    .sheet-overlay {
+      position: fixed; inset: 0; background: rgba(26,26,46,.4); z-index: 90;
+      opacity: 0; pointer-events: none; transition: opacity .3s;
+    }
+    .sheet-overlay.open { opacity: 1; pointer-events: auto; }
+    .sheet {
+      position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface);
+      border-radius: 24px 24px 0 0; z-index: 91; max-height: 85vh; overflow-y: auto;
+      transform: translateY(100%); transition: transform .35s cubic-bezier(.22,1,.36,1);
+      padding: 24px;
+    }
+    .sheet.open { transform: translateY(0); }
+    .sheet-handle { width: 40px; height: 4px; border-radius: 99px; background: var(--line); margin: 0 auto 20px; }
+
+    .toast {
+      position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: var(--ink); color: #fff; padding: 12px 24px; border-radius: 99px;
+      font-size: .9rem; font-weight: 500; z-index: 200; opacity: 0; pointer-events: none;
+      transition: all .3s; white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (min-width: 640px) {
+      .app-header, .feed, .bottom-nav { max-width: 600px; margin-left: auto; margin-right: auto; }
+      .bottom-nav { border: 1px solid var(--line); border-radius: 20px; margin-bottom: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Splash -->
+  <div class="screen active" id="splash">
+    <div class="splash-logo">Orienta<span class="splash-dot"></span></div>
+    <div class="splash-tag">Apprends · Partage · Réussis</div>
+  </div>
+
+  <!-- Onboarding -->
+  <div class="screen" id="onboarding">
+    <div class="ob-slides">
+      <div class="ob-slide active" data-slide="0">
+        <div class="ob-illu blue">🧭</div>
+        <h2>Trouve ta voie</h2>
+        <p>Des conseils personnalisés pour ton orientation scolaire et tes choix de formation.</p>
+      </div>
+      <div class="ob-slide" data-slide="1">
+        <div class="ob-illu warm">🤝</div>
+        <h2>Rejoins la communauté</h2>
+        <p>Échange avec des étudiants, des mentors et des professionnels de ton domaine.</p>
+      </div>
+      <div class="ob-slide" data-slide="2">
+        <div class="ob-illu green">🚀</div>
+        <h2>Construis ta carrière</h2>
+        <p>Partage tes projets, trouve des opportunités et grands avec la communauté.</p>
+      </div>
+    </div>
+    <div class="ob-dots">
+      <div class="ob-dot active"></div>
+      <div class="ob-dot"></div>
+      <div class="ob-dot"></div>
+    </div>
+    <div class="ob-actions">
+      <button class="btn btn-primary btn-block" id="ob-next">Continuer</button>
+      <button class="btn btn-ghost btn-block" id="ob-skip">Passer</button>
+    </div>
+  </div>
+
+  <!-- Auth -->
+  <div class="screen" id="auth">
+    <div class="auth-wrap">
+      <div class="auth-logo">Orienta<span class="dot"></span></div>
+      <p class="auth-sub">Ta communauté éducative t'attend.</p>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-tab="login">Connexion</button>
+        <button class="auth-tab" data-tab="register">Inscription</button>
+      </div>
+
+      <form id="auth-form" novalidate>
+        <div class="field" id="field-name" style="display:none">
+          <label>Prénom & Nom</label>
+          <input type="text" id="input-name" placeholder="Marie Dupont" autocomplete="name">
+          <div class="err-msg" id="err-name">Entre ton nom complet</div>
+        </div>
+        <div class="field">
+          <label>Email</label>
+          <input type="email" id="input-email" placeholder="marie@exemple.com" autocomplete="email">
+          <div class="err-msg" id="err-email">Entre un email valide</div>
+        </div>
+        <div class="field">
+          <label>Mot de passe</label>
+          <input type="password" id="input-password" placeholder="••••••••" autocomplete="current-password">
+          <div class="err-msg" id="err-password">6 caractères minimum</div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="auth-submit" style="margin-top: 8px">Se connecter</button>
+      </form>
+
+      <p class="auth-switch" id="auth-switch">
+        Pas encore de compte ? <a data-goto="register">Créer un compte</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- App -->
+  <div class="screen" id="app">
+    <header class="app-header">
+      <div class="app-logo">Orienta<span class="dot"></span></div>
+      <div class="app-header-actions">
+        <button class="icon-btn" id="btn-notif" title="Notifications">🔔</button>
+        <div class="avatar" id="btn-profile">MD</div>
+      </div>
+    </header>
+
+    <main class="feed" id="feed">
+      <div class="compose">
+        <div class="compose-row">
+          <div class="avatar" style="width:36px;height:36px;font-size:.8rem" id="compose-avatar">MD</div>
+          <textarea class="compose-input" id="compose-input" placeholder="Partage une ressource, une question, une victoire…"></textarea>
+        </div>
+        <div class="compose-actions">
+          <div class="compose-tags">
+            <span class="tag-chip" data-tag="Orientation">🧭 Orientation</span>
+            <span class="tag-chip" data-tag="Formation">📚 Formation</span>
+            <span class="tag-chip" data-tag="Carrière">💼 Carrière</span>
+          </div>
+          <button class="btn btn-accent" id="btn-post" style="padding:10px 20px;font-size:.9rem">Publier</button>
+        </div>
+      </div>
+      <div id="posts"></div>
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-view="feed">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Accueil
+      </button>
+      <button class="nav-item" data-view="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        Explorer
+      </button>
+      <button class="nav-item" data-view="create">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>
+        Publier
+      </button>
+      <button class="nav-item" data-view="messages">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Messages
+      </button>
+      <button class="nav-item" data-view="profile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Profil
+      </button>
+    </nav>
+  </div>
+
+  <!-- Profile sheet -->
+  <div class="sheet-overlay" id="sheet-overlay"></div>
+  <div class="sheet" id="profile-sheet">
+    <div class="sheet-handle"></div>
+    <div style="display:flex;align-items:center;gap:16px;margin-bottom:24px">
+      <div class="avatar" style="width:64px;height:64px;font-size:1.4rem" id="sheet-avatar">MD</div>
+      <div>
+        <h3 id="sheet-name" style="font-size:1.2rem">Marie Dupont</h3>
+        <p style="color:var(--ink-faint);font-size:.9rem" id="sheet-handle">@mariedupont · Étudiante en Info</p>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px">
+      <div style="text-align:center;padding:12px;background:var(--bg);border-radius:12px">
+        <div style="font-family:'Sora';font-weight:700;font-size:1.3rem" id="stat-posts">0</div>
+        <div style="font-size:.75rem;color:var(--ink-faint)">Publications</div>
+      </div>
+      <div style="text-align:center;padding:12px;background:var(--bg);border-radius:12px">
+        <div style="font-family:'Sora';font-weight:700;font-size:1.3rem">128</div>
+        <div style="font-size:.75rem;color:var(--ink-faint)">Abonnés</div>
+      </div>
+      <div style="text-align:center;padding:12px;background:var(--bg);border-radius:12px">
+        <div style="font-family:'Sora';font-weight:700;font-size:1.3rem">64</div>
+        <div style="font-size:.75rem;color:var(--ink-faint)">Abonnements</div>
+      </div>
+    </div>
+    <button class="btn btn-ghost btn-block" id="btn-logout" style="color:var(--warm);border-color:var(--warm-soft)">Se déconnecter</button>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ---------- State ----------
+    const state = {
+      user: null,
+      posts: [
+        {
+          id: 1,
+          author: 'Sophie Martin',
+          handle: '@sophiem',
+          avatar: 'SM',
+          badge: 'Mentor',
+          badgeClass: 'warm',
+          time: 'Il y a 2h',
+          body: "Je viens de terminer ma formation en data science ! Voici les ressources qui m'ont le plus aidée 📚\n\n👉 Coursera · Data Science Specialization\n👉 Kotlin for Data Analysis\n\nN'hésitez pas si vous avez des questions !",
+          tags: ['Formation'],
+          likes: 24,
+          liked: false,
+          comments: 8
+        },
+        {
+          id: 2,
+          author: 'Karim Benali',
+          handle: '@karimb',
+          avatar: 'KB',
+          badge: 'Étudiant',
+          badgeClass: '',
+          time: 'Il y a 5h',
+          body: "Je cherche un stage en développement web pour le mois de juin. Quelqu'un connaît des entreprises qui recrutent en ce moment ? 🙏",
+          tags: ['Carrière'],
+          likes: 12,
+          liked: false,
+          comments: 15
+        },
+        {
+          id: 3,
+          author: 'Dr. Amine Laurent',
+          handle: '@amine.l',
+          avatar: 'AL',
+          badge: 'Orientateur',
+          badgeClass: 'green',
+          time: 'Hier',
+          body: "Conseil d'orientation de la semaine 🧭\n\nNe choisissez pas une formation juste parce qu'elle est à la mode. Regardez :\n• Les débouchés réels\n• Le programme détaillé\n• Les testimonials d'étudiants\n\nVotre avenir mérite réflexion !",
+          tags: ['Orientation'],
+          likes: 47,
+          liked: false,
+          comments: 23
+        }
+      ]
+    };
+
+    // ---------- Helpers ----------
+    const $ = (s, el = document) => el.querySelector(s);
+    const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+
+    function showScreen(id) {
+      $$('.screen').forEach(s => s.classList.remove('active'));
+      $('#' + id).classList.add('active');
+    }
+
+    function toast(msg) {
+      const t = $('#toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
+    function initials(name) {
+      return name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+    }
+
+    function timeAgo() { return "À l'instant"; }
+
+    // ---------- Splash ----------
+    setTimeout(() => {
+      showScreen('onboarding');
+    }, 2200);
+
+    // ---------- Onboarding ----------
+    let obIndex = 0;
+    const obSlides = $$('.ob-slide');
+    const obDots = $$('.ob-dot');
+
+    function obGo(i) {
+      obIndex = i;
+      obSlides.forEach((s, idx) => s.classList.toggle('active', idx === i));
+      obDots.forEach((d, idx) => d.classList.toggle('active', idx === i));
+      $('#ob-next').textContent = i === 2 ? "Commencer" : "Continuer";
+    }
+
+    $('#ob-next').addEventListener('click', () => {
+      if (obIndex < 2) obGo(obIndex + 1);
+      else showScreen('auth');
+    });
+    $('#ob-skip').addEventListener('click', () => showScreen('auth'));
+
+    // Swipe onboarding
+    let touchStartX = 0;
+    $('.ob-slides').addEventListener('touchstart', e => touchStartX = e.touches[0].clientX);
+    $('.ob-slides').addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (dx < -50 && obIndex < 2) obGo(obIndex + 1);
+      if (dx > 50 && obIndex > 0) obGo(obIndex - 1);
+    });
+
+    // ---------- Auth ----------
+    let authMode = 'login';
+
+    $$('.auth-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        authMode = tab.dataset.tab;
+        $$('.auth-tab').forEach(t => t.classList.toggle('active', t === tab));
+        $('#field-name').style.display = authMode === 'register' ? 'block' : 'none';
+        $('#auth-submit').textContent = authMode === 'login' ? 'Se connecter' : 'Créer mon compte';
+        $('#auth-switch').innerHTML = authMode === 'login'
+          ? 'Pas encore de compte ? <a data-goto="register">Créer un compte</a>'
+          : 'Déjà un compte ? <a data-goto="login">Se connecter</a>';
+        bindSwitch();
+      });
+    });
+
+    function bindSwitch() {
+      const link = $('#auth-switch a');
+      if (link) link.addEventListener('click', () => {
+        const target = link.dataset.goto;
+        $$('.auth-tab').find(t => t.dataset.tab === target).click();
+      });
+    }
+    bindSwitch();
+
+    function validateField(input, errId, validator) {
+      const ok = validator(input.value);
+      input.classList.toggle('error', !ok);
+      $('#' + errId).classList.toggle('show', !ok);
+      return ok;
+    }
+
+    $('#auth-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const email = $('#input-email');
+      const pass = $('#input-password');
+      const name = $('#input-name');
+
+      let valid = true;
+      if (authMode === 'register') {
+        valid = validateField(name, 'err-name', v => v.trim().length >= 2) && valid;
+      }
+      valid = validateField(email, 'err-email', v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) && valid;
+      valid = validateField(pass, 'err-password', v => v.length >= 6) && valid;
+
+      if (!valid) return;
+
+      const displayName = authMode === 'register' ? name.value.trim() : 'Marie Dupont';
+      state.user = { name: displayName, email: email.value };
+      $('#btn-profile').textContent = initials(displayName);
+      $('#compose-avatar').textContent = initials(displayName);
+      $('#sheet-avatar').textContent = initials(displayName);
+      $('#sheet-name').textContent = displayName;
+      $('#sheet-handle').textContent = '@' + displayName.toLowerCase().replace(/\s+/g, '') ;
+      $('#auth-form').reset();
+      showScreen('app');
+      toast('Bienvenue ' + displayName.split(' ')[0] + ' ! 👋');
+    });
+
+    // Live validation
+    $('#input-email').addEventListener('input', e => {
+      if (e.target.classList.contains('error'))
+        validateField(e.target, 'err-email', v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
+    });
+    $('#input-password').addEventListener('input', e => {
+      if (e.target.classList.contains('error'))
+        validateField(e.target, 'err-password', v => v.length >= 6);
+    });
+    $('#input-name').addEventListener('input', e => {
+      if (e.target.classList.contains('error'))
+        validateField(e.target, 'err-name', v => v.trim().length >= 2);
+    });
+
+    // ---------- Posts ----------
+    function renderPosts() {
+      const container = $('#posts');
+      container.innerHTML = state.posts.map(p => `
+        <article class="post" data-id="${p.id}">
+          <div class="post-head">
+            <div class="avatar" style="width:42px;height:42px;font-size:.85rem">${p.avatar}</div>
+            <div style="flex:1">
+              <div class="post-author">${p.author}<span class="post-badge ${p.badgeClass}">${p.badge}</span></div>
+              <div class="post-meta">${p.handle} · ${p.time}</div>
+            </div>
+          </div>
+          <div class="post-body">${p.body.replace(/\n/g, '<br>').replace(/@(\w+)/g, '<span class="mention">@$1</span>')}</div>
+          <div class="post-actions">
+            <button class="post-action ${p.liked ? 'liked' : ''}" data-action="like">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="${p.liked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              <span>${p.likes}</span>
+            </button>
+            <button class="post-action" data-action="comment">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <span>${p.comments}</span>
+            </button>
+            <button class="post-action" data-action="share">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    $('#posts').addEventListener('click', e => {
+      const btn = e.target.closest('.post-action');
+      if (!btn) return;
+      const postEl = btn.closest('.post');
+      const id = +postEl.dataset.id;
+      const post = state.posts.find(p => p.id === id);
+      const action = btn.dataset.action;
+
+      if (action === 'like') {
+        post.liked = !post.liked;
+        post.likes += post.liked ? 1 : -1;
+        renderPosts();
+      } else if (action === 'comment') {
+        toast('Commentaires · bientôt disponible');
+      } else if (action === 'share') {
+        toast('Lien copié !');
+      }
+    });
+
+    // ---------- Compose ----------
+    let selectedTag = null;
+    $$('.tag-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        selectedTag = selectedTag === chip.dataset.tag ? null : chip.dataset.tag;
+        $$('.tag-chip').forEach(c => c.classList.toggle('selected', c.dataset.tag === selectedTag));
+      });
+    });
+
+    $('#btn-post').addEventListener('click', () => {
+      const content = $('#compose-input').value.trim();
+      if (!content) { toast('Écris quelque chose d\'abord'); return; }
+
+      const newPost = {
+        id: Date.now(),
+        author: state.user.name,
+        handle: '@' + state.user.name.toLowerCase().replace(/\s+/g, ''),
+        avatar: initials(state.user.name),
+        badge: 'Toi',
+        badgeClass: 'green',
+        time: timeAgo(),
+        body: content.replace(/\n/g, '<br>'),
+        tags: selectedTag ? [selectedTag] : [],
+        likes: 0,
+        liked: false,
+        comments: 0
+      };
+      state.posts.unshift(newPost);
+      $('#compose-input').value = '';
+      selectedTag = null;
+      $$('.tag-chip').forEach(c => c.classList.remove('selected'));
+      renderPosts();
+      $('#stat-posts').textContent = state.posts.filter(p => p.author === state.user.name).length;
+      toast('Publication partagée ! 🎉');
+    });
+
+    // Auto-grow textarea
+    $('#compose-input').addEventListener('input', e => {
+      e.target.style.height = 'auto';
+      e.target.style.height = Math.min(e.target.scrollHeight, 120) + 'px';
+    });
+
+    // ---------- Profile sheet ----------
+    const overlay = $('#sheet-overlay');
+    const sheet = $('#profile-sheet');
+
+    function openSheet() { overlay.classList.add('open'); sheet.classList.add('open'); }
+    function closeSheet() { overlay.classList.remove('open'); sheet.classList.remove('open'); }
+
+    $('#btn-profile').addEventListener('click', openSheet);
+    overlay.addEventListener('click', closeSheet);
+
+    $('#btn-logout').addEventListener('click', () => {
+      closeSheet();
+      state.user = null;
+      setTimeout(() => showScreen('auth'), 300);
+    });
+
+    $('#btn-notif').addEventListener('click', () => toast('3 nouvelles notifications'));
+
+    // ---------- Bottom nav ----------
+    $$('.nav-item').forEach(item => {
+      item.addEventListener('click', () => {
+        $$('.nav-item').forEach(i => i.classList.remove('active'));
+        item.classList.add('active');
+        const view = item.dataset.view;
+        if (view === 'profile') openSheet();
+        else if (view === 'create') $('#compose-input').focus();
+        else if (view === 'messages') toast('Messages · bientôt disponible');
+        else if (view === 'search') toast('Explorer · bientôt disponible');
+        else window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    // ---------- Init ----------
+    renderPosts();
+  </script>
+</body>
+</html>
