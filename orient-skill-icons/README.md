@@ -4,7 +4,7 @@ Bibliothèque SVG locale destinée aux compétences affichées dans ORIENT Skill
 
 ## Contenu
 
-- `brands.svg` : 35 marques et technologies reconnues (logos issus de Simple Icons et Devicon).
+- `brands.svg` : 62 marques et technologies reconnues (logos issus de Simple Icons et Devicon).
 - `fallback-icons.svg` : 11 pictogrammes SVG colorés pour les compétences sans marque officielle.
 - `manifest.json` : inventaire des identifiants disponibles.
 
