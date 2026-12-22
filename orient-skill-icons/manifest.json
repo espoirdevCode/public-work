@@ -1,7 +1,7 @@
 {
   "name": "ORIENT Skill Icons",
-  "version": "1.1.0",
-  "count": 60,
+  "version": "1.2.0",
+  "count": 62,
   "usage": "Use brands.svg#<id> for official technology/software marks. Use fallback-icons.svg#<category> for non-branded skills.",
   "brands": [
     {
@@ -243,6 +243,14 @@
     {
       "id": "bootstrap",
       "href": "brands.svg#bootstrap"
+    },
+    {
+      "id": "android",
+      "href": "brands.svg#android"
+    },
+    {
+      "id": "apple",
+      "href": "brands.svg#apple"
     }
   ],
   "fallbackCategories": [
