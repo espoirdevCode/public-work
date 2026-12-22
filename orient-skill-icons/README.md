@@ -34,3 +34,6 @@ Compétence sans marque :
 4. Conserver un affichage local : aucun appel réseau requis pour charger les SVG.
 
 Les marques et logos restent la propriété de leurs détenteurs respectifs. Vérifier les licences et conditions des sources avant toute redistribution commerciale.
+
+
+La collection contient maintenant 62 logos officiels. Les autres compétences utilisent l’un des 11 pictogrammes SVG colorés de repli.
