@@ -4,7 +4,7 @@ Bibliothèque SVG locale destinée aux compétences affichées dans ORIENT Skill
 
 ## Contenu
 
-- `brands.svg` : 62 marques et technologies reconnues (logos issus de Simple Icons et Devicon).
+- `brands.svg` : 69 marques et technologies reconnues (logos issus de Simple Icons et Devicon).
 - `fallback-icons.svg` : 23 pictogrammes SVG colorés pour les compétences sans marque officielle.
 - `manifest.json` : inventaire des identifiants disponibles.
 
@@ -36,9 +36,12 @@ Compétence sans marque :
 Les marques et logos restent la propriété de leurs détenteurs respectifs. Vérifier les licences et conditions des sources avant toute redistribution commerciale.
 
 
-La collection contient maintenant 62 logos officiels. Les autres compétences utilisent l’un des 23 pictogrammes SVG colorés de repli.
+La collection contient maintenant 69 logos officiels. Les autres compétences utilisent l’un des 23 pictogrammes SVG colorés de repli.
 
 
 ## Pictogrammes métier
 
 23 catégories SVG sont disponibles : code, bureautique, design, finance, communication, agriculture, construction, santé, éducation, management, logistique, hôtellerie, juridique, sécurité, environnement, transport, ressources humaines, énergie, recherche, industrie, tourisme, alimentation et général.
+
+
+Logos logiciels et productivité ajoutés : Qlik, Sage, Zoom, Notion, Asana, HubSpot et QuickBooks.
