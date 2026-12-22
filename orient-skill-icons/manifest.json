@@ -1,7 +1,7 @@
 {
   "name": "ORIENT Skill Icons",
-  "version": "1.3.0",
-  "count": 62,
+  "version": "1.4.0",
+  "count": 69,
   "usage": "Use brands.svg#<id> for official technology/software marks. Use fallback-icons.svg#<category> for non-branded skills.",
   "brands": [
     {
@@ -251,6 +251,34 @@
     {
       "id": "apple",
       "href": "brands.svg#apple"
+    },
+    {
+      "id": "qlik",
+      "href": "brands.svg#qlik"
+    },
+    {
+      "id": "sage",
+      "href": "brands.svg#sage"
+    },
+    {
+      "id": "zoom",
+      "href": "brands.svg#zoom"
+    },
+    {
+      "id": "notion",
+      "href": "brands.svg#notion"
+    },
+    {
+      "id": "asana",
+      "href": "brands.svg#asana"
+    },
+    {
+      "id": "hubspot",
+      "href": "brands.svg#hubspot"
+    },
+    {
+      "id": "quickbooks",
+      "href": "brands.svg#quickbooks"
     }
   ],
   "fallbackCategories": [
