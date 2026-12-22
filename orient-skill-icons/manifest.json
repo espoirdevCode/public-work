@@ -1,7 +1,7 @@
 {
   "name": "ORIENT Skill Icons",
-  "version": "1.4.0",
-  "count": 69,
+  "version": "1.5.0",
+  "count": 70,
   "usage": "Use brands.svg#<id> for official technology/software marks. Use fallback-icons.svg#<category> for non-branded skills.",
   "brands": [
     {
@@ -279,6 +279,10 @@
     {
       "id": "quickbooks",
       "href": "brands.svg#quickbooks"
+    },
+    {
+      "id": "redux",
+      "href": "brands.svg#redux"
     }
   ],
   "fallbackCategories": [
@@ -304,7 +308,11 @@
     "research",
     "manufacturing",
     "tourism",
-    "food"
+    "food",
+    "cleaning",
+    "mining",
+    "real-estate",
+    "governance"
   ],
   "sources": [
     "Simple Icons",
