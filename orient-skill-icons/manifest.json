@@ -1,0 +1,161 @@
+{
+  "name": "ORIENT Skill Icons",
+  "version": "1.0.0",
+  "count": 35,
+  "usage": "Use brands.svg#<id> for official technology/software marks. Use fallback-icons.svg#<category> for non-branded skills.",
+  "brands": [
+    {
+      "id": "html5",
+      "href": "brands.svg#html5"
+    },
+    {
+      "id": "javascript",
+      "href": "brands.svg#javascript"
+    },
+    {
+      "id": "typescript",
+      "href": "brands.svg#typescript"
+    },
+    {
+      "id": "react",
+      "href": "brands.svg#react"
+    },
+    {
+      "id": "python",
+      "href": "brands.svg#python"
+    },
+    {
+      "id": "php",
+      "href": "brands.svg#php"
+    },
+    {
+      "id": "nodedotjs",
+      "href": "brands.svg#nodedotjs"
+    },
+    {
+      "id": "linux",
+      "href": "brands.svg#linux"
+    },
+    {
+      "id": "git",
+      "href": "brands.svg#git"
+    },
+    {
+      "id": "github",
+      "href": "brands.svg#github"
+    },
+    {
+      "id": "mysql",
+      "href": "brands.svg#mysql"
+    },
+    {
+      "id": "postgresql",
+      "href": "brands.svg#postgresql"
+    },
+    {
+      "id": "docker",
+      "href": "brands.svg#docker"
+    },
+    {
+      "id": "figma",
+      "href": "brands.svg#figma"
+    },
+    {
+      "id": "c",
+      "href": "brands.svg#c"
+    },
+    {
+      "id": "cplusplus",
+      "href": "brands.svg#cplusplus"
+    },
+    {
+      "id": "go",
+      "href": "brands.svg#go"
+    },
+    {
+      "id": "rust",
+      "href": "brands.svg#rust"
+    },
+    {
+      "id": "angular",
+      "href": "brands.svg#angular"
+    },
+    {
+      "id": "vue",
+      "href": "brands.svg#vue"
+    },
+    {
+      "id": "nextjs",
+      "href": "brands.svg#nextjs"
+    },
+    {
+      "id": "css",
+      "href": "brands.svg#css"
+    },
+    {
+      "id": "openjdk",
+      "href": "brands.svg#openjdk"
+    },
+    {
+      "id": "dev-photoshop",
+      "href": "brands.svg#dev-photoshop"
+    },
+    {
+      "id": "dev-illustrator",
+      "href": "brands.svg#dev-illustrator"
+    },
+    {
+      "id": "dev-aftereffects",
+      "href": "brands.svg#dev-aftereffects"
+    },
+    {
+      "id": "dev-premierepro",
+      "href": "brands.svg#dev-premierepro"
+    },
+    {
+      "id": "dev-microsoftsqlserver",
+      "href": "brands.svg#dev-microsoftsqlserver"
+    },
+    {
+      "id": "dev-oracle",
+      "href": "brands.svg#dev-oracle"
+    },
+    {
+      "id": "dev-amazonwebservices",
+      "href": "brands.svg#dev-amazonwebservices"
+    },
+    {
+      "id": "dev-azure",
+      "href": "brands.svg#dev-azure"
+    },
+    {
+      "id": "dev-kubernetes",
+      "href": "brands.svg#dev-kubernetes"
+    },
+    {
+      "id": "dev-laravel",
+      "href": "brands.svg#dev-laravel"
+    },
+    {
+      "id": "dev-kotlin",
+      "href": "brands.svg#dev-kotlin"
+    },
+    {
+      "id": "dev-wordpress",
+      "href": "brands.svg#dev-wordpress"
+    }
+  ],
+  "fallbackCategories": [
+    "code",
+    "office",
+    "design",
+    "finance",
+    "communication",
+    "agriculture",
+    "construction",
+    "health",
+    "education",
+    "management",
+    "general"
+  ]
+}
