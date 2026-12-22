@@ -1,7 +1,7 @@
 {
   "name": "ORIENT Skill Icons",
-  "version": "1.0.0",
-  "count": 35,
+  "version": "1.1.0",
+  "count": 60,
   "usage": "Use brands.svg#<id> for official technology/software marks. Use fallback-icons.svg#<category> for non-branded skills.",
   "brands": [
     {
@@ -143,6 +143,106 @@
     {
       "id": "dev-wordpress",
       "href": "brands.svg#dev-wordpress"
+    },
+    {
+      "id": "autocad",
+      "href": "brands.svg#autocad"
+    },
+    {
+      "id": "dotnet",
+      "href": "brands.svg#dotnet"
+    },
+    {
+      "id": "django",
+      "href": "brands.svg#django"
+    },
+    {
+      "id": "sap",
+      "href": "brands.svg#sap"
+    },
+    {
+      "id": "odoo",
+      "href": "brands.svg#odoo"
+    },
+    {
+      "id": "spring",
+      "href": "brands.svg#spring"
+    },
+    {
+      "id": "swift",
+      "href": "brands.svg#swift"
+    },
+    {
+      "id": "whatsapp",
+      "href": "brands.svg#whatsapp"
+    },
+    {
+      "id": "cisco",
+      "href": "brands.svg#cisco"
+    },
+    {
+      "id": "mongodb",
+      "href": "brands.svg#mongodb"
+    },
+    {
+      "id": "redis",
+      "href": "brands.svg#redis"
+    },
+    {
+      "id": "tensorflow",
+      "href": "brands.svg#tensorflow"
+    },
+    {
+      "id": "pytorch",
+      "href": "brands.svg#pytorch"
+    },
+    {
+      "id": "jira",
+      "href": "brands.svg#jira"
+    },
+    {
+      "id": "trello",
+      "href": "brands.svg#trello"
+    },
+    {
+      "id": "blender",
+      "href": "brands.svg#blender"
+    },
+    {
+      "id": "flutter",
+      "href": "brands.svg#flutter"
+    },
+    {
+      "id": "ruby",
+      "href": "brands.svg#ruby"
+    },
+    {
+      "id": "terraform",
+      "href": "brands.svg#terraform"
+    },
+    {
+      "id": "ansible",
+      "href": "brands.svg#ansible"
+    },
+    {
+      "id": "jenkins",
+      "href": "brands.svg#jenkins"
+    },
+    {
+      "id": "gitlab",
+      "href": "brands.svg#gitlab"
+    },
+    {
+      "id": "firebase",
+      "href": "brands.svg#firebase"
+    },
+    {
+      "id": "tailwindcss",
+      "href": "brands.svg#tailwindcss"
+    },
+    {
+      "id": "bootstrap",
+      "href": "brands.svg#bootstrap"
     }
   ],
   "fallbackCategories": [
@@ -157,5 +257,10 @@
     "education",
     "management",
     "general"
-  ]
+  ],
+  "sources": [
+    "Simple Icons",
+    "Devicon"
+  ],
+  "coverageNote": "Les logiciels et technologies identifiables utilisent leur logo officiel. Les compétences génériques utilisent une catégorie SVG de repli."
 }
