@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+<symbol id="code" viewBox="0 0 24 24"><path d="m8.5 7-5 5 5 5M15.5 7l5 5-5 5M13.5 4l-3 16" fill="none" stroke="#64748B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="office" viewBox="0 0 24 24"><path d="M7 3.8h7l4 4v12.4H7zM14 3.8v4h4M10 12h5M10 15.5h5" fill="none" stroke="#2563EB" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="design" viewBox="0 0 24 24"><path d="m12 3 2.1 5.1L19 10l-4.9 1.9L12 17l-2.1-5.1L5 10l4.9-1.9zM18.5 15l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9z" fill="none" stroke="#8B5CF6" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="finance" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2" fill="none" stroke="#16845B" stroke-width="1.7"/><path d="M3.5 9h17M7.5 14h3M15 13v4M13 15h4" fill="none" stroke="#16845B" stroke-width="1.7" stroke-linecap="round"/></symbol>
+<symbol id="communication" viewBox="0 0 24 24"><path d="M4 5.5h16v11H11l-4.5 3v-3H4zM8 10h8M8 13h5" fill="none" stroke="#0D9488" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="agriculture" viewBox="0 0 24 24"><path d="M12 20v-8M12 13C5 13 4 8 4 5c5 0 8 2 8 8ZM12 11c0-5 3-7 8-7 0 5-2 9-8 9" fill="none" stroke="#4D8B38" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="construction" viewBox="0 0 24 24"><path d="M4 20V9l8-5 8 5v11M8 20v-6h8v6M3 20h18M9 9h.01M15 9h.01" fill="none" stroke="#B7791F" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="health" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.4-7.5-10A4.2 4.2 0 0 1 12 7.5 4.2 4.2 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10Z M12 9v6M9 12h6" fill="none" stroke="#D14D65" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="education" viewBox="0 0 24 24"><path d="m3 9 9-5 9 5-9 5zM6 11v5c3.5 2.8 8.5 2.8 12 0v-5M21 9v7" fill="none" stroke="#3975B8" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="management" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3" fill="none" stroke="#64748B" stroke-width="1.7"/><path d="M5 20c.5-3.5 2.8-5.5 7-5.5s6.5 2 7 5.5M4 5l1.5-1.5M20 5l-1.5-1.5" fill="none" stroke="#64748B" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="general" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="#64748B" stroke-width="1.7"/><path d="M8 12h8M12 8v8" fill="none" stroke="#64748B" stroke-width="1.7" stroke-linecap="round"/></symbol>
+</svg>
